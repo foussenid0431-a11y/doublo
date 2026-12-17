@@ -262,10 +262,7 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.t=="sn"){S.sn=t.value;$("#snc").textContent=t.value.length+" / 3000"}});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.k){d.open?S.open.add(d.dataset.k):S.open.delete(d.dataset.k)}},true);
 R();
-</script>
-</body>
-</html>
-const API_URL="https://doublo-gateway.onrender.com";
+  const API_URL="https://doublo-gateway.onrender.com";
 window.translateReal=async function(text,lang){
   try{
     const r=await fetch(API_URL+"/translate",{
@@ -277,3 +274,6 @@ window.translateReal=async function(text,lang){
     return j.translated||text;
   }catch(e){return text;}
 };
+</script>
+</body>
+</html>
