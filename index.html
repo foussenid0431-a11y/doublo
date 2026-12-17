@@ -265,3 +265,15 @@ R();
 </script>
 </body>
 </html>
+const API_URL="https://doublo-gateway.onrender.com";
+window.translateReal=async function(text,lang){
+  try{
+    const r=await fetch(API_URL+"/translate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text:text,lang:lang})
+    });
+    const j=await r.json();
+    return j.translated||text;
+  }catch(e){return text;}
+};
