@@ -85,3 +85,30 @@ header{gap:8px}header .pill{text-decoration:none}input.dn{width:78px;padding:6px
 <aside id="sd"></aside><nav id="nav"></nav>
 <div id="toast" role="status"></div>
 <script>
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LG="🇫🇷 Français,🇬🇧 Anglais,🇪🇸 Espagnol,🇩🇪 Allemand,🇯🇵 Japonais,🇧🇷 Brésilien,🇲🇽 Mexicain,🇷🇺 Russe,🇮🇹 Italien,🇰🇷 Coréen,🇨🇳 Chinois,🇸🇦 Arabe,🇮🇳 Hindi,🇹🇷 Turc,🇳🇱 Néerlandais,🇵🇱 Polonais,🇸🇪 Suédois,🇮🇩 Indonésien,🇻🇳 Vietnamien,🇹🇭 Thaï,🇺🇦 Ukrainien,🇷🇴 Roumain,🇬🇷 Grec,🇨🇿 Tchèque,🇩🇰 Danois,🇫🇮 Finnois,🇭🇺 Hongrois,🇳🇴 Norvégien,🇮🇱 Hébreu,🇲🇾 Malais,🇵🇭 Filipino,🇧🇬 Bulgare".split(",");
+const VX={F:[["Gesa Tess","Animatrice de confiance"],["Elena","Jeune narratrice, voix intime et…"]],H:[["Tom","Grave, sombre et déçu"],["Jonas","Sec et factuel"]]};
+const MD=[["orig","Voix d’origine clonée","La personne de la vidéo parle dans la nouvelle langue, avec sa propre voix."],["lib","Voix de la bibliothèque ElevenLabs","Choisis une voix dans la liste, ou colle le lien d’une voix."],["own","Ma propre voix","Envoie un échantillon audio : ta voix est clonée puis utilisée."]];
+const ST=["Téléchargement de la vidéo","Transcription","Traduction","Voix et doublage","Effacement des anciens sous-titres","Nouveaux sous-titres","Montage final"];
+let cfg=Object.assign({cap:20,max:0,erase:.2},ls.get("cfg",{}));cfg.r=Object.assign({orig:.5,lib:.3,own:.3},cfg.r);
+let hist=ls.get("hist",[]),mine=ls.get("mine",[]);
+let S={vids:[],langs:new Set(["🇬🇧 Anglais"]),multi:0,mode:"lib",voice:"Gesa Tess",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0,plages:[{start:0,end:10,effet:"normal"},{start:10,end:20,effet:"miroir"},{start:20,end:40,effet:"inverse"},{start:40,end:50,effet:"zoom"},{start:50,end:60,effet:"vitesse"}],refDur:60};
+const fmt=n=>n.toFixed(2).replace(".",",")+" €";
+const mins=()=>S.vids.reduce((a,v)=>a+v.d,0)/60;
+const cost=()=>{const m=mins(),e=cfg.erase*(S.er=="p"?2.5:1);return S.kind=="erase"?m*e:m*S.langs.size*(cfg.r[S.mode]*(S.dm=="p"?1.5:1)+e+(S.o.scr?.05:0))};
+const ym=d=>String(d).slice(0,7);
+const month=()=>hist.filter(h=>ym(h.t)==ym(new Date().toISOString())).reduce((a,h)=>a+h.c,0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.i);toast.i=setTimeout(()=>e.classList.remove("on"),2600)}
+const nb=n=>`<span class="n2">${n}</span>`;
+const sw=(k,l,d)=>`<label class="tog"><span style="flex:1"><b>${l}</b>${d?`<small class="m" style="display:block">${d}</small>`:""}</span><input class="sw" type="checkbox" data-o="${k}" ${S.o[k]?"checked":""}></label>`;
+const acc=(k,ti,su,b)=>`<details class="acc" data-k="${k}" ${S.open.has(k)?"open":""}><summary><span><b>${ti}</b><small class="m">${su}</small></span></summary><div class="ab">${b}</div></details>`;
+const rg=(k,l,a,b,c)=>`<label class="m" style="display:block;margin-top:10px">${l} <b id="r_${k}">${S.im[k]}</b><input type="range" min="${a}" max="${b}" step="${c}" value="${S.im[k]}" data-i="${k}"></label>`;
+const LT=["🇫🇷 Français","🇬🇧 Anglais","🇩🇪 Allemand","🇯🇵 Japonais","🇧🇷 Brésilien","🇲🇽 Mexicain","🇷🇺 Russe"],LO=LG.filter(l=>!LT.includes(l));
+const PRE=[["Même voix",{mode:"orig",style:0,subs:1}],["Voix pro",{mode:"lib",style:3,subs:1}],["Sans sous-titres",{mode:"orig",style:0,subs:0}]];
+function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs}
+const TRAD_SUB={"🇫🇷 Français":"CRÉEZ VOS VIDÉOS","🇬🇧 Anglais":"CREATE YOUR VIDEOS","🇩🇪 Allemand":"ERSTELLEN SIE IHRE VIDEOS","🇯🇵 Japonais":"動画を作成する","🇧🇷 Brésilien":"CRIE SEUS VÍDEOS","🇲🇽 Mexicain":"CREA TUS VIDEOS","🇷🇺 Russe":"СОЗДАВАЙТЕ СВОИ ВИДЕО"};
+const TRAD_TITRE={"🇫🇷 Français":"IL DÉGAGE CE","🇬🇧 Anglais":"HE'S DROPPING THIS","🇩🇪 Allemand":"ER LÄSST DAS LOS","🇯🇵 Japonais":"彼はこれを手放す","🇧🇷 Brésilien":"ELE ESTÁ SOLTANDO ISSO","🇲🇽 Mexicain":"ÉL ESTÁ SOLTANDO ESTO","🇷🇺 Russe":"ОН ЭТО ВЫПУСКАЕТ"};
+function getSS(){const lang=[...S.langs][0]||"🇫🇷 Français";const txt=TRAD_SUB[lang]||"CRÉEZ VOS VIDÉOS";return[[txt,"Contour noir"],["<u>"+txt.split(" ")[0]+"</u> "+txt.split(" ").slice(1).join(" "),"Mot encadré"],["<em>"+txt.split(" ")[0]+"</em> "+txt.split(" ").slice(1).join(" "),"Mot en couleur"],["<s>"+txt.split(" ")[0]+"</s> "+txt.split(" ").slice(1).join(" "),"Mot en jaune"],[txt.split(" ")[0],"Mot par mot"],['<b class="bl">'+txt.split(" ")[0]+'</b> '+txt.split(" ").slice(1).join(" "),"Mot encadré bleu"],['<i class="it">'+txt+'</i>',"Comme l’original"]]}
+const SS=getSS();
