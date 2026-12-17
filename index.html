@@ -2,212 +2,642 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doublo – studio de doublage vidéo</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>Doublo</title>
 <style>
-:root{--bg:#0a0a18;--s:#14142b;--s2:#1c1c3a;--b:#2a2a4e;--t:#f1f1fa;--m:#9b9bbb;--p:#7c6cff;--p2:#a99bff;--c:#5eead4;--bad:#fb7185;color-scheme:dark}
+:root{
+  --bg:#0a0a18;
+  --s:#14142b;
+  --s2:#1c1c3a;
+  --b:#2a2a4e;
+  --t:#f1f1fa;
+  --m:#9b9bbb;
+  --p:#7c6cff;
+  --p2:#a99bff;
+  --c:#5eead4;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:400 15px/1.5 system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;max-width:760px;margin:auto}
-.logo{font-weight:700;font-size:22px;color:#fff;text-decoration:none}
-.logo i{font-style:normal;color:var(--p2)}
-main{max-width:760px;margin:auto;padding:0 16px 120px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--t);
+  font:400 15px/1.5 system-ui,sans-serif;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 16px;
+  max-width:760px;
+  margin:auto;
+}
+.logo{
+  font-weight:700;
+  font-size:22px;
+  color:#fff;
+  text-decoration:none;
+}
+.logo i{
+  font-style:normal;
+  color:var(--p2);
+}
+main{
+  max-width:760px;
+  margin:auto;
+  padding:0 16px 140px;
+}
 h1{font-size:26px;margin:8px 0 6px}
 h2{font-size:17px;margin:0 0 4px}
 p{margin:4px 0 10px}
 .m{color:var(--m);font-size:13px}
-.card{background:var(--s);border:1px solid var(--b);border-radius:18px;padding:16px;margin:14px 0}
+.card{
+  background:var(--s);
+  border:1px solid var(--b);
+  border-radius:18px;
+  padding:16px;
+  margin:14px 0;
+}
 .row{display:flex;gap:8px}
-input[type=text],input[type=url],select{width:100%;background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:12px;padding:11px 12px;font:inherit}
-.btn{background:linear-gradient(135deg,var(--p2),var(--p));color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:500;cursor:pointer}
-.btn.sec{background:var(--s2);border:1px solid var(--b)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.drop{display:block;margin-top:10px;text-align:center;border:1px dashed var(--b);border-radius:12px;padding:14px;color:var(--m);cursor:pointer}
-.item{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:12px;padding:9px 12px;margin-top:8px}
-.item b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.x{background:none;border:0;color:var(--m);font-size:20px;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:99px;padding:7px 12px;cursor:pointer}
-.chip.on{border-color:var(--p);background:rgba(124,108,255,.22)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--b)}
-nav a{flex:1;text-align:center;padding:14px 4px;color:var(--m);text-decoration:none;font-size:13px}
-nav a.on{color:var(--t);box-shadow:0 -2px 0 var(--p) inset}
-.sum{position:fixed;left:0;right:0;bottom:56px;background:var(--s);border-top:1px solid var(--b);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-#toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:var(--t);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%;text-align:center}
+input[type=text],
+input[type=url],
+select{
+  width:100%;
+  background:var(--s2);
+  border:1px solid var(--b);
+  color:var(--t);
+  border-radius:12px;
+  padding:11px 12px;
+  font:inherit;
+}
+.btn{
+  background:linear-gradient(135deg,var(--p2),var(--p));
+  color:#fff;
+  border:0;
+  border-radius:12px;
+  padding:11px 16px;
+  font-weight:500;
+  cursor:pointer;
+}
+.btn.sec{
+  background:var(--s2);
+  border:1px solid var(--b);
+}
+.btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+.drop{
+  display:block;
+  margin-top:10px;
+  text-align:center;
+  border:1px dashed var(--b);
+  border-radius:12px;
+  padding:14px;
+  color:var(--m);
+  cursor:pointer;
+}
+.item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--s2);
+  border-radius:12px;
+  padding:9px 12px;
+  margin-top:8px;
+}
+.item b{
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.x{
+  background:none;
+  border:0;
+  color:var(--m);
+  font-size:20px;
+  cursor:pointer;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.chip{
+  background:var(--s2);
+  border:1px solid var(--b);
+  color:var(--t);
+  border-radius:99px;
+  padding:7px 12px;
+  cursor:pointer;
+}
+.chip.on{
+  border-color:var(--p);
+  background:rgba(124,108,255,.22);
+}
+nav{
+  position:fixed;
+  left:0;right:0;bottom:0;
+  display:flex;
+  background:var(--bg);
+  border-top:1px solid var(--b);
+}
+nav a{
+  flex:1;
+  text-align:center;
+  padding:14px 4px;
+  color:var(--m);
+  text-decoration:none;
+  font-size:13px;
+}
+nav a.on{
+  color:var(--t);
+  box-shadow:0 -2px 0 var(--p) inset;
+}
+.sum{
+  position:fixed;
+  left:0;right:0;bottom:56px;
+  background:var(--s);
+  border-top:1px solid var(--b);
+  padding:10px 16px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:140px;
+  transform:translateX(-50%);
+  background:var(--t);
+  color:var(--bg);
+  padding:10px 16px;
+  border-radius:12px;
+  font-size:14px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+  z-index:9;
+  max-width:90%;
+  text-align:center;
+}
 #toast.on{opacity:1}
-.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.lt{background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:14px;padding:12px 4px;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
-.lt.on{border-color:var(--p);background:rgba(124,108,255,.18)}
-.bar{height:10px;background:var(--s2);border-radius:99px;overflow:hidden;margin:14px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--c));transition:width .6s}
-.sw{display:flex;align-items:center;justify-content:space-between;padding:9px 0}
-input.sw{appearance:none;width:46px;height:26px;border-radius:99px;background:#444463;position:relative;cursor:pointer}
+.lg{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+.lt{
+  background:var(--s2);
+  border:1px solid var(--b);
+  color:var(--t);
+  border-radius:14px;
+  padding:12px 4px;
+  font-size:13px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.lt.on{
+  border-color:var(--p);
+  background:rgba(124,108,255,.18);
+}
+.bar{
+  height:10px;
+  background:var(--s2);
+  border-radius:99px;
+  overflow:hidden;
+  margin:14px 0;
+}
+.bar i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--p),var(--c));
+  transition:width .6s;
+}
+.sw{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 0;
+}
+input.sw{
+  appearance:none;
+  width:46px;
+  height:26px;
+  border-radius:99px;
+  background:#444463;
+  position:relative;
+  cursor:pointer;
+}
 input.sw:checked{background:var(--p)}
-input.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+input.sw:after{
+  content:"";
+  position:absolute;
+  top:3px;left:3px;
+  width:20px;height:20px;
+  border-radius:50%;
+  background:#fff;
+  transition:left .15s;
+}
 input.sw:checked:after{left:23px}
-.tabs{display:flex;gap:6px;margin:10px 0}
-.tabs button{flex:1;background:var(--s2);border:1px solid var(--b);color:var(--m);border-radius:10px;padding:8px;cursor:pointer}
-.tabs button.on{color:var(--t);border-color:var(--p)}
 </style>
 </head>
 <body>
+
 <header>
-  <a class="logo" href="#accueil"><i>D</i>oublo</a>
-  <a class="m" href="#couts" id="hp" style="text-decoration:none">0,00 € ce mois-ci</a>
+  <a class="logo" href="#accueil">
+    <i>D</i>oublo
+  </a>
+  <a class="m" href="#couts" id="hp"
+     style="text-decoration:none">
+    0,00 € ce mois-ci
+  </a>
 </header>
+
 <main id="v"></main>
 <nav id="nav"></nav>
 <div id="toast" role="status"></div>
 
 <script>
-const $ = s => document.querySelector(s);
-const ls = {
-  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-};
-const ST = ["Téléchargement","Transcription","Traduction","Voix et doublage","Effacement des sous-titres","Nouveaux sous-titres","Montage final"];
-const LT = ["🇫🇷 Français","🇬🇧 Anglais","🇩🇪 Allemand","🇯🇵 Japonais","🇧🇷 Brésilien","🇲🇽 Mexicain","🇷🇺 Russe"];
-const SS = ["Contour noir","Mot encadré","Mot en couleur","Mot en jaune","Mot par mot","Encadré bleu","Comme l'original"];
-let hist = ls.get("hist", []);
-let S = {
-  vids: [], lang: "🇬🇧 Anglais", style: 0,
-  o: { subs:1, mir:1, mont:1, tit:1, mus:1 },
-  run: null, done: null
-};
-const fmt = n => n.toFixed(2).replace(".",",") + " €";
-const tm = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function toast(t){ const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.i); toast.i = setTimeout(()=>e.classList.remove("on"), 2600); }
 
-function V0(){
-  return `<section class="card">
+const $ = s => document.querySelector(s);
+
+const ls = {
+  get(k, d) {
+    try {
+      const v = localStorage.getItem(k);
+      return v ? JSON.parse(v) : d;
+    } catch (e) {
+      return d;
+    }
+  },
+  set(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+  }
+};
+
+const ST = [
+  "Téléchargement",
+  "Transcription",
+  "Traduction",
+  "Voix et doublage",
+  "Effacement",
+  "Nouveaux sous-titres",
+  "Montage final"
+];
+
+const LT = [
+  "🇫🇷 Français",
+  "🇬🇧 Anglais",
+  "🇩🇪 Allemand",
+  "🇯🇵 Japonais",
+  "🇧🇷 Brésilien",
+  "🇲🇽 Mexicain",
+  "🇷🇺 Russe"
+];
+
+const SS = [
+  "Contour noir",
+  "Mot encadré",
+  "Mot en couleur",
+  "Mot en jaune",
+  "Mot par mot",
+  "Encadré bleu",
+  "Comme l'original"
+];
+
+let hist = ls.get("hist", []);
+
+let S = {
+  vids: [],
+  lang: "🇬🇧 Anglais",
+  style: 0,
+  o: {
+    subs: 1,
+    mir: 1,
+    mont: 1,
+    tit: 1,
+    mus: 1
+  },
+  run: null,
+  done: null
+};
+
+const fmt = n => {
+  return n.toFixed(2).replace(".", ",") + " €";
+};
+
+const tm = s => {
+  const m = Math.floor(s / 60);
+  const r = String(Math.floor(s % 60)).padStart(2, "0");
+  return m + ":" + r;
+};
+
+const esc = s => {
+  return String(s).replace(/[&<>"]/g, c => {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;"
+    }[c];
+  });
+};
+
+function toast(t) {
+  const e = $("#toast");
+  e.textContent = t;
+  e.classList.add("on");
+  clearTimeout(toast.i);
+  toast.i = setTimeout(() => {
+    e.classList.remove("on");
+  }, 2600);
+}
+
+function V0() {
+  let chips = LT.map(l => {
+    let on = S.lang == l ? "on" : "";
+    return `<button class="chip ${on}"
+      data-a="lang" data-v="${l}">${l}</button>`;
+  }).join("");
+
+  return `
+  <section class="card">
     <h1>Tes vidéos dans 32 langues</h1>
-    <p class="m">Colle ton lien TikTok, choisis la langue. Doublo efface les anciens sous-titres, double la voix et pose de nouveaux sous-titres.</p>
-    <a class="btn" href="#doubler" style="text-decoration:none;display:inline-block">Commencer</a>
+    <p class="m">
+      Colle ton lien TikTok, choisis la langue.
+    </p>
+    <a class="btn" href="#doubler"
+       style="text-decoration:none;display:inline-block">
+      Commencer
+    </a>
   </section>
   <section class="card">
     <h2>Choisis la langue</h2>
-    <div class="chips">${LT.map(l=>`<button class="chip ${S.lang==l?"on":""}" data-a="lang" data-v="${l}">${l}</button>`).join("")}</div>
-    <p class="m" style="margin-top:12px">La langue sélectionnée : <b>${S.lang}</b></p>
+    <div class="chips">${chips}</div>
+    <p class="m" style="margin-top:12px">
+      Langue : <b>${S.lang}</b>
+    </p>
   </section>`;
 }
 
-function V1(){
-  if(S.run){
-    return `<h1>Ta vidéo se crée</h1>
+function V1() {
+  if (S.run) {
+    return `
+    <h1>Ta vidéo se crée</h1>
     <section class="card">
-      <div class="bar"><i style="width:${S.run.p}%"></i></div>
+      <div class="bar">
+        <i style="width:${S.run.p}%"></i>
+      </div>
       <p><b>${ST[S.run.s]}…</b></p>
-      <p class="m">Simulation : la vraie génération viendra quand le moteur sera branché.</p>
     </section>`;
   }
-  if(S.done){
-    return `<h1>Ta vidéo est prête</h1>
+
+  if (S.done) {
+    return `
+    <h1>Ta vidéo est prête</h1>
     <section class="card">
       <p>Langue : <b>${esc(S.done.lang)}</b></p>
-      <p>Style de sous-titres : <b>${SS[S.style]}</b></p>
-      <p>Effet miroir : <b>${S.o.mir ? "Oui" : "Non"}</b></p>
-      <p>Montage anti-copie : <b>${S.o.mont ? "Oui" : "Non"}</b></p>
-      <p class="m">Aperçu fictif : la vraie vidéo apparaîtra quand le moteur sera branché.</p>
-      <button class="btn" data-a="new" style="width:100%">Doubler une autre vidéo</button>
+      <p>Sous-titres : <b>${SS[S.style]}</b></p>
+      <p>Miroir : <b>${S.o.mir ? "Oui" : "Non"}</b></p>
+      <p>Montage : <b>${S.o.mont ? "Oui" : "Non"}</b></p>
+      <button class="btn" data-a="new"
+              style="width:100%">
+        Doubler une autre vidéo
+      </button>
     </section>`;
   }
-  return `<h1>Doubler une vidéo</h1>
+
+  let items = S.vids.map((v, i) => {
+    return `<div class="item">
+      <b>${esc(v.n)}</b>
+      <span class="m">${tm(v.d)}</span>
+      <button class="x" data-a="rm"
+              data-i="${i}">×</button>
+    </div>`;
+  }).join("");
+
+  let lgs = LT.map(l => {
+    let on = S.lang == l ? "on" : "";
+    let p = l.split(" ");
+    return `<button class="lt ${on}"
+      data-a="lang" data-v="${l}">
+      <span>${p[0]}</span>${p[1]}
+    </button>`;
+  }).join("");
+
+  let sts = SS.map((s, i) => {
+    let on = S.style == i ? "on" : "";
+    return `<button class="chip ${on}"
+      data-a="sty" data-v="${i}">${s}</button>`;
+  }).join("");
+
+  return `
+  <h1>Doubler une vidéo</h1>
+
   <section class="card">
     <h2>1. Ajoute ta vidéo</h2>
     <label class="drop">
       <b>Choisis ta vidéo</b>
-      <input type="file" accept="video/*" hidden data-f="v">
+      <input type="file" accept="video/*"
+             hidden data-f="v">
     </label>
-    <p class="m" style="text-align:center;margin:8px 0">OU</p>
+    <p class="m" style="text-align:center;margin:8px 0">
+      OU
+    </p>
     <div class="row">
-      <input type="url" id="lk" placeholder="Lien TikTok, Instagram…">
+      <input type="url" id="lk"
+             placeholder="Lien TikTok, Instagram…">
       <button class="btn" data-a="add">Ajouter</button>
     </div>
-    ${S.vids.map((v,i)=>`<div class="item"><b>${esc(v.n)}</b><span class="m">${tm(v.d)}</span><button class="x" data-a="rm" data-i="${i}">×</button></div>`).join("")}
+    ${items}
   </section>
+
   <section class="card">
-    <h2>2. Langue et voix</h2>
-    <div class="lg">${LT.map(l=>`<button class="lt ${S.lang==l?"on":""}" data-a="lang" data-v="${l}"><span>${l.split(" ")[0]}</span>${l.split(" ")[1]}</button>`).join("")}</div>
-    <p class="m" style="margin-top:10px">Langue sélectionnée : <b>${S.lang}</b></p>
+    <h2>2. Langue</h2>
+    <div class="lg">${lgs}</div>
+    <p class="m" style="margin-top:10px">
+      Langue : <b>${S.lang}</b>
+    </p>
   </section>
+
   <section class="card">
     <h2>3. Options</h2>
-    <label class="sw"><span><b>Effet miroir</b><br><small class="m">L'image est retournée.</small></span><input class="sw" type="checkbox" data-o="mir" ${S.o.mir?"checked":""}></label>
-    <label class="sw"><span><b>Petit montage anti-copie</b><br><small class="m">2 passages inversés vers 0:20 et 0:40.</small></span><input class="sw" type="checkbox" data-o="mont" ${S.o.mont?"checked":""}></label>
-    <label class="sw"><span><b>Ajouter des sous-titres</b></span><input class="sw" type="checkbox" data-o="subs" ${S.o.subs?"checked":""}></label>
-    <label class="sw"><span><b>Traduire les titres</b></span><input class="sw" type="checkbox" data-o="tit" ${S.o.tit?"checked":""}></label>
-    <label class="sw"><span><b>Garder la musique d'origine</b></span><input class="sw" type="checkbox" data-o="mus" ${S.o.mus?"checked":""}></label>
-    <h2 style="margin-top:14px">Style de sous-titres</h2>
-    <div class="chips">${SS.map((s,i)=>`<button class="chip ${S.style==i?"on":""}" data-a="sty" data-v="${i}">${s}</button>`).join("")}</div>
+
+    <label class="sw">
+      <span><b>Effet miroir</b></span>
+      <input class="sw" type="checkbox"
+             data-o="mir" ${S.o.mir ? "checked" : ""}>
+    </label>
+
+    <label class="sw">
+      <span><b>Montage anti-copie</b></span>
+      <input class="sw" type="checkbox"
+             data-o="mont" ${S.o.mont ? "checked" : ""}>
+    </label>
+
+    <label class="sw">
+      <span><b>Sous-titres</b></span>
+      <input class="sw" type="checkbox"
+             data-o="subs" ${S.o.subs ? "checked" : ""}>
+    </label>
+
+    <h2 style="margin-top:14px">Style</h2>
+    <div class="chips">${sts}</div>
   </section>
+
   <div class="sum">
-    <div><span class="m">Prêt à générer ?</span><br><b>${S.vids.length ? S.vids.length + " vidéo(s)" : "Aucune vidéo"}</b></div>
-    <button class="btn" data-a="go" ${S.vids.length ? "" : "disabled"}>Générer la vidéo</button>
+    <div>
+      <span class="m">Prêt ?</span><br>
+      <b>${S.vids.length
+        ? S.vids.length + " vidéo(s)"
+        : "Aucune vidéo"}</b>
+    </div>
+    <button class="btn" data-a="go"
+      ${S.vids.length ? "" : "disabled"}>
+      Générer
+    </button>
   </div>`;
 }
 
-function V2(){
-  return `<h1>Mes vidéos</h1>
+function V2() {
+  let items = hist.length
+    ? hist.map(h => {
+        return `<div class="item">
+          <b>${esc(h.n)}</b>
+          <span class="m">${esc(h.lang)}</span>
+        </div>`;
+      }).join("")
+    : `<p class="m">Aucune vidéo.</p>`;
+
+  return `
+  <h1>Mes vidéos</h1>
+  <section class="card">${items}</section>`;
+}
+
+function V8() {
+  let total = hist.reduce((a, h) => a + h.c, 0);
+  return `
+  <h1>Coûts</h1>
   <section class="card">
-    ${hist.length ? hist.map(h=>`<div class="item"><b>${esc(h.n)}</b><span class="m">${esc(h.lang)}</span></div>`).join("") : `<p class="m">Aucune vidéo pour l'instant.</p>`}
+    <p>Total : <b>${fmt(total)}</b></p>
   </section>`;
 }
 
-function V8(){
-  const total = hist.reduce((a,h)=>a+h.c,0);
-  return `<h1>Coûts</h1><section class="card"><p>Total dépensé : <b>${fmt(total)}</b></p></section>`;
-}
-
-function R(){
-  const h = (location.hash || "#accueil").slice(1);
-  const views = { accueil: V0, doubler: V1, videos: V2, couts: V8 };
+function R() {
+  let h = (location.hash || "#accueil").slice(1);
+  let views = {
+    accueil: V0,
+    doubler: V1,
+    videos: V2,
+    couts: V8
+  };
   $("#v").innerHTML = (views[h] || V0)();
-  $("#nav").innerHTML = [["accueil","Accueil"],["doubler","Doubler"],["videos","Vidéos"],["couts","Coûts"]]
-    .map(([k,n]) => `<a href="#${k}" class="${k==h?"on":""}">${n}</a>`).join("");
-  $("#hp").textContent = fmt(hist.reduce((a,h)=>a+h.c,0)) + " ce mois-ci";
+
+  let nav = [
+    ["accueil", "Accueil"],
+    ["doubler", "Doubler"],
+    ["videos", "Vidéos"],
+    ["couts", "Coûts"]
+  ];
+  $("#nav").innerHTML = nav.map(([k, n]) => {
+    let on = k == h ? "on" : "";
+    return `<a href="#${k}" class="${on}">${n}</a>`;
+  }).join("");
+
+  let total = hist.reduce((a, h) => a + h.c, 0);
+  $("#hp").textContent = fmt(total) + " ce mois-ci";
 }
 
-addEventListener("hashchange", () => { window.scrollTo(0,0); R(); });
+addEventListener("hashchange", () => {
+  window.scrollTo(0, 0);
+  R();
+});
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-a]"); if(!t) return;
-  const a = t.dataset.a, v = t.dataset.v;
-  if(a == "lang"){ S.lang = v; R(); }
-  else if(a == "sty"){ S.style = +v; R(); }
-  else if(a == "rm"){ S.vids.splice(+t.dataset.i, 1); R(); }
-  else if(a == "add"){
-    const x = $("#lk").value.trim();
-    if(!/^https?:\/\/\S+\.\S+/.test(x)) return toast("Colle un lien complet qui commence par https://");
-    S.vids.push({ n: x.slice(0,40), d: 30 });
+  let t = e.target.closest("[data-a]");
+  if (!t) return;
+
+  let a = t.dataset.a;
+  let v = t.dataset.v;
+
+  if (a == "lang") {
+    S.lang = v;
+    R();
+  } else if (a == "sty") {
+    S.style = +v;
+    R();
+  } else if (a == "rm") {
+    S.vids.splice(+t.dataset.i, 1);
+    R();
+  } else if (a == "add") {
+    let x = $("#lk").value.trim();
+    if (!/^https?:\/\/\S+\.\S+/.test(x)) {
+      toast("Colle un lien complet https://");
+      return;
+    }
+    S.vids.push({ n: x.slice(0, 40), d: 30 });
+    R();
+  } else if (a == "go") {
+    S.run = { p: 0, s: 0 };
+    R();
+
+    let iv = setInterval(() => {
+      S.run.p += 100 / 14;
+      let idx = Math.floor(
+        S.run.p / (100 / ST.length)
+      );
+      S.run.s = Math.min(ST.length - 1, idx);
+
+      if (S.run.p >= 99.9) {
+        clearInterval(iv);
+        let j = {
+          n: S.vids.map(x => x.n).join(", "),
+          lang: S.lang,
+          c: 0.5,
+          t: new Date().toISOString()
+        };
+        hist.unshift(j);
+        ls.set("hist", hist);
+        S.done = j;
+        S.run = null;
+        R();
+      } else {
+        R();
+      }
+    }, 700);
+  } else if (a == "new") {
+    S.done = null;
+    S.vids = [];
     R();
   }
-  else if(a == "go"){
-    S.run = { p: 0, s: 0 }; R();
-    const iv = setInterval(() => {
-      S.run.p += 100/14;
-      S.run.s = Math.min(ST.length-1, Math.floor(S.run.p/(100/ST.length)));
-      if(S.run.p >= 99.9){
-        clearInterval(iv);
-        const j = { n: S.vids.map(x=>x.n).join(", "), lang: S.lang, c: 0.5, t: new Date().toISOString() };
-        hist.unshift(j); ls.set("hist", hist);
-        S.done = j; S.run = null; R();
-      } else R();
-    }, 700);
-  }
-  else if(a == "new"){ S.done = null; S.vids = []; R(); }
 });
 
 document.addEventListener("change", e => {
-  const t = e.target;
-  if(t.dataset.f == "v"){
-    const f = t.files[0]; if(!f) return;
-    S.vids.push({ n: f.name, d: 30 }); R();
+  let t = e.target;
+
+  if (t.dataset.f == "v") {
+    let f = t.files[0];
+    if (!f) return;
+    S.vids.push({ n: f.name, d: 30 });
+    R();
+  } else if (t.dataset.o) {
+    S.o[t.dataset.o] = t.checked ? 1 : 0;
+    R();
   }
-  else if(t.dataset.o){ S.o[t.dataset.o] = t.checked ? 1 : 0; R(); }
 });
 
 R();
+
 </script>
 </body>
 </html>
