@@ -203,3 +203,65 @@ function V3(){return`<h1>Mes voix</h1><p class="m">Ajoute une voix ElevenLabs av
  <section class="card"><h2>Ajouter une voix</h2><div class="row"><input type="text" id="vn" placeholder="Nom de la voix"></div><div class="row" style="margin-top:8px"><input type="url" id="vl" placeholder="Lien de la voix ElevenLabs"><button class="btn" data-a="addv">Ajouter</button></div></section>
  ${mine.map((m,i)=>`<div class="item"><b>${esc(m.n)}</b><span class="m">perso</span><button class="x" data-a="rmv" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")||`<p class="m">Aucune voix ajoutée.</p>`}
  <section class="card"><h2>Voix prédéfinies</h2>${["F","H"].map(g=>VX[g].map(v=>`<div class="item"><b>${v[0]}</b><span class="m">${v[1]}</span></div>`).join("")).join("")}</section>`}
+function V4(){return`<h1>Réglages</h1><section class="card"><h2>Budget et limites</h2>
+ <label class="m">Plafond mensuel (€)<input type="number" min="0" step="1" value="${cfg.cap}" data-c="cap"></label><br><label class="m">Durée maximale par vidéo, en secondes (0 = aucune limite)<input type="number" min="0" max="900" value="${cfg.max}" data-c="max"></label></section>
+ <section class="card"><h2>Tarifs estimés (€ par minute et par langue)</h2><p class="m">À remplacer par tes vrais prix une fois les comptes ouverts.</p>
+ <label class="m">Voix d’origine clonée<input type="number" step="0.01" value="${cfg.r.orig}" data-r="orig"></label><br><label class="m">Voix de la bibliothèque<input type="number" step="0.01" value="${cfg.r.lib}" data-r="lib"></label><br><label class="m">Ma propre voix<input type="number" step="0.01" value="${cfg.r.own}" data-r="own"></label><br><label class="m">Supplément effacement des sous-titres<input type="number" step="0.01" value="${cfg.erase}" data-c="erase"></label></section>
+ <button class="btn sec" data-a="wipe">Effacer l’historique</button>`}
+function sum(){const e=$("#sum");if(!e)return;const c=cost(),m=month(),er=S.kind=="erase",ok=S.vids.length&&(er||S.langs.size),over=m+c>cfg.cap;
+ e.innerHTML=`<div><span class="m">Cette vidéo</span><br><b>${S.vids.length?fmt(c):"—"}</b>${S.vids.length?` <span class="m">· ${mins().toFixed(1).replace(".",",")} min${er?"":" × "+S.langs.size}</span>`:""}<br><span class="m ${over?"bad":""}">${over?"Plafond dépassé : "+fmt(m)+" sur "+fmt(cfg.cap):!S.vids.length?"Ajoute d’abord une vidéo.":!ok?"Choisis une langue.":"Ce mois-ci : "+fmt(m)+" sur "+fmt(cfg.cap)}</span></div><button class="btn" data-a="go" ${ok&&!over?"":"disabled"}>${er?"Effacer les sous-titres":"Générer la vidéo"}</button>`}
+function R(){const h=(location.hash||"#doubler").slice(1);if(h=="doubler")S.kind="dub";if(h=="effacer")S.kind="erase";
+ $("#v").innerHTML=({accueil:V0,effacer:V5,doubler:V1,preglages:V6,videos:V2,voix:V3,couts:V8,reglages:V4}[h]||V1)();
+ $("#nav").innerHTML=[["doubler","🌐","Doubler"],["effacer","🧽","Effacer"],["preglages","⚡","Pré-réglages"],["videos","▦","Vidéos"],["voix","🎙","Voix"],["couts","€","Coûts"],["reglages","⚙","Réglages"]].map(([k,i,n])=>`<a href="#${k}" class="${k==h?"on":""}"><i>${i}</i>${n}</a>`).join("");
+ $("#sd").innerHTML=`<div class="logo"><i>D</i>oublo</div>`+[["Créer",[["doubler","Doubler une vidéo"],["effacer","Effacer les sous-titres"],["preglages","Pré-réglages"]]],["Bibliothèque",[["videos","Mes vidéos"],["voix","Mes voix"],["couts","Coûts"]]],["Compte",[["reglages","Réglages"],["accueil","Accueil"]]]].map(([x,l])=>`<h3>${x}</h3>`+l.map(([k,n])=>`<a href="#${k}" class="${k==h?"on":""}">${n}</a>`).join("")).join("")+`<div class="box"><span class="m">Dépensé ce mois-ci</span><br><b>${fmt(month())}</b> <span class="m">sur ${fmt(cfg.cap)}</span><div class="bar" style="margin:8px 0 0"><i style="width:${Math.min(100,month()/Math.max(cfg.cap,.01)*100)}%"></i></div></div>`;
+ $("#hp").textContent=fmt(month())+" ce mois-ci";sum()}
+addEventListener("hashchange",()=>{window.scrollTo(0,0);if(!S.run&&!S.keep)S.done=null;S.keep=0;R()});
+function addVid(n,q,d){const m=cfg.max,x=d||20+Math.floor(Math.random()*130);S.vids.push({n,d:Math.round(m?Math.min(m,x):x),real:!!d});if(!q)R()}
+function fileDur(f){return new Promise(r=>{try{const u=URL.createObjectURL(f),v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(u);r(isFinite(d)?d:0)};v.onerror=()=>r(0);v.src=u}catch(e){r(0)}})}
+function finish(){const j={k:S.kind||"dub",d:S.vids[0]?S.vids[0].d:0,t:new Date().toISOString(),n:S.vids.map(v=>v.n).join(", "),l:S.kind=="erase"?["Sans sous-titres"]:[...S.langs],m:S.mode,v:S.voice,c:cost(),mn:mins()};hist.unshift(j);ls.set("hist",hist);S.done=j;S.run=null;S.ab=1;S.t=0;S.pl=0;clearInterval(S.pi);R()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+ if(a=="add"){const x=$("#lk").value.trim();if(!/^https?:\/\/\S+\.\S+/.test(x))return toast("Colle un lien complet qui commence par https://");addVid(x.replace(/^https?:\/\/(www\.)?/,"").slice(0,40))}
+ else if(a=="rm"){S.vids.splice(+t.dataset.i,1);R()}
+ else if(a=="clr"){S.vids=[];R()}
+ else if(a=="lang"){if(S.multi){S.langs.has(v)?S.langs.delete(v):S.langs.add(v)}else S.langs=new Set([v]);R()}
+ else if(a=="multi"){S.multi=!S.multi;if(!S.multi)S.langs=new Set([...S.langs].slice(0,1));R()}
+ else if(a=="mode"){S.mode=v;R()}else if(a=="vc"){S.voice=v;R()}
+ else if(a=="dm"){S.dm=v;R()}else if(a=="er"){S.er=v;R()}else if(a=="sm"){S.sm=v;R()}else if(a=="sc"){S.sc=+v;R()}
+ else if(a=="sty"){S.style=+v;S.o.subs=1;R()}
+ else if(a=="pre")location.hash="#preglages"
+ else if(a=="usepre"){applyPre(v);S.preOn=1;location.hash="#doubler"}
+ else if(a=="dl"||a=="ec")toast("Disponible quand le moteur sera branché (étape suivante).")
+ else if(a=="hl"){S.hl=v;R()}
+ else if(a=="hs"){S.hs=+v;R()}
+ else if(a=="so"){S.so=+v;R()}
+ else if(a=="cmp"){S.cmp=S.cmp===0?1:0;R()}
+ else if(a=="pl"){S.pl=!S.pl;clearInterval(S.pi);if(S.pl)S.pi=setInterval(()=>{const r=$("#tl");if(!r){clearInterval(S.pi);S.pl=0;return}S.t=Math.min(+r.max,S.t+.25);r.value=S.t;$("#tv").textContent=tm(S.t)+" / "+tm(+r.max);if(S.t>=+r.max){clearInterval(S.pi);S.pl=0;R()}},250);R()}
+ else if(a=="see"){S.done=hist[+t.dataset.i];S.kind=S.done.k||"dub";S.ab=1;S.t=0;S.cmp=1;S.keep=1;location.hash="#"+(S.kind=="erase"?"effacer":"doubler")}
+ else if(a=="new"){S.done=null;S.vids=[];R()}
+ else if(a=="go"){S.run={p:0,s:0};R();const T=S.kind=="erase"?ER:ST,iv=setInterval(()=>{S.run.p+=100/14;S.run.s=Math.min(T.length-1,Math.floor(S.run.p/(100/T.length)));if(S.run.p>=99.9){clearInterval(iv);finish()}else R()},700)}
+ else if(a=="addv"){const n=$("#vn").value.trim();if(!n)return toast("Donne un nom à la voix.");mine.push({n,l:$("#vl").value.trim()});ls.set("mine",mine);R()}
+ else if(a=="rmv"){mine.splice(+t.dataset.i,1);ls.set("mine",mine);R()}
+ else if(a=="wipe"){hist=[];ls.set("hist",hist);toast("Historique effacé.");R()}
+ else if(a=="addpl"){const last=S.plages.length?S.plages[S.plages.length-1].end:0;S.plages.push({start:last,end:last+10,effet:"miroir"});R()}
+ else if(a=="rmpl"){S.plages.splice(+t.dataset.i,1);R()}});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.f=="v"){const fs=[...t.files];(async()=>{for(const f of fs){addVid(f.name,1,await fileDur(f))}R()})()}
+ else if(t.id=="au"&&t.files[0])toast("Échantillon reçu : "+t.files[0].name)
+ else if(t.dataset.o){S.o[t.dataset.o]=t.checked?1:0;R()}
+ else if(t.dataset.a=="preon"){S.preOn=t.checked?1:0;R()}
+ else if(t.dataset.d){S.vids[+t.dataset.d].d=Math.max(5,Math.round(+t.value||5));sum()}
+ else if(t.dataset.d=="ref"){S.refDur=Math.max(10,Math.min(7200,+t.value||60));R()}
+ else if(t.dataset.sel=="lo"&&t.value){S.multi?S.langs.add(t.value):S.langs=new Set([t.value]);R()}
+ else if(t.dataset.sel=="pre"){applyPre(t.value);R()}
+ else if(t.dataset.i){S.im[t.dataset.i]=Math.max(0,+t.value||0)}
+ else if(t.dataset.c){cfg[t.dataset.c]=Math.max(0,+t.value||0);ls.set("cfg",cfg)}
+ else if(t.dataset.r){cfg.r[t.dataset.r]=Math.max(0,+t.value||0);ls.set("cfg",cfg)}});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.n=="t"){S.t=+t.value;$("#tv").textContent=tm(S.t)+" / "+tm(+t.max);return}
+ if(t.dataset.i&&t.type=="range"){S.im[t.dataset.i]=+t.value;$("#r_"+t.dataset.i).textContent=t.value}
+ if(t.dataset.t=="sn"){S.sn=t.value;$("#snc").textContent=t.value.length+" / 3000"}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.k){d.open?S.open.add(d.dataset.k):S.open.delete(d.dataset.k)}},true);
+R();
+</script>
+</body>
+</html>
