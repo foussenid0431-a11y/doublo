@@ -112,3 +112,48 @@ const TRAD_SUB={"🇫🇷 Français":"CRÉEZ VOS VIDÉOS","🇬🇧 Anglais":"CR
 const TRAD_TITRE={"🇫🇷 Français":"IL DÉGAGE CE","🇬🇧 Anglais":"HE'S DROPPING THIS","🇩🇪 Allemand":"ER LÄSST DAS LOS","🇯🇵 Japonais":"彼はこれを手放す","🇧🇷 Brésilien":"ELE ESTÁ SOLTANDO ISSO","🇲🇽 Mexicain":"ÉL ESTÁ SOLTANDO ESTO","🇷🇺 Russe":"ОН ЭТО ВЫПУСКАЕТ"};
 function getSS(){const lang=[...S.langs][0]||"🇫🇷 Français";const txt=TRAD_SUB[lang]||"CRÉEZ VOS VIDÉOS";return[[txt,"Contour noir"],["<u>"+txt.split(" ")[0]+"</u> "+txt.split(" ").slice(1).join(" "),"Mot encadré"],["<em>"+txt.split(" ")[0]+"</em> "+txt.split(" ").slice(1).join(" "),"Mot en couleur"],["<s>"+txt.split(" ")[0]+"</s> "+txt.split(" ").slice(1).join(" "),"Mot en jaune"],[txt.split(" ")[0],"Mot par mot"],['<b class="bl">'+txt.split(" ")[0]+'</b> '+txt.split(" ").slice(1).join(" "),"Mot encadré bleu"],['<i class="it">'+txt+'</i>',"Comme l’original"]]}
 const SS=getSS();
+function timelineHtml(){
+  const total=S.refDur,c=["seg-0","seg-1","seg-2","seg-3","seg-4"];
+  let html="";
+  for(let i=0;i<S.plages.length;i++){
+    const p=S.plages[i];
+    const l=(p.start/total)*100;
+    const w=((p.end-p.start)/total)*100;
+    html+=`<div class="timeline-seg ${c[i%5]}" style="left:${l}%;width:${w}%" title="${p.start}s → ${p.end}s : ${p.effet}">${p.effet}</div>`;
+  }
+  return html;
+}
+function s1(){return`<section class="card"><h2>${nb(1)}Ajoute tes vidéos</h2>
+ <label class="drop big"><b style="color:var(--t)">Choisis tes vidéos</b><small class="m" style="display:block">Depuis ta galerie ou tes fichiers</small><input type="file" accept="video/*" multiple hidden data-f="v"></label>
+ <p class="m" style="text-align:center;margin:8px 0">OU</p>
+ <div class="card in" style="margin:0"><p style="margin:0 0 8px"><span class="badge" style="padding:1px 8px;color:var(--c)">Nouveau</span> <b>Colle un lien de vidéo</b></p><div class="row"><input type="url" id="lk" placeholder="TikTok, Instagram, …" aria-label="Lien de la vidéo"><button class="btn" data-a="add">Ajouter</button></div><p class="m" style="margin:8px 0 0">Le lien d’un compte TikTok ajoute toutes ses vidéos.</p></div>
+ ${S.vids.map((v,i)=>`<div class="item"><b>${esc(v.n)}</b>${v.real?`<span class="m">${tm(v.d)}</span>`:`<input class="dn" type="number" min="5" value="${v.d}" data-d="${i}" aria-label="Durée estimée en secondes"><span class="m">s</span>`}<button class="x" data-a="rm" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")}
+ ${S.vids.length?`<div class="row" style="align-items:center;margin-top:10px"><label class="btn sec">+ Ajouter des vidéos<input type="file" accept="video/*" multiple hidden data-f="v"></label><span class="m">${S.vids.length} vidéo${S.vids.length>1?"s":""}</span><button class="lk" data-a="clr">Tout retirer</button></div>`:""}
+ <p class="m" style="margin-top:10px">La vidéo finale garde la même durée et le même format vertical que ta vidéo d’origine : seule la langue change.${cfg.max?` Durée limitée à ${tm(cfg.max)}.`:""}</p></section>`}
+function sup(n){return`<section class="card"><h2>${nb(n)}Suppression des sous-titres</h2><div class="tabs"><button data-a="er" data-v="c" class="${S.er=="c"?"on":""}">Classique <small>rapide</small></button><button data-a="er" data-v="p" class="${S.er=="p"?"on":""}">Pro <small>5 min</small></button></div><p class="m">${S.er=="c"?"Rapide : ta vidéo est prête en quelques minutes, avec les sous-titres d’origine bien effacés.":"Efface encore mieux, même sur des bandes ou des cases de couleur, sans traces ni taches. Ça prend environ 5 minutes. Tu peux fermer la page : ta vidéo continue, tu la retrouves dans « Vidéos »."}</p></section>`}
+function V0(){
+  S.hl=S.hl||"Anglais";S.hs=S.hs||0;
+  const n=hist.length,lang=[...S.langs][0]||"🇫🇷 Français";
+  const c=HL.find(x=>x[1]==S.hl)||HL[0];
+  const sb=(t,i)=>`<div class="sb s${i}"><b>${t}</b></div>`;
+  const l=c[1].toLowerCase();
+  const trad=TRAD_TITRE[lang]||"IL DÉGAGE CE";
+  return`<section class="hero"><span class="badge"><i>✓</i>${n?n+" vidéo"+(n>1?"s":"")+" doublée"+(n>1?"s":"")+" · ":""}32 langues</span>
+ <h1>Tes vidéos dans <span class="grad">32 langues</span>, avec la même voix.</h1>
+ <p class="m" style="font-size:15px">Colle ton lien TikTok et choisis la langue. Doublo efface les anciens sous-titres, fait parler la même voix dans la nouvelle langue et pose des sous-titres propres.</p>
+ <a class="btn cta" href="#doubler">Commencer</a><p class="m" style="margin-top:8px">Sans abonnement · Coût estimé avant chaque vidéo · Plafond que tu fixes</p></section>
+ <section class="card"><h2 style="text-align:center">Choisis la langue</h2><p class="m" style="text-align:center">La vidéo « Après » change, avec la même voix.</p>
+ <div class="chips" style="justify-content:center">${HL.map(x=>`<button class="chip ${x[1]==S.hl?"on":""}" data-a="hl" data-v="${x[1]}">${x[0]} ${x[1]}</button>`).join("")}</div>
+ <div class="pairs" style="margin-top:12px"><div><div class="ph">${sb("IL DÉGAGE CE",0)}<span>AVANT</span></div><p class="m" style="text-align:center">Français · vidéo d’origine</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div>
+ <div><div class="ph after" style="${S.o.mir?"transform:scaleX(-1);":""}">${sb(trad,S.hs)}<span>APRÈS</span></div><p class="m" style="text-align:center">${c[1]} · ${SS[S.hs][1]}</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div></div>
+ <h2 style="margin-top:18px">Sous-titres</h2><p class="m">Les styles du logiciel · clique pour essayer</p>
+ <div class="styles">${SS.map((s,i)=>`<button class="sty ${S.hs==i?"on":""}" data-a="hs" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>
+ <p class="m" style="margin-top:14px">Fait automatiquement</p><ul class="chk"><li>Voix en ${l}, la même voix</li><li>Sous-titres d’origine effacés</li><li>Sous-titres en ${l} au mot près</li><li>Couleurs ravivées</li></ul></section>
+ <section class="card"><h2>De ton lien TikTok à ta vidéo traduite, en quelques clics</h2><p class="m">Trois étapes, rien d’autre à faire.</p>
+ ${["Colle ton lien TikTok ou dépose ta vidéo","Choisis la langue, la voix et les sous-titres","Télécharge ta vidéo traduite"].map((t,i)=>`<div class="item"><span class="n">${i+1}</span><b style="white-space:normal">${t}</b></div>`).join("")}</section>
+ <section class="card glow"><h2 style="text-align:center">Tes TikToks dans une autre langue, avec la même voix</h2><p class="m" style="text-align:center">Avant · Français → Après · Allemand</p>
+ <ol class="st">${["Colle ton lien TikTok","Choisis la langue","Choisis tes sous-titres","Ta vidéo se crée toute seule (≈ 4 min)","Écoute : c’est la même voix","Télécharge et poste sur TikTok"].map(x=>`<li>${x}</li>`).join("")}</ol></section>
+ <section class="card"><h2>Tout se règle</h2><ul class="chk"><li>3 modes de voix : voix d’origine clonée, bibliothèque ElevenLabs, ta propre voix</li><li>Vitesse et volume de la voix</li><li>Musique d’origine gardée ou retirée</li><li>Titre traduit et incrusté, avec choix de la police</li><li>Retouches : effet miroir, contraste, saturation</li><li>Plusieurs langues d’un coup, une vidéo par langue</li></ul></section>
+ <section class="card faq"><h2>Questions fréquentes</h2>${FQ.map(f=>`<details><summary>${f[0]}</summary><p class="m">${f[1]}</p></details>`).join("")}</section>
+ <a class="btn cta" href="#doubler">Doubler ma première vidéo</a>
+ <div class="sum"><div><b>Prêt à doubler ?</b><br><span class="m">Sans abonnement · coût estimé avant chaque vidéo</span></div><a class="btn" href="#doubler" style="text-decoration:none">Commencer</a></div>`}
