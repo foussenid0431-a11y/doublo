@@ -359,8 +359,6 @@ document.addEventListener("click",async e=>{
     if(go){go.disabled=false;go.style.opacity=1;go.style.cursor="pointer";}
     toast("Vidéo téléchargée ✅");
   }catch(err){toast("Serveur injoignable");}
-},true);
-</script>
 async function generateVideo(url,lang,callback){
   try{
     const r=await fetch(API_URL+"/generate",{
@@ -374,3 +372,5 @@ async function generateVideo(url,lang,callback){
     callback(videoUrl,null);
   }catch(e){callback(null,"Erreur "+e.message);}
 }
+},true);
+</script>
