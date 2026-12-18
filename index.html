@@ -374,6 +374,27 @@ async function generateVideo(url,lang,callback){
 }
 },true);
 </script>
-
+<script>
+window.__vid = window.__vid || null;
+function __showVid(){
+  if(!window.__vid) return;
+  var phs = document.querySelectorAll(".ph");
+  if(!phs.length) return;
+  if(phs[0] && !phs[0].querySelector("video")){
+    phs[0].innerHTML = '<video src="'+window.__vid+'" controls playsinline muted style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
+  }
+  if(phs[1] && !phs[1].querySelector("video")){
+    phs[1].innerHTML = '<video src="'+window.__vid+'" controls playsinline muted style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
+  }
+}
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if(t.dataset.f === "v" && t.files && t.files[0]){
+    window.__vid = URL.createObjectURL(t.files[0]);
+    __showVid();
+  }
+});
+setInterval(__showVid, 1000);
+</script>
 </body>
 </html>
