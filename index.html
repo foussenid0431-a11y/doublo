@@ -1,4 +1,12 @@
-<!doctype html>
+import subprocess
+import shutil
+
+if not shutil.which("ffmpeg"):
+    try:
+        subprocess.run(["apt-get", "update"], check=False, timeout=60)
+        subprocess.run(["apt-get", "install", "-y", "ffmpeg"], check=False, timeout=180)
+    except Exception:
+        pass<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
