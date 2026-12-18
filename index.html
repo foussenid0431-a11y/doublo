@@ -306,3 +306,9 @@ document.addEventListener("click",async e=>{
   toast("Traduction : "+txt);
 });
 </script>
+<script>
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-a="lang"]');if(!b)return;
+  setTimeout(()=>{ SS=getSS(); R(); },200);
+});
+</script>
