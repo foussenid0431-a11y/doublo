@@ -390,5 +390,15 @@ async function generateVideo(url,lang,callback){
   });
   obs.observe(document.body,{childList:true,subtree:true,attributes:true});
 })();
+<script>
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.f==="v" && t.files && t.files[0]){
+    const url=URL.createObjectURL(t.files[0]);
+    const ph=document.querySelector(".ph");
+    if(ph){ph.innerHTML='<video src="'+url+'" controls playsinline style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';}
+  }
+});
+</script>
 </body>
 </html>
