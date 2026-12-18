@@ -392,14 +392,33 @@ async function generateVideo(url,lang,callback){
 })();
 </script>
   <script>
-document.addEventListener("change",e=>{
-  const t=e.target;
-  if(t.dataset.f==="v" && t.files && t.files[0]){
-    const url=URL.createObjectURL(t.files[0]);
-    const ph=document.querySelector(".ph");
-    if(ph){ph.innerHTML='<video src="'+url+'" controls playsinline style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';}
+(function(){
+  var videoUrl = null;
+
+  function applyVideo(){
+    if(!videoUrl) return;
+    var phs = document.querySelectorAll(".ph");
+    if(phs.length > 0){
+      phs[0].innerHTML = '<video src="'+videoUrl+'" controls playsinline muted style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
+    }
+    if(phs.length > 1){
+      phs[1].innerHTML = '<video src="'+videoUrl+'" controls playsinline muted style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
+    }
   }
-});
+
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if(t.dataset.f === "v" && t.files && t.files[0]){
+      videoUrl = URL.createObjectURL(t.files[0]);
+      applyVideo();
+    }
+  });
+
+  var obs = new MutationObserver(function(){
+    if(videoUrl) applyVideo();
+  });
+  obs.observe(document.body, {childList:true, subtree:true});
+})();
 </script>
 </body>
 </html>
