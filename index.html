@@ -361,3 +361,16 @@ document.addEventListener("click",async e=>{
   }catch(err){toast("Serveur injoignable");}
 },true);
 </script>
+async function generateVideo(url,lang,callback){
+  try{
+    const r=await fetch(API_URL+"/generate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:url,lang:lang})
+    });
+    if(!r.ok){callback(null,"Erreur serveur "+r.status);return;}
+    const blob=await r.blob();
+    const videoUrl=URL.createObjectURL(blob);
+    callback(videoUrl,null);
+  }catch(e){callback(null,"Erreur "+e.message);}
+}
