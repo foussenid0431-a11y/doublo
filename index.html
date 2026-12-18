@@ -374,3 +374,22 @@ async function generateVideo(url,lang,callback){
 }
 },true);
 </script>
+<div id="dlZone" style="display:none;text-align:center;margin:20px">
+  <a id="dlLink" download="doublo.mp4" style="display:inline-block;padding:12px 20px;background:#7c6cff;color:#fff;border-radius:10px;font-weight:600;text-decoration:none">⬇ Télécharger la vidéo</a>
+</div>
+<script>
+(function(){
+  const obs=new MutationObserver(()=>{
+    const v=document.querySelector("#realPreview");
+    const z=document.getElementById("dlZone");
+    const a=document.getElementById("dlLink");
+    if(v&&v.src&&z&&a){
+      a.href=v.src;
+      z.style.display="block";
+    }
+  });
+  obs.observe(document.body,{childList:true,subtree:true,attributes:true});
+})();
+</script>
+</body>
+</html>
