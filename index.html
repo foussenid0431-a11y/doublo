@@ -385,7 +385,6 @@ function __showVid(){
   if(phs[1] && !phs[1].querySelector("video")){
     phs[1].innerHTML = '<video src="'+window.__vid+'" controls playsinline muted style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
   phs[1].innerHTML = '<video src="'+window.__vid+'" controls playsinline style="width:100%;height:100%;object-fit:cover;border-radius:20px;'+(S.o.mir?'transform:scaleX(-1);':'')+'"></video>';
-}
 document.addEventListener("change", function(e){
   var t = e.target;
   if(t.dataset.f === "v" && t.files && t.files[0]){
