@@ -290,3 +290,11 @@ document.addEventListener("change",e=>{
   }
 });
 </script>
+<script>
+document.addEventListener("click",async e=>{
+  const b=e.target.closest('[data-a="lang"]');if(!b)return;
+  const lang=b.dataset.v;
+  const txt=await translateReal("CRÉEZ VOS VIDÉOS",lang);
+  toast("Traduction : "+txt);
+});
+</script>
