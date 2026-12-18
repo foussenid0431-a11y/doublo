@@ -414,10 +414,7 @@ async function generateVideo(url,lang,callback){
     }
   });
 
-  var obs = new MutationObserver(function(){
-    if(videoUrl) applyVideo();
-  });
-  obs.observe(document.body, {childList:true, subtree:true});
+   
 })();
 </script>
 </body>
