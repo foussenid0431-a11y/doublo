@@ -335,5 +335,29 @@ document.addEventListener("click",async e=>{
   }catch(err){toast("Serveur injoignable");}
 },true);
 </script>
-S.vids.push({n:"Vidéo téléchargée",d:30});
-if(window.R)window.R();
+<script>
+document.addEventListener("click",async e=>{
+  const b=e.target.closest('[data-a="add"]');if(!b)return;
+  const input=document.querySelector("#lk");
+  if(!input||!input.value)return;
+  const url=input.value.trim();
+  if(!/^https?:\/\//.test(url))return;
+  e.preventDefault();e.stopPropagation();
+  toast("Téléchargement en cours…");
+  try{
+    const r=await fetch("https://doublo-gateway.onrender.com/download",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:url})
+    });
+    if(!r.ok){toast("Erreur téléchargement");return;}
+    const blob=await r.blob();
+    const v=document.getElementById("preview");
+    if(v){v.src=URL.createObjectURL(blob);v.style.display="block";v.scrollIntoView({behavior:"smooth"});}
+    // Activer le bouton Générer
+    const go=document.querySelector('[data-a="go"]');
+    if(go){go.disabled=false;go.style.opacity=1;go.style.cursor="pointer";}
+    toast("Vidéo téléchargée ✅");
+  }catch(err){toast("Serveur injoignable");}
+},true);
+</script>
