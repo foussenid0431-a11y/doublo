@@ -390,7 +390,8 @@ async function generateVideo(url,lang,callback){
   });
   obs.observe(document.body,{childList:true,subtree:true,attributes:true});
 })();
-<script>
+</script>
+  <script>
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.dataset.f==="v" && t.files && t.files[0]){
