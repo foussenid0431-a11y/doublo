@@ -385,11 +385,22 @@ function __showVid(){
   if(phs[1] && !phs[1].querySelector("video")){
     phs[1].innerHTML = '<video src="'+window.__vid+'" controls playsinline muted style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
   phs[1].innerHTML = '<video src="'+window.__vid+'" controls playsinline style="width:100%;height:100%;object-fit:cover;border-radius:20px;'+(S.o.mir?'transform:scaleX(-1);':'')+'"></video>';
-document.addEventListener("change", function(e){
+document.addEventListener("change", async function(e){
   var t = e.target;
   if(t.dataset.f === "v" && t.files && t.files[0]){
     window.__vid = URL.createObjectURL(t.files[0]);
     __showVid();
+    try{
+      var fd = new FormData();
+      fd.append("file", t.files[0]);
+      var r = await fetch("https://doublo-gateway.onrender.com/upload", {method:"POST", body:fd});
+      var j = await r.json();
+      if(j && j.url){
+        window.__vid = "https://doublo-gateway.onrender.com" + j.url;
+        localStorage.setItem("doublo_vid", window.__vid);
+        __showVid();
+      }
+    }catch(err){}
   }
 });
 setInterval(__showVid, 1000);
