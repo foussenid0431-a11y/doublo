@@ -278,3 +278,15 @@ window.translateReal=async function(text,lang){
 </body>
 </html>
 <style>.ph.after{transform:none!important}</style>
+<video id="preview" controls playsinline style="display:none;width:100%;border-radius:14px;margin-top:12px"></video>
+<script>
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.f==="v" && t.files && t.files[0]){
+    const v=document.getElementById("preview");
+    v.src=URL.createObjectURL(t.files[0]);
+    v.style.display="block";
+    v.scrollIntoView({behavior:"smooth"});
+  }
+});
+</script>
