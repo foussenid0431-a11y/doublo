@@ -377,8 +377,7 @@ async function generateVideo(url,lang,callback){
 <script>
 window.__vid = window.__vid || null;
   try{ var __saved = localStorage.getItem("doublo_vid"); if(__saved) window.__vid = __saved; }catch(e){}
-  window.__vid = window.__vid || null;
-try{ var __saved = localStorage.getItem("doublo_vid"); if(__saved) window.__vid = __saved; }catch(e){}
+  
 setTimeout(__showVid, 300);
 function __showVid(){
   if(!window.__vid) return;
