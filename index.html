@@ -50,7 +50,7 @@ input[type=checkbox]{width:20px;height:20px}
 .sty.on{border-color:var(--p)}.sty i{display:block;font:800 17px Montserrat,Roboto,sans-serif;font-style:normal;text-shadow:-1px -1px 0 #000,1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000;margin-bottom:6px}
 .sty u{text-decoration:none;outline:2px solid #ef4444;padding:0 3px}.sty em{color:#5eead4;font-style:normal}.sty small{font-size:12px;opacity:.8}
 details summary{cursor:pointer;color:var(--p2);padding:8px 0}
-.sum{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));background:var(--s);border-top:1px solid var(--b);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}
+.sum{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),var(--s);border:1px solid rgba(169,155,255,.5);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:20;box-shadow:0 24px 50px -18px rgba(0,0,0,.8),0 0 0 1px rgba(94,234,212,.25)}
 .sum>div{max-width:760px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
 nav a{flex:1;text-align:center;padding:16px 4px;color:var(--m);text-decoration:none;font-size:14px}nav a.on{color:var(--t);box-shadow:0 -2px 0 var(--p) inset}
@@ -348,18 +348,19 @@ async function ttsChunk(text,voice,lang){const r=await fetch("https://api.tts.ai
    if(!a.ok)throw new Error("Audio généré mais téléchargement impossible.");return await a.blob()}
   if(j.status=="failed")throw new Error("La génération de voix a échoué, réessaie.")}
  throw new Error("La voix met trop longtemps à se générer, réessaie.")}
-const GATEWAY="https://doublo-gateway.onrender.com";
+const GATEWAY="https://doublo-gateway.onrender.com";fetch(GATEWAY+"/").catch(()=>{});
 async function gatewayTTS(text,voiceId){const pct=Math.round(((S.im.vspeed||1)*1.12-1)*100);
  const rate=(pct>=0?"+":"")+pct+"%";
  const clean=text.replace(/…/g,".").replace(/\s+/g," ").trim();
- const parts=chunksOf(clean,1200),blobs=[];
- for(let i=0;i<parts.length;i++){status("🎙️ Voix humaine « "+S.voice+" » : morceau "+(i+1)+"/"+parts.length+"…",30+20*i/parts.length);
+ const parts=chunksOf(clean,1200);
+ status("🎙️ Voix humaine « "+S.voice+" » en génération…",34);
+ const blobs=await Promise.all(parts.map(async part=>{
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),150000);
   try{const r=await fetch(GATEWAY+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({text:parts[i],voice:voiceId,rate,pitch:"+6Hz"}),signal:ctl.signal});
+   body:JSON.stringify({text:part,voice:voiceId,rate,pitch:"+6Hz"}),signal:ctl.signal});
    if(!r.ok)throw new Error("gateway "+r.status);
-   const b=await r.blob();if(b.size<1000)throw new Error("audio vide");blobs.push(b)}
-  finally{clearTimeout(to)}}
+   const b=await r.blob();if(b.size<1000)throw new Error("audio vide");return b}
+  finally{clearTimeout(to)}}));
  return new Blob(blobs,{type:"audio/mpeg"})}
 async function makeTTS(text,code){
  if(S.o.auto&&S.gender){const auto=(S.gender=="F"?VX.F:VX.H).find(v=>v[3]==code);
@@ -392,7 +393,7 @@ function drawSubs(g,W,H,text,style){if(!text)return;const words=text.split(/\s+/
    g.fillText(w,x,y);x+=g.measureText(w+" ").width})})}
 async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l’écran ouvert…",55);
  const v=await mediaEl("video",file);const vw=v.videoWidth||720,vh=v.videoHeight||1280;
- const sc=Math.min(1,720/vw),W=Math.round(vw*sc/2)*2,H=Math.round(vh*sc/2)*2;
+ const sc=Math.min(1,540/vw),W=Math.round(vw*sc/2)*2,H=Math.round(vh*sc/2)*2;
  const c=$("#rcv")||document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
  const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();await ac.resume();
  const dest=ac.createMediaStreamDestination();
@@ -429,8 +430,8 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
    drawSubs(g,W,H,subChunks[idx],S.style)}}
  const type=["video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
  if(!type)throw new Error("Ton navigateur ne sait pas enregistrer la vidéo. Essaie Chrome ou Edge récent.");
- const stream=new MediaStream(c.captureStream(30).getVideoTracks().concat(dest.stream.getAudioTracks()));
- const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:6000000}),data=[];
+ const stream=new MediaStream(c.captureStream(24).getVideoTracks().concat(dest.stream.getAudioTracks()));
+ const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:2800000}),data=[];
  rec.ondataavailable=e=>data.push(e.data);const stopped=new Promise(r=>rec.onstop=r);
  rec.start();const t0=performance.now();let elapsed0=0;
  if(au){au.currentTime=0;au.play().catch(()=>{})}
@@ -534,7 +535,7 @@ function V1(){
  ${acc("mus","Musique",S.o.mus?"Son d’origine en fond, sous la voix":"Son d’origine coupé",sw("mus","Garder le son d’origine en fond"))}
  ${acc("img","Image et montage",(S.o.mir?"Miroir · ":"")+"couleurs retouchées · bords coupés",sw("mir","Effet miroir","L’image est retournée.")+`<div class="row"><label class="m" style="flex:1">Couper au début (s)<input type="number" step=".1" min="0" value="${S.im.cb}" data-i="cb"></label><label class="m" style="flex:1">Couper à la fin (s)<input type="number" step=".1" min="0" value="${S.im.cf}" data-i="cf"></label></div>`+rg("ct","Contraste",.8,1.4,.001)+rg("sa","Saturation",.8,1.4,.001)+rg("ne","Netteté",0,1,.05)+rg("lu","Luminosité",-.2,.2,.001)+rg("ch","Chaleur des couleurs",0,100,1))}
  ${acc("scr","Script",S.o.scr?(S.sm=="m"?"Modifié par l’IA gratuite":"Ton propre script"):"Traduit tel quel · l’IA peut le modifier",sw("scr","Modifier le script","Dis à l’IA ce que tu veux changer, ou écris ton propre script.")+(S.o.scr?`<div class="tabs"><button data-a="sm" data-v="m" class="${S.sm=="m"?"on":""}">Modifier le script</button><button data-a="sm" data-v="o" class="${S.sm=="o"?"on":""}">Mon propre script</button></div>${S.sm=="m"?sw("scd","Script différent","60 % des mots changés, même sens, même timing")+`<div class="tabs">${["Même style","Naturel","Viral","Intense"].map((x,i)=>`<button data-a="sc" data-v="${i}" class="${S.sc==i?"on":""}">${x}</button>`).join("")}</div>`:""}<textarea data-t="sn" maxlength="3000" placeholder="${S.sm=="m"?"Une consigne en plus ? (facultatif) Ex. : rends le hook plus percutant.":"Écris ton script ici, dans la langue du doublage"}">${esc(S.sn)}</textarea><p class="m" id="snc">${S.sn.length} / 3000</p>`:""))}</section>
- ${sup(4)}<div class="sum" id="sum"></div>`}
+ ${sup(4)}<button class="btn cta" data-a="go" style="margin:18px 0 8px;font-size:19px;padding:18px">🚀 Générer la vidéo</button><p class="m" style="text-align:center">Effacement des anciens sous-titres · effet miroir · montage : activés dans les options ci-dessus.</p><div class="sum" id="sum"></div>`}
 function V2(){const minsTot=hist.reduce((x,h)=>x+(h.mn||0),0);
  return`<h1>Mes vidéos</h1><section class="card"><h2>En résumé</h2><div class="tot"><div><b>${hist.length}</b><span class="m">Vidéos créées</span></div><div><b>${minsTot.toFixed(1).replace(".",",")} min</b><span class="m">De vidéo générée</span></div><div><b>0 €</b><span class="m">Dépensé</span></div></div><p class="m" style="margin-top:10px">Tes vidéos sont gardées sur cet appareil. Pense à les télécharger pour les conserver ailleurs.</p></section>
  <h2>Vidéos terminées</h2>${hist.length?hist.map((h,i)=>`<div class="card"><div class="row" style="align-items:center"><b style="flex:1">${esc(h.n)}</b><span class="m">${h.l.map(esc).join(", ")}</span></div><p class="m">${h.id?"Prête":"Ancienne simulation, aucun fichier"} · ${tm(h.d||Math.max(10,Math.round((h.mn||0)*60)))} · ${h.k=="erase"?"sous-titres effacés":h.m=="orig"?"voix d’origine gardée":h.m=="lib"?"voix IA gratuite":"ma voix"} · ${h.t.slice(0,10)}</p><div class="bar" style="margin:6px 0"><i style="width:100%;background:#4ade80"></i></div><div class="row"><button class="btn sec" data-a="see" data-i="${i}" style="flex:1">Voir</button><button class="btn sec" data-a="dl" data-i="${i}" style="flex:1">Télécharger</button></div></div>`).join(""):`<div class="card"><p>Aucune vidéo pour l’instant.</p><a class="btn" href="#doubler" style="text-decoration:none;display:inline-block">Doubler ma première vidéo</a></div>`}`}
@@ -575,7 +576,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]")
   if(!/^https?:\/\/\S+\.\S+/.test(x))return toast("Colle un lien complet qui commence par https://");
   let title=x.replace(/^https?:\/\/(www\.)?/,"").slice(0,40);
   try{const r=await fetch("https://noembed.com/embed?url="+encodeURIComponent(x));const d=await r.json();if(d.title)title=d.title.slice(0,60)}catch(err){}
-  toast("⬇ Récupération de la vidéo sans filigrane… ça peut prendre une minute si le serveur se réveille.");
+  fetch(GATEWAY+"/").catch(()=>{});toast("⬇ Récupération de la vidéo sans filigrane… ça peut prendre une minute si le serveur se réveille.");
   try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),240000);
    const r=await fetch(GATEWAY+"/download",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({url:x}),signal:ctl.signal});clearTimeout(to);
