@@ -105,14 +105,14 @@ const acc=(k,ti,su,b)=>`<details class="acc" data-k="${k}" ${S.open.has(k)?"open
 const rg=(k,l,a,b,c)=>`<label class="m" style="display:block;margin-top:10px">${l} <b id="r_${k}">${S.im[k]}</b><input type="range" min="${a}" max="${b}" step="${c}" value="${S.im[k]}" data-i="${k}"></label>`;
 const LT=["🇫🇷 Français","🇬🇧 Anglais","🇩🇪 Allemand","🇯🇵 Japonais","🇧🇷 Brésilien","🇲🇽 Mexicain","🇷🇺 Russe"],LO=LG.filter(l=>!LT.includes(l));
 const PRE=[["Même voix",{mode:"orig",style:0,subs:1}],["Voix pro",{mode:"lib",style:3,subs:1}],["Sans sous-titres",{mode:"orig",style:0,subs:0}]];
-function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs}
+function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs;S.o.mus=1;S.o.mir=1;S.o.mont=1;S.o.scr=0;S.o.tit=1}
 function s1(){return`<section class="card"><h2>${nb(1)}Ajoute tes vidéos</h2>
  <label class="drop big"><b style="color:var(--t)">Choisis tes vidéos</b><small class="m" style="display:block">Depuis ta galerie ou tes fichiers</small><input type="file" accept="video/*" multiple hidden data-f="v"></label>
  <p class="m" style="text-align:center;margin:8px 0">OU</p>
  <div class="card in" style="margin:0"><p style="margin:0 0 8px"><span class="badge" style="padding:1px 8px;color:var(--c)">Nouveau</span> <b>Colle un lien de vidéo</b></p><div class="row"><input type="url" id="lk" placeholder="TikTok, Instagram, …" aria-label="Lien de la vidéo"><button class="btn" data-a="add">Ajouter</button></div><p class="m" style="margin:8px 0 0">Un lien sert à vérifier la vidéo : pour doubler, importe ensuite le fichier.</p></div>
  ${S.vids.map((v,i)=>`<div class="item"><b>${esc(v.n)}</b>${v.real?`<span class="m">${tm(v.d)}</span>`:`<input class="dn" type="number" min="5" value="${v.d}" data-d="${i}" aria-label="Durée estimée en secondes"><span class="m">s</span>`}<button class="x" data-a="rm" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")}
  ${S.vids.length?`<div class="row" style="align-items:center;margin-top:10px"><label class="btn sec">+ Ajouter des vidéos<input type="file" accept="video/*" multiple hidden data-f="v"></label><span class="m">${S.vids.length} vidéo${S.vids.length>1?"s":""}</span><button class="lk" data-a="clr">Tout retirer</button></div>`:""}
- <p class="m" style="margin-top:10px">La vidéo finale garde la même durée et le même format vertical que ta vidéo d’origine : seule la langue change.${cfg.max?` Durée limitée à ${tm(cfg.max)}.`:""}</p></section>`}
+ <p class="m" style="margin-top:10px">La vidéo finale garde le format de ta vidéo d’origine. Si la voix doublée est plus longue, la vidéo est prolongée pour la laisser finir.${cfg.max?` Durée limitée à ${tm(cfg.max)}.`:""}</p></section>`}
 function sup(n){return`<section class="card"><h2>${nb(n)}Suppression des sous-titres</h2><div class="tabs"><button data-a="er" data-v="c" class="${S.er=="c"?"on":""}">Classique <small>rapide</small></button><button data-a="er" data-v="p" class="${S.er=="p"?"on":""}">Pro <small>reconstruction</small></button></div><p class="m">${S.er=="c"?"Floute la zone des anciens sous-titres : rapide et propre, les nouveaux sous-titres passent par-dessus.":"Reconstruit la zone des anciens sous-titres au lieu de la flouter : meilleur rendu sur fond uni, moins bon sur fond détaillé. Règle la hauteur de la zone dans Réglages."}</p></section>`}
 
 const SS=[["CRÉEZ VOS VIDÉOS","Contour noir"],["<u>CRÉEZ</u> VOS VIDÉOS","Mot encadré"],["<em>CRÉEZ</em> VOS VIDÉOS","Mot en couleur"],["<s>CRÉEZ</s> VOS VIDÉOS","Mot en jaune"],["Créez","Mot par mot"],["<b class=\"bl\">CRÉEZ</b> VOS VIDÉOS","Mot encadré bleu"],["<i class=\"it\">CRÉEZ VOS VIDÉOS</i>","Comme l’original"]];
@@ -152,7 +152,7 @@ function V5(){if(S.run||S.done)return V1();return`<h1>Effacer les sous-titres</h
 function V6(){return`<h1>Pré-réglages</h1><p class="m">Tes réglages préférés, prêts en un clic pour chaque vidéo.</p><section class="card glow"><h2>Tout réglé, à chaque vidéo</h2><p class="m">Choisis une fois la langue, ta voix, tes sous-titres et ta musique. Ensuite, il ne reste qu’à appuyer sur « Générer ».</p>${["Crée ton pré-réglage (4 choix)","Sur « Doubler », coche « Pré-réglage »","Il reste coché : ajoute ta vidéo, puis « Générer »"].map((x,i)=>`<div class="item"><span class="n">${i+1}</span><b style="white-space:normal">${x}</b></div>`).join("")}</section><h2>Prêts à l’emploi</h2><p class="m">Utilise-les tels quels, ou copie-les pour les changer à ta façon.</p>${PRE.map(p=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>${p[0]}</h2><span class="badge">Prêt à l’emploi</span></div><p class="m">Langue : au choix, à chaque vidéo<br>Voix : ${p[1].mode=="orig"?"une voix IA gratuite (celle de ta vidéo)":"voix IA gratuite (homme ou femme, selon ta vidéo)"}<br>Sous-titres : ${p[1].subs?SS[p[1].style][1]+" · ceux d’origine effacés":"aucun (ceux d’origine effacés)"}<br>Titres : traduits · Musique : d’origine gardée<br>Image : effet miroir · petit montage · Script : gardé tel quel</p><button class="btn" data-a="usepre" data-v="${p[0]}" style="width:100%">Utiliser pour mes vidéos</button></div>`).join("")}<div class="note">« Mes pré-réglages » (créer, modifier, supprimer, 12 au maximum) arrive à la prochaine étape.</div>`}
 function V8(){const m=month(),c=cfg.cap;return`<h1>Coûts</h1><p class="m">Ce que tu dépenses, jour par jour.</p><section class="card"><div class="note2"><span class="m">CE MOIS-CI</span><br><b style="font-size:28px">${fmt(m)}</b> <span class="m">sur ${fmt(c)}</span><div class="bar"><i style="width:${Math.min(100,m/Math.max(c,.01)*100)}%"></i></div></div><div class="okbox">Une vidéo ratée, ou annulée avant que la voix soit faite, ne te coûte rien : elle n’est pas comptée.</div>${hist.length?hist.map(h=>`<div class="item"><b>${esc(h.n)}</b><span class="m">${h.t.slice(0,10)}</span><span>${fmt(h.c)}</span></div>`).join(""):`<p class="m">Pas encore de coûts.</p>`}</section>`}
 const HL=[["🇬🇧","Anglais","GONE"],["🇩🇪","Allemand","WEG"],["🇯🇵","Japonais","消えた"],["🇧🇷","Brésilien","SUMIU"],["🇲🇽","Mexicain","SE FUE"],["🇷🇺","Russe","ИСЧЕЗ"]];
-const FQ=[["Quelle voix est utilisée ?","Une voix IA gratuite parle dans la nouvelle langue. Tu peux aussi garder le son d’origine avec les sous-titres traduits, ou enregistrer ta propre voix. Le clonage de voix n’existe pas en gratuit fiable."],["Dans quelles langues ?","32 langues, dont l’anglais, l’allemand, le japonais, le brésilien, le mexicain, le russe, l’italien, le coréen, le chinois, l’arabe, l’hindi et le turc. Une même vidéo peut sortir dans plusieurs langues d’un coup."],["Combien de temps faut-il ?","Quelques minutes par vidéo. Plusieurs vidéos peuvent avancer en même temps."],["Quelles vidéos ai-je le droit de doubler ?","Tes propres vidéos, ou celles pour lesquelles tu as les droits."],["Combien ça coûte ?","Rien : Doublo utilise des moteurs gratuits sans clé. Chaque service gratuit a sa limite quotidienne ; si elle est atteinte, réessaie plus tard."]];
+const FQ=[["Quelle voix est utilisée ?","Une voix IA gratuite parle dans la nouvelle langue. Tu peux aussi garder le son d’origine avec les sous-titres traduits, ou enregistrer ta propre voix. Le clonage de voix n’existe pas en gratuit fiable."],["Dans quelles langues ?","32 langues, dont l’anglais, l’allemand, le japonais, le brésilien, le mexicain, le russe, l’italien, le coréen, le chinois, l’arabe, l’hindi et le turc. Une même vidéo peut sortir dans plusieurs langues d’un coup."],["Combien de temps faut-il ?","Quelques minutes par vidéo, générées une après l’autre. Garde l’écran ouvert pendant le montage."],["Quelles vidéos ai-je le droit de doubler ?","Tes propres vidéos, ou celles pour lesquelles tu as les droits."],["Combien ça coûte ?","Rien : Doublo utilise des moteurs gratuits sans clé. Chaque service gratuit a sa limite quotidienne ; si elle est atteinte, réessaie plus tard."]];
 function V0(){S.hl=S.hl||"Anglais";S.hs=S.hs||0;const n=hist.length,c=HL.find(x=>x[1]==S.hl)||HL[0],sb=(t,i)=>`<div class="sb s${i}"><b>${t}</b></div>`,l=c[1].toLowerCase();
  return`<section class="hero"><span class="badge"><i>✓</i>${n?n+" vidéo"+(n>1?"s":"")+" doublée"+(n>1?"s":"")+" · ":""}32 langues</span>
  <h1>Tes vidéos dans <span class="grad">32 langues</span>, avec une voix IA gratuite.</h1>
@@ -162,9 +162,9 @@ function V0(){S.hl=S.hl||"Anglais";S.hs=S.hs||0;const n=hist.length,c=HL.find(x=
  <div class="chips" style="justify-content:center">${HL.map(x=>`<button class="chip ${x[1]==S.hl?"on":""}" data-a="hl" data-v="${x[1]}">${x[0]} ${x[1]}</button>`).join("")}</div>
  <div class="pairs" style="margin-top:12px"><div><div class="ph">${sb("IL DÉGAGE CE",0)}<span>AVANT</span></div><p class="m" style="text-align:center">Français · vidéo d’origine</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div>
  <div><div class="ph after">${sb(c[2],S.hs)}<span>APRÈS</span></div><p class="m" style="text-align:center">${c[1]} · ${SS[S.hs][1]}</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div></div>
- <h2 style="margin-top:18px">Sous-titres</h2><p class="m">Les 4 styles du logiciel · clique pour essayer</p>
+ <h2 style="margin-top:18px">Sous-titres</h2><p class="m">Les 7 styles de sous-titres · clique pour essayer</p>
  <div class="styles">${SS.map((s,i)=>`<button class="sty ${S.hs==i?"on":""}" data-a="hs" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>
- <p class="m" style="margin-top:14px">Fait automatiquement</p><ul class="chk"><li>Voix en ${l}, une voix IA gratuite</li><li>Sous-titres d’origine effacés</li><li>Sous-titres en ${l} au mot près</li><li>Couleurs ravivées</li></ul></section>
+ <p class="m" style="margin-top:14px">Fait automatiquement</p><ul class="chk"><li>Voix en ${l}, une voix IA gratuite</li><li>Sous-titres d’origine effacés</li><li>Sous-titres en ${l} incrustés</li><li>Couleurs ravivées</li></ul></section>
  <section class="card"><h2>De ta vidéo à ta vidéo traduite, en quelques clics</h2><p class="m">Trois étapes, rien d’autre à faire.</p>
  ${["Importe ta vidéo (un lien TikTok sert à la vérifier)","Choisis la langue, la voix et les sous-titres","Télécharge ta vidéo traduite"].map((t,i)=>`<div class="item"><span class="n">${i+1}</span><b style="white-space:normal">${t}</b></div>`).join("")}</section>
  <section class="card glow"><h2 style="text-align:center">Tes vidéos dans une autre langue, avec une voix IA gratuite</h2><p class="m" style="text-align:center">Avant · Français → Après · Allemand</p>
@@ -318,7 +318,9 @@ async function gatewayTTS(text,voiceId){const pct=Math.round(((S.im.vspeed||1)*1
    const b=await r.blob();if(b.size<1000)throw new Error("audio vide");blobs.push(b)}
   finally{clearTimeout(to)}}
  return new Blob(blobs,{type:"audio/mpeg"})}
-async function makeTTS(text,code){const sel=[...VX.F,...VX.H].find(v=>v[0]==S.voice);
+async function makeTTS(text,code){let sel=[...VX.F,...VX.H].find(v=>v[0]==S.voice);
+ if(!sel||sel[3]!=code){const native=(isFemale()?VX.F:VX.H).find(v=>v[3]==code);
+  if(native){sel=native;S.voice=native[0]}}
  if(sel&&sel[3]==code){try{return await gatewayTTS(text,sel[2])}
   catch(e){status("🎙️ Serveur de voix humaine injoignable, secours voix gratuite…",30)}}
  const pair=TTSV[code]||TTSV.en,voice=pair[isFemale()?0:1],parts=chunksOf(text,450),blobs=[];
@@ -352,7 +354,7 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
  if(o.audioBlob){au=await mediaEl("audio",o.audioBlob);auDur=isFinite(au.duration)?au.duration:0;
   const as=ac.createMediaElementSource(au),ag=ac.createGain();ag.gain.value=S.im.vvol==null?1:S.im.vvol;
   as.connect(ag);ag.connect(dest)}
- const start=Math.min(S.im.cb||0,Math.max(0,v.duration-1)),end=Math.max(start+1,v.duration-(S.im.cf||0));
+ const start=Math.min(S.im.cb||0,Math.max(0,v.duration-1));let end=Math.max(start+1,v.duration-(S.im.cf||0));if(cfg.max>0)end=Math.min(end,start+cfg.max);
  const base=end-start,total=o.eraseOnly||S.mode=="orig"?base:Math.max(base,auDur||base);
  let segs=[[0,base]];
  if(S.o.mont&&!o.eraseOnly&&base>50)segs=[[0,20],[40,Math.min(60,base)],[20,40],[60,base]].filter(s=>s[1]>s[0]);
@@ -400,29 +402,31 @@ async function generate(){const fileVids=S.vids.filter(v=>v.file),erase=S.kind==
  if(!fileVids.length)return toast("Importe le fichier vidéo : un lien seul ne peut pas être doublé gratuitement.");
  if(!erase&&!S.langs.size)return toast("Choisis une langue.");
  if(!erase&&S.mode=="own"&&!S.ownBlob)return toast("Enregistre ou importe d’abord ta voix (mode « Ma voix enregistrée »).");
+ if(S.preOn&&!erase)applyPre(S.pre);
  S.run={msg:"Préparation…",p:2};S.done=null;R();const jobs=[];
  try{for(const vid of fileVids){let transcript="";
    const ownScript=S.o.scr&&S.sm=="o"&&S.sn.trim();
    if(!erase&&!ownScript)transcript=await transcribe(vid.file);
    const targets=erase?[null]:[...S.langs];
    for(const lang of targets){const code=lang?langCode(lang):S.src;let script="",audioBlob=null,titleText=S.title||"";
-    if(!erase){script=ownScript?S.sn.trim():await translate(transcript,S.src,code);
+    if(!erase){const srcText=S.o.pays?transcript.replace(/les Français/gi,"les habitants du pays visé").replace(/en France/gi,"dans le pays visé"):transcript;
+     script=ownScript?S.sn.trim():await translate(srcText,S.src,code);
      if(S.o.scr&&S.sm=="m"){status("✨ L’IA gratuite retravaille le script…",26);
       const styles=["même style","style naturel","style viral, accroche forte","style intense"];
       script=await aiText("Réécris ce script de vidéo en langue code "+code+", "+styles[S.sc]+
        (S.o.scd?", change environ 60 % des mots en gardant le même sens et la même durée":"")+
        (S.sn.trim()?". Consigne : "+S.sn.trim():"")+". Réponds uniquement avec le script, sans titre :\n"+script)}
      if(titleText&&S.o.tit)titleText=await translate(titleText,S.src,code);
-     if(S.o.pays&&lang)script=script.replace(/les Français/gi,"les habitants du pays visé");
      if(S.mode=="lib")audioBlob=await makeTTS(script,code);
      else if(S.mode=="own")audioBlob=S.ownBlob}
     S.lastFile=vid.file;S.lastAudio=audioBlob;S.lastScript=script;S.lastTitle=titleText;S.lastLang=lang;
+    if(S.lastOrigUrl)URL.revokeObjectURL(S.lastOrigUrl);S.lastOrigUrl=URL.createObjectURL(vid.file);
     const out=await renderVideo(vid.file,{script,audioBlob,titleText,eraseOnly:erase});
     const job={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),k:S.kind,t:new Date().toISOString(),
      n:vid.n,l:erase?["Sans sous-titres"]:[lang],m:S.mode,v:S.voice,c:0,mn:out.dur/60,d:out.dur,
-     script,srt:script?srtOf(script,out.dur):""};
+     script,srt:script?srtOf(script,out.dur):"",ext:out.blob.type.includes("mp4")?"mp4":"webm"};
     await idbPut(job.id,out.blob);hist.unshift(job);ls.set("hist",hist);
-    job.url=URL.createObjectURL(out.blob);jobs.push(job)}}
+    job.url=URL.createObjectURL(out.blob);S.lastJobId=job.id;jobs.push(job)}}
   S.done=jobs[jobs.length-1];S.doneJobs=jobs;S.run=null;R();
   toast(jobs.length>1?jobs.length+" vidéos prêtes 🎉":"Ta vidéo est prête 🎉")}
  catch(e){S.run=null;if(jobs.length){S.done=jobs[jobs.length-1];S.doneJobs=jobs}
@@ -436,12 +440,17 @@ function V1(){
   ${j.url?`<video controls playsinline src="${j.url}" style="width:100%;max-width:360px;display:block;margin:auto;border-radius:14px;background:#000"></video>`:`<p class="m">Cette vidéo vient d’une ancienne simulation : aucun fichier n’existe. Régénère-la avec le vrai moteur.</p>`}
   <p class="m" style="text-align:center">${esc(j.n)} · ${j.l.map(esc).join(", ")} · ${tm(j.d||0)} · gratuit</p>
   ${S.doneJobs&&S.doneJobs.length>1?`<p class="m" style="text-align:center">${S.doneJobs.length} vidéos créées : retrouve-les toutes dans « Vidéos ».</p>`:""}
-  ${j.url?`<a class="btn" href="${j.url}" download="doublo-${j.id}.${j.url.includes("mp4")?"mp4":"webm"}" style="display:block;text-align:center;text-decoration:none;margin-top:10px">⬇ Télécharger la vidéo</a>`:""}
+  ${j.url&&S.lastOrigUrl&&S.lastJobId==j.id?`<h2 style="margin-top:14px">Avant / Après</h2>
+  <div style="display:flex;gap:8px"><div style="flex:1"><p class="m" style="text-align:center"><b>AVANT</b> · originale</p><video id="cmpA" playsinline muted src="${S.lastOrigUrl}" style="width:100%;border-radius:12px;background:#000"></video></div>
+  <div style="flex:1"><p class="m" style="text-align:center"><b>APRÈS</b> · doublée</p><video id="cmpB" playsinline src="${j.url}" style="width:100%;border-radius:12px;background:#000"></video></div></div>
+  <div class="row" style="margin-top:8px"><button class="btn sec" data-a="cmpplay" style="flex:1">▶ Lire les deux</button><button class="btn sec" data-a="cmpsound" style="flex:1">🔊 Son : Après</button></div>`:""}
+  ${j.url?`<button class="btn" data-a="share" style="width:100%;margin-top:10px">📲 Enregistrer dans ma galerie</button>
+  <a class="btn sec" href="${j.url}" download="doublo-${j.id}.${j.ext||"mp4"}" style="display:block;text-align:center;text-decoration:none;margin-top:8px">⬇ Télécharger la vidéo (.${j.ext||"mp4"})</a>`:""}
   ${j.srt?`<button class="btn sec" data-a="srt" style="width:100%;margin-top:8px">⬇ Télécharger les sous-titres (.srt)</button>`:""}
   ${j.script?`<details class="acc"><summary><span><b>Script de la vidéo</b></span></summary><div class="ab"><p>${esc(j.script)}</p></div></details>`:""}
   </section>
   <section class="card"><h2>Changer le style des sous-titres</h2><div class="styles">${SS.map((s,i)=>`<button class="sty ${S.style==i?"on":""}" data-a="sty" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>
-  ${S.lastFile?`<button class="btn sec" data-a="regen" style="width:100%;margin-top:10px">Régénérer avec ce style</button>`:""}</section>
+  ${S.lastFile&&S.lastJobId==j.id&&j.k!="erase"?`<button class="btn sec" data-a="regen" style="width:100%;margin-top:10px">Régénérer avec ce style</button>`:""}</section>
   <button class="btn" data-a="new" style="width:100%">Doubler une autre vidéo</button>`}
  const cs=[...S.langs];
  const tcode=S.langs.size?langCode([...S.langs][0]):"en";
@@ -517,7 +526,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]")
  else if(a=="prev"){e.stopPropagation();const name=t.dataset.v;S.voice=name;R();
   const v=[...VX.F,...VX.H].find(x=>x[0]==name);
   if(!v)return toast("Voix introuvable.");
-  const phrases={fr:"Bonjour, je suis la voix "+name.split(" ")[0]+", voici mon aperçu.",en:"Hello, I am "+name.split(" ")[0]+", this is my voice preview.",es:"Hola, soy "+name.split(" ")[0]+", esta es mi voz.",it:"Ciao, sono "+name.split(" ")[0]+", questa è la mia voce.",pt:"Olá, eu sou "+name.split(" ")[0]+", esta é a minha voz.",hi:"Namaste, main "+name.split(" ")[0]+" hoon.",ja:"Konnichiwa, watashi wa "+name.split(" ")[0]+" desu.",zh:"Ni hao, wo shi "+name.split(" ")[0]+"."};
+  const phrases={fr:"Bonjour, je suis la voix "+name.split(" ")[0]+", voici mon aperçu.",en:"Hello, I am "+name.split(" ")[0]+", this is my voice preview.",es:"Hola, soy "+name.split(" ")[0]+", esta es mi voz.",it:"Ciao, sono "+name.split(" ")[0]+", questa è la mia voce.",pt:"Olá, eu sou "+name.split(" ")[0]+", esta é a minha voz.",hi:"Namaste, main "+name.split(" ")[0]+" hoon.",ja:"Konnichiwa, watashi wa "+name.split(" ")[0]+" desu.",zh:"Ni hao, wo shi "+name.split(" ")[0]+".",de:"Hallo, ich bin "+name.split(" ")[0]+", das ist meine Stimme.",ar:"Marhaban, ana "+name.split(" ")[0]+", hadha sawti.",ru:"Privet, ya "+name.split(" ")[0]+", eto moy golos.",ko:"Annyeonghaseyo, jeoneun "+name.split(" ")[0]+"imnida."};
   try{window._prevCache=window._prevCache||{};
    if(!window._prevCache[v[2]]){toast("🎙️ Génération de l’aperçu de « "+name+" »…");
     try{window._prevCache[v[2]]=await gatewayTTS(phrases[v[3]]||phrases.en,v[2])}
@@ -571,7 +580,26 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]")
   S.er=p.er;S.dm=p.dm;S.preOn=0;location.hash="#doubler";R();toast("Pré-réglage « "+p.name+" » appliqué ✅")}
  else if(a=="delpre"){e.stopPropagation();const custom=ls.get("presets",[]);
   custom.splice(+t.dataset.i,1);ls.set("presets",custom);R()}
- else if(a=="wipe"){e.stopPropagation();hist=[];ls.set("hist",hist);await idbClear();toast("Historique et vidéos effacés.");R()}
+ else if(a=="share"){e.stopPropagation();const j=S.done;if(!j)return;
+  let blob=null;try{blob=await idbGet(j.id)}catch(err){}
+  if(!blob&&j.url)blob=await(await fetch(j.url)).blob();
+  if(!blob)return toast("Fichier introuvable sur cet appareil.");
+  const ext=j.ext||(blob.type.includes("mp4")?"mp4":"webm");
+  const file=new File([blob],"doublo-"+j.id+"."+ext,{type:blob.type||"video/mp4"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"Ma vidéo Doublo"});toast("Choisis « Enregistrer » ou ta galerie dans le partage 📲")}
+   catch(err){if(err.name!="AbortError")toast("Partage impossible : utilise Télécharger.")}}
+  else{const aEl=document.createElement("a");aEl.href=URL.createObjectURL(blob);
+   aEl.download=file.name;aEl.click();toast("Vidéo téléchargée dans ton dossier Téléchargements.")}}
+ else if(a=="cmpplay"){e.stopPropagation();const A=$("#cmpA"),B=$("#cmpB");if(!A||!B)return;
+  if(B.paused){A.currentTime=B.currentTime;A.play().catch(()=>{});B.play().catch(()=>{});t.textContent="⏸ Pause les deux"}
+  else{A.pause();B.pause();t.textContent="▶ Lire les deux"}}
+ else if(a=="cmpsound"){e.stopPropagation();const A=$("#cmpA"),B=$("#cmpB");if(!A||!B)return;
+  const after=!B.muted;B.muted=after;A.muted=!after;
+  t.textContent=after?"🔊 Son : Avant":"🔊 Son : Après"}
+ else if(a=="wipe"){e.stopPropagation();hist=[];ls.set("hist",hist);
+  const keep=await idbGet("ownvoice");await idbClear();if(keep)await idbPut("ownvoice",keep);
+  toast("Historique et vidéos effacés (ta voix enregistrée est gardée).");R()}
 },true);
 document.addEventListener("change",async e=>{const t=e.target;
  if(t.dataset&&t.dataset.f=="v"){e.stopPropagation();const fs=[...t.files];
