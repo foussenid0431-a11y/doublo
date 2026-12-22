@@ -467,8 +467,11 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
   if(S.o.eff){const by=Math.round(H*.56),bh=Math.round(H*.30);
    g.save();g.translate(0,by+bh);g.scale(1,-1);
    g.drawImage(c,0,Math.max(0,by-bh),W,bh,0,0,W,bh);g.restore()}
-  if(o.titleText&&S.o.tit){g.font="800 "+Math.round(W*.055)+"px "+S.font+",Roboto,sans-serif";g.textAlign="center";
-   g.lineWidth=6;g.strokeStyle="#000";const t=o.titleText.slice(0,60);
+  if(S.o.eff){const th=Math.round(H*.12);g.save();g.translate(0,th);g.scale(1,-1);
+   g.drawImage(c,0,th,W,th,0,0,W,th);g.restore()}
+  const autoTitle=o.titleText||(S.subSegs&&S.subSegs[0]?S.subSegs[0].text:"");
+  if(autoTitle&&S.o.tit){g.font="800 "+Math.round(W*.055)+"px "+S.font+",Roboto,sans-serif";g.textAlign="center";
+   g.lineWidth=6;g.strokeStyle="#000";const t=autoTitle.slice(0,60);
    g.strokeText(t,W/2,H*.09,W*.9);g.fillStyle="#fff";g.fillText(t,W/2,H*.09,W*.9)}
   if(S.subSegs&&S.o.subs&&!o.eraseOnly){
    const last=S.subSegs[S.subSegs.length-1].end||subDur,scale=subDur/Math.max(1,last),t=elapsed/scale;
