@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta http-equiv="Cache-Control" content="no-cache"><meta name="color-scheme" content="dark">
 <title>Doublo – studio de doublage vidéo</title><meta name="description" content="Doublo : double tes vidéos gratuitement, transcription, traduction, voix IA gratuite, sous-titres et montage dans le navigateur."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@800&display=swap">
 <style>
@@ -162,7 +162,7 @@ const MD=[["orig","Garder la voix d’origine","La personne de la vidéo parle d
 const ST=["Téléchargement de la vidéo","Transcription","Traduction","Voix et doublage","Effacement des anciens sous-titres","Nouveaux sous-titres","Montage final"];
 let cfg=Object.assign({cap:999,max:0,erase:0,ezh:22},ls.get("cfg",{}));cfg.r=Object.assign({orig:0,lib:0,own:0},cfg.r);
 let hist=ls.get("hist",[]),mine=ls.get("mine",[]);
-let S={vids:[],langs:new Set(["🇫🇷 Français"]),multi:0,mode:"lib",voice:"Rémy",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:0,mir:0,mont:1,scr:0,scd:0,auto:1,eff:1},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
+let S={vids:[],langs:new Set(["🇫🇷 Français"]),multi:0,mode:"lib",voice:"Rémy",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:0,mont:1,scr:0,scd:0,auto:1,eff:1},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
 const fmt=n=>n.toFixed(2).replace(".",",")+" €";
 const mins=()=>S.vids.reduce((a,v)=>a+v.d,0)/60;
 const cost=()=>{const m=mins(),e=cfg.erase*(S.er=="p"?2.5:1);return S.kind=="erase"?m*e:m*S.langs.size*(cfg.r[S.mode]*(S.dm=="p"?1.5:1)+e+(S.o.scr?.05:0))};
@@ -176,7 +176,7 @@ const acc=(k,ti,su,b)=>`<details class="acc" data-k="${k}" ${S.open.has(k)?"open
 const rg=(k,l,a,b,c)=>`<label class="m" style="display:block;margin-top:10px">${l} <b id="r_${k}">${S.im[k]}</b><input type="range" min="${a}" max="${b}" step="${c}" value="${S.im[k]}" data-i="${k}"></label>`;
 const LT=["🇫🇷 Français","🇬🇧 Anglais","🇩🇪 Allemand","🇯🇵 Japonais","🇧🇷 Brésilien","🇲🇽 Mexicain","🇷🇺 Russe"],LO=LG.filter(l=>!LT.includes(l));
 const PRE=[["Même voix",{mode:"lib",style:0,subs:1}],["Voix pro",{mode:"lib",style:3,subs:1}],["Sans sous-titres",{mode:"lib",style:0,subs:0}]];
-function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs;S.o.mus=0;S.o.mir=0;S.o.mont=1;S.o.eff=1;S.o.scr=0;S.o.tit=1;S.o.auto=1;S.o.pays=0}
+function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs;S.o.mus=1;S.o.mir=0;S.o.mont=1;S.o.eff=1;S.o.scr=0;S.o.tit=1;S.o.auto=1;S.o.pays=0}
 function s1(){return`<section class="card"><h2>${nb(1)}Ajoute tes vidéos</h2>
  <label class="drop big"><b style="color:var(--t)">Choisis tes vidéos</b><small class="m" style="display:block">Depuis ta galerie ou tes fichiers</small><input type="file" accept="video/*" multiple hidden data-f="v"></label>
  <p class="m" style="text-align:center;margin:8px 0">OU</p>
@@ -316,7 +316,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.
 /* ===== Doublo : moteurs gratuits branchés (remplace la simulation) =====
    Transcription Whisper dans le navigateur · Traduction MyMemory gratuite
    Voix IA TTS.ai gratuite · Script IA Pollinations gratuit · Rendu Canvas réel */
-cfg.r={orig:0,lib:0,own:0};cfg.erase=0;cfg.cap=999;cfg.ezh=Math.max(32,cfg.ezh||32);
+cfg.r={orig:0,lib:0,own:0};cfg.erase=0;cfg.cap=999;cfg.ezh=Math.max(38,cfg.ezh||38);
 S.src=S.src||"fr";S.title=S.title||"";S.font=S.font||"Montserrat";
 S.im.vspeed=S.im.vspeed||1;S.im.vvol=(S.im.vvol==null?1:S.im.vvol);
 const CODE={"Français":"fr","Anglais":"en","Espagnol":"es","Allemand":"de","Japonais":"ja","Brésilien":"pt","Mexicain":"es","Russe":"ru","Italien":"it","Coréen":"ko","Chinois":"zh","Arabe":"ar","Hindi":"hi","Turc":"tr","Néerlandais":"nl","Polonais":"pl","Suédois":"sv","Indonésien":"id","Vietnamien":"vi","Thaï":"th","Ukrainien":"uk","Roumain":"ro","Grec":"el","Tchèque":"cs","Danois":"da","Finnois":"fi","Hongrois":"hu","Norvégien":"no","Hébreu":"he","Malais":"ms","Filipino":"tl","Bulgare":"bg"};
@@ -393,17 +393,17 @@ async function ttsChunk(text,voice,lang){const r=await fetch("https://api.tts.ai
   if(j.status=="failed")throw new Error("La génération de voix a échoué, réessaie.")}
  throw new Error("La voix met trop longtemps à se générer, réessaie.")}
 const GATEWAY="https://doublo-gateway.onrender.com";fetch(GATEWAY+"/").catch(()=>{});
-async function gatewayTTS(text,voiceId){const pct=Math.round(((S.im.vspeed||1)*1.12-1)*100);
+async function gatewayTTS(text,voiceId){const pct=Math.round(((S.im.vspeed||1)*1.18-1)*100);
  const rate=(pct>=0?"+":"")+pct+"%";
  const clean=text.replace(/…/g,".").replace(/\s+/g," ").trim();
  if(S.origDur>5){const wpm=clean.split(/\s+/).length/(S.origDur/60);
   if(wpm>190)status("🎙️ Voix calée sur le rythme rapide de l’original…",32)}
- const parts=chunksOf(clean,1200);
+ const parts=chunksOf(clean.replace(/\.\s+/g,", "),2500);
  status("🎙️ Voix humaine « "+S.voice+" » en génération…",34);
  const blobs=await Promise.all(parts.map(async part=>{
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),150000);
   try{const r=await fetch(GATEWAY+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({text:part,voice:voiceId,rate,pitch:"+6Hz"}),signal:ctl.signal});
+   body:JSON.stringify({text:part,voice:voiceId,rate,pitch:"+8Hz"}),signal:ctl.signal});
    if(!r.ok)throw new Error("gateway "+r.status);
    const b=await r.blob();if(b.size<1000)throw new Error("audio vide");return b}
   finally{clearTimeout(to)}}));
@@ -444,7 +444,7 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
  const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();await ac.resume();
  const dest=ac.createMediaStreamDestination();
  const vs=ac.createMediaElementSource(v),vg=ac.createGain();
- vg.gain.value=o.eraseOnly||S.mode=="orig"?1:(S.o.mus?0.12:0);vs.connect(vg);vg.connect(dest);
+ vg.gain.value=o.eraseOnly||S.mode=="orig"?1:(S.o.mus?0.07:0);vs.connect(vg);vg.connect(dest);
  let au=null,auDur=0;
  if(o.audioBlob){au=await mediaEl("audio",o.audioBlob);auDur=isFinite(au.duration)?au.duration:0;
   const as=ac.createMediaElementSource(au),ag=ac.createGain();ag.gain.value=S.im.vvol==null?1:S.im.vvol;
@@ -460,14 +460,18 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
  const subDur=auDur||total;
  function draw(elapsed){g.save();g.filter="contrast("+(S.im.ct*(1+S.im.ne*.1))+") saturate("+S.im.sa+") brightness("+(1+S.im.lu)+") sepia("+Math.max(0,(S.im.ch-31)/140)+")";
   if(S.o.mir){g.translate(W,0);g.scale(-1,1)}
-  if(S.o.eff){const sh=vh*(1-Math.max(32,cfg.ezh||32)/100),sw=Math.min(vw,sh*W/H),sx=(vw-sw)/2;
+  if(S.o.eff){const sh=vh*(1-Math.max(38,cfg.ezh||38)/100),sw=Math.min(vw,sh*W/H),sx=(vw-sw)/2;
    g.drawImage(v,sx,0,sw,sh,0,0,W,H)}
   else g.drawImage(v,0,0,W,H);
   g.restore();
   if(o.titleText&&S.o.tit){g.font="800 "+Math.round(W*.055)+"px "+S.font+",Roboto,sans-serif";g.textAlign="center";
    g.lineWidth=6;g.strokeStyle="#000";const t=o.titleText.slice(0,60);
    g.strokeText(t,W/2,H*.09,W*.9);g.fillStyle="#fff";g.fillText(t,W/2,H*.09,W*.9)}
-  if(subChunks.length){let idx=Math.min(subChunks.length-1,Math.floor(elapsed/subDur*subChunks.length));
+  if(S.subSegs&&S.o.subs&&!o.eraseOnly){
+   const last=S.subSegs[S.subSegs.length-1].end||subDur,scale=subDur/Math.max(1,last),t=elapsed/scale;
+   const seg=S.subSegs.find(x=>t>=x.start&&t<x.end);
+   if(seg)drawSubs(g,W,H,seg.text,S.style)}
+  else if(subChunks.length){let idx=Math.min(subChunks.length-1,Math.floor(elapsed/subDur*subChunks.length));
    if(S.segments&&S.segments.length>1&&!o.eraseOnly){
     const last=S.segments[S.segments.length-1].end||subDur,scale=subDur/Math.max(1,last);
     const t=elapsed/scale;let seg=S.segments.findIndex(x=>t>=x.start&&t<x.end);
@@ -516,6 +520,11 @@ async function generate(){const fileVids=S.vids.filter(v=>v.file),erase=S.kind==
       script=await aiText("Réécris ce script de vidéo en langue code "+code+", "+styles[S.sc]+
        (S.o.scd?", change environ 60 % des mots en gardant le même sens et la même durée":"")+
        (S.sn.trim()?". Consigne : "+S.sn.trim():"")+". Réponds uniquement avec le script, sans titre :\n"+script)}
+     S.subSegs=null;
+     if(!ownScript&&S.segments&&S.segments.length>1&&S.segments.length<=40){
+      status("💬 Sous-titres calés sur le rythme et les pauses de l’original…",27);
+      const tr=await Promise.all(S.segments.map(x=>translate(x.text,S.src,code).catch(()=>x.text)));
+      S.subSegs=S.segments.map((x,i)=>({start:x.start,end:x.end,text:tr[i]}))}
      if(titleText&&S.o.tit)titleText=await translate(titleText,S.src,code);
      if(S.mode=="lib")audioBlob=await makeTTS(script,code);
      else if(S.mode=="own")audioBlob=S.ownBlob}
