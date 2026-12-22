@@ -438,7 +438,7 @@ function drawSubs(g,W,H,text,style){if(!text)return;const words=text.split(/\s+/
    if(style==6)g.font="italic 800 "+size+"px Montserrat,Roboto,sans-serif";
    g.fillText(w,x,y);x+=g.measureText(w+" ").width})})}
 async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l’écran ouvert…",55);
- const v=await mediaEl("video",file);const vw=v.videoWidth||720,vh=v.videoHeight||1280;
+ const v=await mediaEl("video",file);v.muted=true;v.playsInline=true;const vw=v.videoWidth||720,vh=v.videoHeight||1280;
  const sc=Math.min(1,540/vw),W=Math.round(vw*sc/2)*2,H=Math.round(vh*sc/2)*2;
  const c=$("#rcv")||document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
  const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();await ac.resume();
@@ -458,7 +458,7 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
  const nSub=S.style==4?1:4,subChunks=[];
  if(S.o.subs&&words.length&&!o.eraseOnly)for(let i=0;i<words.length;i+=nSub)subChunks.push(words.slice(i,i+nSub).join(" "));
  const subDur=auDur||total;
- function draw(elapsed){g.save();g.filter="contrast("+(S.im.ct*(1+S.im.ne*.1))+") saturate("+S.im.sa+") brightness("+(1+S.im.lu)+") sepia("+Math.max(0,(S.im.ch-31)/140)+")";
+ function draw(elapsed){g.clearRect(0,0,W,H);g.fillStyle="#000";g.fillRect(0,0,W,H);g.save();g.filter="contrast("+(S.im.ct*(1+S.im.ne*.1))+") saturate("+S.im.sa+") brightness("+(1+S.im.lu)+") sepia("+Math.max(0,(S.im.ch-31)/140)+")";
   if(S.o.mir){g.translate(W,0);g.scale(-1,1)}
   if(S.o.eff){const sh=vh*(1-Math.max(38,cfg.ezh||38)/100),sw=Math.min(vw,sh*W/H),sx=(vw-sw)/2;
    g.drawImage(v,sx,0,sw,sh,0,0,W,H)}
