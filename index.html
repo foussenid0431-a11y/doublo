@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark">
 <title>Doublo – studio de doublage vidéo</title><meta name="description" content="Doublo : double tes vidéos gratuitement, transcription, traduction, voix IA gratuite, sous-titres et montage dans le navigateur."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@800&display=swap">
 <style>
@@ -119,6 +119,25 @@ body::after{width:300px;height:300px;background:#5eead4;bottom:-130px;left:-110p
 nav a{transition:transform .25s cubic-bezier(.2,.9,.3,1.6),color .25s}
 nav a.on{transform:translateY(-4px) scale(1.12)}
 .sum{animation:popIn .5s cubic-bezier(.2,.9,.3,1.35) both}
+
+/* ===== Fond noir total + motion design + anti-flash blanc ===== */
+:root{--bg:#000000;--s:#0d0d1a;--s2:#16162a;--b:#26264a;color-scheme:dark!important}
+html,body{background:#000!important}
+*{-webkit-tap-highlight-color:transparent}
+body{background-image:radial-gradient(70% 45% at 85% -5%,rgba(124,108,255,.30),transparent 60%),radial-gradient(55% 40% at 0% 30%,rgba(94,234,212,.16),transparent 60%),radial-gradient(60% 50% at 100% 90%,rgba(251,113,133,.13),transparent 60%)!important;background-attachment:fixed}
+@keyframes ringSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7c6cff,#5eead4,#fb7185,#fbbf24,#7c6cff);background-size:300% 100%;animation:gradientMove 5s ease infinite;opacity:.9}
+.hero{position:relative;padding-top:34px}
+.hero::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;top:-70px;left:50%;margin-left:-115px;background:conic-gradient(from 0deg,#7c6cff,#5eead4,#fb7185,#fbbf24,#7c6cff);filter:blur(46px);opacity:.5;animation:ringSpin 14s linear infinite;z-index:-1}
+.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#7c6cff,#5eead4);color:#fff!important;-webkit-text-fill-color:#fff;box-shadow:0 10px 24px -8px rgba(124,108,255,.9);animation:floaty 3.6s ease-in-out infinite}
+.badge{animation:floaty 4.4s ease-in-out infinite}
+.drop{animation:floaty 5s ease-in-out infinite}
+input,select,textarea{background:#101024!important;color:var(--t)!important}
+nav{background:rgba(0,0,0,.86)!important}
+.sum{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),#0d0d1a!important}
 </style>
 </head>
 <body>
@@ -149,8 +168,8 @@ const sw=(k,l,d)=>`<label class="tog"><span style="flex:1"><b>${l}</b>${d?`<smal
 const acc=(k,ti,su,b)=>`<details class="acc" data-k="${k}" ${S.open.has(k)?"open":""}><summary><span><b>${ti}</b><small class="m">${su}</small></span></summary><div class="ab">${b}</div></details>`;
 const rg=(k,l,a,b,c)=>`<label class="m" style="display:block;margin-top:10px">${l} <b id="r_${k}">${S.im[k]}</b><input type="range" min="${a}" max="${b}" step="${c}" value="${S.im[k]}" data-i="${k}"></label>`;
 const LT=["🇫🇷 Français","🇬🇧 Anglais","🇩🇪 Allemand","🇯🇵 Japonais","🇧🇷 Brésilien","🇲🇽 Mexicain","🇷🇺 Russe"],LO=LG.filter(l=>!LT.includes(l));
-const PRE=[["Même voix",{mode:"orig",style:0,subs:1}],["Voix pro",{mode:"lib",style:3,subs:1}],["Sans sous-titres",{mode:"orig",style:0,subs:0}]];
-function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs;S.o.mus=0;S.o.mir=0;S.o.mont=1;S.o.eff=1;S.o.scr=0;S.o.tit=1}
+const PRE=[["Même voix",{mode:"lib",style:0,subs:1}],["Voix pro",{mode:"lib",style:3,subs:1}],["Sans sous-titres",{mode:"lib",style:0,subs:0}]];
+function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs;S.o.mus=0;S.o.mir=0;S.o.mont=1;S.o.eff=1;S.o.scr=0;S.o.tit=1;S.o.auto=1;S.o.pays=0}
 function s1(){return`<section class="card"><h2>${nb(1)}Ajoute tes vidéos</h2>
  <label class="drop big"><b style="color:var(--t)">Choisis tes vidéos</b><small class="m" style="display:block">Depuis ta galerie ou tes fichiers</small><input type="file" accept="video/*" multiple hidden data-f="v"></label>
  <p class="m" style="text-align:center;margin:8px 0">OU</p>
