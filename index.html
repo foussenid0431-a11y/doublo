@@ -309,7 +309,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.
 /* ===== Doublo : moteurs gratuits branchés (remplace la simulation) =====
    Transcription Whisper dans le navigateur · Traduction MyMemory gratuite
    Voix IA TTS.ai gratuite · Script IA Pollinations gratuit · Rendu Canvas réel */
-cfg.r={orig:0,lib:0,own:0};cfg.erase=0;cfg.cap=999;cfg.ezh=cfg.ezh||18;
+cfg.r={orig:0,lib:0,own:0};cfg.erase=0;cfg.cap=999;cfg.ezh=Math.max(32,cfg.ezh||32);
 S.src=S.src||"fr";S.title=S.title||"";S.font=S.font||"Montserrat";
 S.im.vspeed=S.im.vspeed||1;S.im.vvol=(S.im.vvol==null?1:S.im.vvol);
 const CODE={"Français":"fr","Anglais":"en","Espagnol":"es","Allemand":"de","Japonais":"ja","Brésilien":"pt","Mexicain":"es","Russe":"ru","Italien":"it","Coréen":"ko","Chinois":"zh","Arabe":"ar","Hindi":"hi","Turc":"tr","Néerlandais":"nl","Polonais":"pl","Suédois":"sv","Indonésien":"id","Vietnamien":"vi","Thaï":"th","Ukrainien":"uk","Roumain":"ro","Grec":"el","Tchèque":"cs","Danois":"da","Finnois":"fi","Hongrois":"hu","Norvégien":"no","Hébreu":"he","Malais":"ms","Filipino":"tl","Bulgare":"bg"};
@@ -354,7 +354,7 @@ async function transcribe(file){status("🎧 Transcription Whisper dans ton navi
   window._whisper=await mod.pipeline("automatic-speech-recognition","onnx-community/whisper-tiny",{dtype:"q8",
    progress_callback:e=>{if(e&&e.status==="progress"&&typeof e.progress==="number"){const pct=Math.round(e.progress);
     if(pct!==lastPct){lastPct=pct;status("🎧 Téléchargement du modèle Whisper : "+pct+" % (1re fois seulement, ensuite il reste sur ton appareil). En 4G lente ça peut prendre plusieurs minutes, Wi-Fi conseillé…",8+pct*0.09)}}}})}
- S.gender=detectGender(audio);
+ S.gender=detectGender(audio);S.origDur=decoded.duration;
  status("🎧 Transcription en cours sur ton appareil…"+(S.gender?" Voix détectée : "+(S.gender=="F"?"femme":"homme")+".":""),18);
  const out=await window._whisper(audio,{language:WNAME[S.src]||"french",task:"transcribe",chunk_length_s:30,stride_length_s:5,return_timestamps:true});
  const text=(out.text||"").trim();if(!text)throw new Error("Aucune parole détectée dans la vidéo. Écris ton propre script dans les options (Script).");
@@ -389,6 +389,8 @@ const GATEWAY="https://doublo-gateway.onrender.com";fetch(GATEWAY+"/").catch(()=
 async function gatewayTTS(text,voiceId){const pct=Math.round(((S.im.vspeed||1)*1.12-1)*100);
  const rate=(pct>=0?"+":"")+pct+"%";
  const clean=text.replace(/…/g,".").replace(/\s+/g," ").trim();
+ if(S.origDur>5){const wpm=clean.split(/\s+/).length/(S.origDur/60);
+  if(wpm>190)status("🎙️ Voix calée sur le rythme rapide de l’original…",32)}
  const parts=chunksOf(clean,1200);
  status("🎙️ Voix humaine « "+S.voice+" » en génération…",34);
  const blobs=await Promise.all(parts.map(async part=>{
@@ -451,7 +453,7 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
  const subDur=auDur||total;
  function draw(elapsed){g.save();g.filter="contrast("+(S.im.ct*(1+S.im.ne*.1))+") saturate("+S.im.sa+") brightness("+(1+S.im.lu)+") sepia("+Math.max(0,(S.im.ch-31)/140)+")";
   if(S.o.mir){g.translate(W,0);g.scale(-1,1)}
-  if(S.o.eff){const sh=vh*(1-Math.max(12,cfg.ezh||22)/100),sw=Math.min(vw,sh*W/H),sx=(vw-sw)/2;
+  if(S.o.eff){const sh=vh*(1-Math.max(32,cfg.ezh||32)/100),sw=Math.min(vw,sh*W/H),sx=(vw-sw)/2;
    g.drawImage(v,sx,0,sw,sh,0,0,W,H)}
   else g.drawImage(v,0,0,W,H);
   g.restore();
@@ -528,9 +530,9 @@ function sum(){const e=$("#sum");if(!e)return;const er=S.kind=="erase";
 function V1(){
  if(S.run)return`<h1>Ta vidéo se crée</h1><section class="card"><div class="bar"><i id="runbar" style="width:${S.run.p||2}%"></i></div><p><b id="runmsg">${esc(S.run.msg||"Préparation…")}</b></p><canvas id="rcv" style="width:100%;max-width:320px;display:block;margin:auto;border-radius:14px;background:#000"></canvas><p class="m">Le montage se fait en temps réel sur ton appareil : garde l’écran ouvert, ne change pas d’onglet.</p></section>`;
  if(S.done){const j=S.done;return`<h1>Ta vidéo est prête 🎉</h1><section class="card">
-  ${j.url&&S.lastOrigUrl&&S.lastJobId==j.id?`<h2 style="margin-top:14px">Avant / Après</h2>
-  <div style="display:flex;gap:8px"><div style="flex:1"><p class="m" style="text-align:center"><b>AVANT</b> · originale</p><video id="cmpA" playsinline muted src="${S.lastOrigUrl}" style="width:100%;border-radius:12px;background:#000"></video></div>
-  <div style="flex:1"><p class="m" style="text-align:center"><b>APRÈS</b> · doublée</p><video id="cmpB" playsinline src="${j.url}" style="width:100%;border-radius:12px;background:#000"></video></div></div>
+  ${j.url&&S.lastOrigUrl?`<h2 style="margin-top:14px">Avant / Après</h2>
+  <div style="display:flex;gap:8px"><div style="flex:1"><p class="m" style="text-align:center"><b>AVANT</b> · originale</p><video id="cmpA" controls playsinline muted preload="metadata" src="${S.lastOrigUrl}" style="width:100%;border-radius:12px;background:#000"></video></div>
+  <div style="flex:1"><p class="m" style="text-align:center"><b>APRÈS</b> · doublée</p><video id="cmpB" controls playsinline preload="metadata" src="${j.url}" style="width:100%;border-radius:12px;background:#000"></video></div></div>
   <div class="row" style="margin-top:8px"><button class="btn sec" data-a="cmpplay" style="flex:1">▶ Lire les deux</button><button class="btn sec" data-a="cmpsound" style="flex:1">🔊 Son : Après</button></div>`:""}
   ${j.url?`<video controls playsinline src="${j.url}" style="width:100%;max-width:360px;display:block;margin:auto;border-radius:14px;background:#000"></video>`:`<p class="m">Cette vidéo vient d’une ancienne simulation : aucun fichier n’existe. Régénère-la avec le vrai moteur.</p>`}
   <p class="m" style="text-align:center">${esc(j.n)} · ${j.l.map(esc).join(", ")} · ${tm(j.d||0)} · gratuit</p>
