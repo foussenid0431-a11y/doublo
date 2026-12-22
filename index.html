@@ -109,7 +109,7 @@ function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[
 function s1(){return`<section class="card"><h2>${nb(1)}Ajoute tes vidéos</h2>
  <label class="drop big"><b style="color:var(--t)">Choisis tes vidéos</b><small class="m" style="display:block">Depuis ta galerie ou tes fichiers</small><input type="file" accept="video/*" multiple hidden data-f="v"></label>
  <p class="m" style="text-align:center;margin:8px 0">OU</p>
- <div class="card in" style="margin:0"><p style="margin:0 0 8px"><span class="badge" style="padding:1px 8px;color:var(--c)">Nouveau</span> <b>Colle un lien de vidéo</b></p><div class="row"><input type="url" id="lk" placeholder="TikTok, Instagram, …" aria-label="Lien de la vidéo"><button class="btn" data-a="add">Ajouter</button></div><p class="m" style="margin:8px 0 0">Un lien sert à vérifier la vidéo : pour doubler, importe ensuite le fichier.</p></div>
+ <div class="card in" style="margin:0"><p style="margin:0 0 8px"><span class="badge" style="padding:1px 8px;color:var(--c)">Nouveau</span> <b>Colle un lien de vidéo</b></p><div class="row"><input type="url" id="lk" placeholder="TikTok, Instagram, …" aria-label="Lien de la vidéo"><button class="btn" data-a="add">Ajouter</button></div><p class="m" style="margin:8px 0 0">Colle un lien TikTok, Instagram ou YouTube : Doublo récupère la vidéo sans filigrane, prête à doubler directement.</p></div>
  ${S.vids.map((v,i)=>`<div class="item"><b>${esc(v.n)}</b>${v.real?`<span class="m">${tm(v.d)}</span>`:`<input class="dn" type="number" min="5" value="${v.d}" data-d="${i}" aria-label="Durée estimée en secondes"><span class="m">s</span>`}<button class="x" data-a="rm" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")}
  ${S.vids.length?`<div class="row" style="align-items:center;margin-top:10px"><label class="btn sec">+ Ajouter des vidéos<input type="file" accept="video/*" multiple hidden data-f="v"></label><span class="m">${S.vids.length} vidéo${S.vids.length>1?"s":""}</span><button class="lk" data-a="clr">Tout retirer</button></div>`:""}
  <p class="m" style="margin-top:10px">La vidéo finale garde le format de ta vidéo d’origine. Si la voix doublée est plus longue, la vidéo est prolongée pour la laisser finir.${cfg.max?` Durée limitée à ${tm(cfg.max)}.`:""}</p></section>`}
@@ -425,7 +425,7 @@ function srtOf(script,dur){const words=script.trim().split(/\s+/).filter(Boolean
  return ch.map((c,i)=>{const a=dur*i/Math.max(1,ch.length),b=dur*(i+1)/Math.max(1,ch.length);
   return (i+1)+"\n"+ts(a)+" --> "+ts(b)+"\n"+c+"\n"}).join("\n")}
 async function generate(){const fileVids=S.vids.filter(v=>v.file),erase=S.kind=="erase";
- if(!fileVids.length)return toast("Importe le fichier vidéo : un lien seul ne peut pas être doublé gratuitement.");
+ if(!fileVids.length)return toast("Ajoute une vidéo : importe un fichier ou colle un lien TikTok, puis touche Ajouter.");
  if(!erase&&!S.langs.size)return toast("Choisis une langue.");
  if(!erase&&S.mode=="own"&&!S.ownBlob)return toast("Enregistre ou importe d’abord ta voix (mode « Ma voix enregistrée »).");
  if(S.preOn&&!erase)applyPre(S.pre);
@@ -539,7 +539,7 @@ function V8(){const minsTot=hist.reduce((x,h)=>x+(h.mn||0),0);
  <li>Traduction gratuite : plafond quotidien par appareil, puis relais IA gratuite.</li>
  <li>Voix IA gratuite : plafond quotidien, certaines langues rares non prises en charge.</li>
  <li>Montage : en temps réel dans le navigateur, garde l’écran ouvert.</li>
- <li>Clonage de voix et téléchargement TikTok intégré : pas disponibles en gratuit fiable.</li></ul></section>
+ <li>Clonage de la voix exacte : pas disponible en gratuit fiable. Les liens TikTok sont récupérés sans filigrane via ton serveur gratuit.</li></ul></section>
  ${hist.length?`<section class="card"><h2>Historique</h2>${hist.map(h=>`<div class="item"><b>${esc(h.n)}</b><span class="m">${h.t.slice(0,10)}</span><span>0 €</span></div>`).join("")}</section>`:`<p class="m">Pas encore de vidéos.</p>`}`}
 /* Interceptions : les vrais moteurs remplacent la simulation */
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
@@ -548,8 +548,19 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]")
   if(!/^https?:\/\/\S+\.\S+/.test(x))return toast("Colle un lien complet qui commence par https://");
   let title=x.replace(/^https?:\/\/(www\.)?/,"").slice(0,40);
   try{const r=await fetch("https://noembed.com/embed?url="+encodeURIComponent(x));const d=await r.json();if(d.title)title=d.title.slice(0,60)}catch(err){}
-  S.vids.push({n:"🔗 "+title,d:60,real:0,link:x});R();
-  toast("Lien vérifié ✅ Pour doubler, importe maintenant le fichier vidéo ci-dessus.")}
+  toast("⬇ Récupération de la vidéo sans filigrane… ça peut prendre une minute si le serveur se réveille.");
+  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),240000);
+   const r=await fetch(GATEWAY+"/download",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({url:x}),signal:ctl.signal});clearTimeout(to);
+   if(!r.ok)throw new Error("serveur "+r.status);
+   const blob=await r.blob();
+   if(blob.size<50000||!(blob.type||"").includes("video"))throw new Error("vidéo introuvable");
+   const file=new File([blob],"video-lien.mp4",{type:"video/mp4"});
+   let dur=60;try{const m=await mediaEl("video",file);dur=Math.round(m.duration)||60}catch(err){}
+   S.vids.push({n:"🔗 "+title,d:dur,real:1,file,link:x});R();
+   toast("✅ Vidéo récupérée sans filigrane, prête à doubler !")}
+  catch(err){S.vids.push({n:"🔗 "+title,d:60,real:0,link:x});R();
+   toast("⚠️ Impossible de récupérer cette vidéo par le lien (privée ou bloquée). Importe le fichier depuis ta galerie.")}}
  else if(a=="prev"){e.stopPropagation();const name=t.dataset.v;S.voice=name;R();
   const v=[...VX.F,...VX.H].find(x=>x[0]==name);
   if(!v)return toast("Voix introuvable.");
