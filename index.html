@@ -282,7 +282,10 @@ async function transcribe(file){status("🎧 Transcription Whisper dans ton navi
  const src=off.createBufferSource();src.buffer=decoded;src.connect(off.destination);src.start();
  const audio=(await off.startRendering()).getChannelData(0);
  if(!window._whisper){const mod=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1");
-  window._whisper=await mod.pipeline("automatic-speech-recognition","onnx-community/whisper-tiny",{dtype:"q8"})}
+  let lastPct=-1;
+  window._whisper=await mod.pipeline("automatic-speech-recognition","onnx-community/whisper-tiny",{dtype:"q8",
+   progress_callback:e=>{if(e&&e.status==="progress"&&typeof e.progress==="number"){const pct=Math.round(e.progress);
+    if(pct!==lastPct){lastPct=pct;status("🎧 Téléchargement du modèle Whisper : "+pct+" % (1re fois seulement, ensuite il reste sur ton appareil). En 4G lente ça peut prendre plusieurs minutes, Wi-Fi conseillé…",8+pct*0.09)}}}})}
  status("🎧 Transcription en cours sur ton appareil…",18);
  const out=await window._whisper(audio,{language:WNAME[S.src]||"french",task:"transcribe",chunk_length_s:30,stride_length_s:5});
  const text=(out.text||"").trim();if(!text)throw new Error("Aucune parole détectée dans la vidéo. Écris ton propre script dans les options (Script).");
