@@ -1,9 +1,9 @@
-
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Doublo – studio de doublage vidéo</title>
+<title>Doublo – studio de doublage vidéo</title><meta name="description" content="Doublo : double tes vidéos gratuitement, transcription, traduction, voix IA gratuite, sous-titres et montage dans le navigateur."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@800&display=swap">
 <style>
 :root{--bg:#0a0a18;--s:#14142b;--s2:#1c1c3a;--b:#2a2a4e;--t:#f1f1fa;--m:#9b9bbb;--p:#7c6cff;--p2:#a99bff;--c:#5eead4;--bad:#fb7185;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -74,9 +74,6 @@ textarea{width:100%;min-height:90px;background:var(--s2);border:1px solid var(--
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:10px;line-height:1.1}nav a i{font-style:normal;font-size:18px}
 .sty b.bl{background:#2563eb;padding:0 3px}.sty s{text-decoration:none;color:#fde047}.sty i.it{font-style:italic}
 header{gap:8px}header .pill{text-decoration:none}input.dn{width:78px;padding:6px 8px;border-radius:10px}
-.timeline{height:40px;background:var(--bg);border-radius:8px;border:1px solid var(--b);position:relative;overflow:hidden;margin:10px 0}
-.timeline-seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;border-right:1px solid var(--bg);color:#fff}
-.seg-0{background:#7c5cff}.seg-1{background:#5c8cff}.seg-2{background:#ff5c9c}.seg-3{background:#5cffb0;color:#0a0a18}.seg-4{background:#ffb05c;color:#0a0a18}
 </style>
 </head>
 <body>
@@ -89,11 +86,11 @@ const $=s=>document.querySelector(s);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const LG="🇫🇷 Français,🇬🇧 Anglais,🇪🇸 Espagnol,🇩🇪 Allemand,🇯🇵 Japonais,🇧🇷 Brésilien,🇲🇽 Mexicain,🇷🇺 Russe,🇮🇹 Italien,🇰🇷 Coréen,🇨🇳 Chinois,🇸🇦 Arabe,🇮🇳 Hindi,🇹🇷 Turc,🇳🇱 Néerlandais,🇵🇱 Polonais,🇸🇪 Suédois,🇮🇩 Indonésien,🇻🇳 Vietnamien,🇹🇭 Thaï,🇺🇦 Ukrainien,🇷🇴 Roumain,🇬🇷 Grec,🇨🇿 Tchèque,🇩🇰 Danois,🇫🇮 Finnois,🇭🇺 Hongrois,🇳🇴 Norvégien,🇮🇱 Hébreu,🇲🇾 Malais,🇵🇭 Filipino,🇧🇬 Bulgare".split(",");
 const VX={F:[["Gesa Tess","Animatrice de confiance"],["Elena","Jeune narratrice, voix intime et…"]],H:[["Tom","Grave, sombre et déçu"],["Jonas","Sec et factuel"]]};
-const MD=[["orig","Voix d’origine clonée","La personne de la vidéo parle dans la nouvelle langue, avec sa propre voix."],["lib","Voix de la bibliothèque ElevenLabs","Choisis une voix dans la liste, ou colle le lien d’une voix."],["own","Ma propre voix","Envoie un échantillon audio : ta voix est clonée puis utilisée."]];
+const MD=[["orig","Garder la voix d’origine","La personne de la vidéo parle dans la nouvelle langue, avec sa propre voix."],["lib","Voix de la IA gratuite","Choisis une voix dans la liste, ou colle le lien d’une voix."],["own","Ma propre voix","Envoie un échantillon audio : ta voix est clonée puis utilisée."]];
 const ST=["Téléchargement de la vidéo","Transcription","Traduction","Voix et doublage","Effacement des anciens sous-titres","Nouveaux sous-titres","Montage final"];
-let cfg=Object.assign({cap:20,max:0,erase:.2},ls.get("cfg",{}));cfg.r=Object.assign({orig:.5,lib:.3,own:.3},cfg.r);
+let cfg=Object.assign({cap:999,max:0,erase:0,ezh:18},ls.get("cfg",{}));cfg.r=Object.assign({orig:0,lib:0,own:0},cfg.r);
 let hist=ls.get("hist",[]),mine=ls.get("mine",[]);
-let S={vids:[],langs:new Set(["🇬🇧 Anglais"]),multi:0,mode:"lib",voice:"Gesa Tess",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0,plages:[{start:0,end:10,effet:"normal"},{start:10,end:20,effet:"miroir"},{start:20,end:40,effet:"inverse"},{start:40,end:50,effet:"zoom"},{start:50,end:60,effet:"vitesse"}],refDur:60};
+let S={vids:[],langs:new Set(["🇬🇧 Anglais"]),multi:0,mode:"lib",voice:"Gesa Tess",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
 const fmt=n=>n.toFixed(2).replace(".",",")+" €";
 const mins=()=>S.vids.reduce((a,v)=>a+v.d,0)/60;
 const cost=()=>{const m=mins(),e=cfg.erase*(S.er=="p"?2.5:1);return S.kind=="erase"?m*e:m*S.langs.size*(cfg.r[S.mode]*(S.dm=="p"?1.5:1)+e+(S.o.scr?.05:0))};
@@ -108,58 +105,20 @@ const rg=(k,l,a,b,c)=>`<label class="m" style="display:block;margin-top:10px">${
 const LT=["🇫🇷 Français","🇬🇧 Anglais","🇩🇪 Allemand","🇯🇵 Japonais","🇧🇷 Brésilien","🇲🇽 Mexicain","🇷🇺 Russe"],LO=LG.filter(l=>!LT.includes(l));
 const PRE=[["Même voix",{mode:"orig",style:0,subs:1}],["Voix pro",{mode:"lib",style:3,subs:1}],["Sans sous-titres",{mode:"orig",style:0,subs:0}]];
 function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs}
-const TRAD_SUB={"🇫🇷 Français":"CRÉEZ VOS VIDÉOS","🇬🇧 Anglais":"CREATE YOUR VIDEOS","🇩🇪 Allemand":"ERSTELLEN SIE IHRE VIDEOS","🇯🇵 Japonais":"動画を作成する","🇧🇷 Brésilien":"CRIE SEUS VÍDEOS","🇲🇽 Mexicain":"CREA TUS VIDEOS","🇷🇺 Russe":"СОЗДАВАЙТЕ СВОИ ВИДЕО"};
-const TRAD_TITRE={"🇫🇷 Français":"IL DÉGAGE CE","🇬🇧 Anglais":"HE'S DROPPING THIS","🇩🇪 Allemand":"ER LÄSST DAS LOS","🇯🇵 Japonais":"彼はこれを手放す","🇧🇷 Brésilien":"ELE ESTÁ SOLTANDO ISSO","🇲🇽 Mexicain":"ÉL ESTÁ SOLTANDO ESTO","🇷🇺 Russe":"ОН ЭТО ВЫПУСКАЕТ"};
-function getSS(){const lang=[...S.langs][0]||"🇫🇷 Français";const txt=TRAD_SUB[lang]||"CRÉEZ VOS VIDÉOS";return[[txt,"Contour noir"],["<u>"+txt.split(" ")[0]+"</u> "+txt.split(" ").slice(1).join(" "),"Mot encadré"],["<em>"+txt.split(" ")[0]+"</em> "+txt.split(" ").slice(1).join(" "),"Mot en couleur"],["<s>"+txt.split(" ")[0]+"</s> "+txt.split(" ").slice(1).join(" "),"Mot en jaune"],[txt.split(" ")[0],"Mot par mot"],['<b class="bl">'+txt.split(" ")[0]+'</b> '+txt.split(" ").slice(1).join(" "),"Mot encadré bleu"],['<i class="it">'+txt+'</i>',"Comme l’original"]]}
-let SS=getSS();
-function timelineHtml(){
-  const total=S.refDur,c=["seg-0","seg-1","seg-2","seg-3","seg-4"];
-  let html="";
-  for(let i=0;i<S.plages.length;i++){
-    const p=S.plages[i];
-    const l=(p.start/total)*100;
-    const w=((p.end-p.start)/total)*100;
-    html+=`<div class="timeline-seg ${c[i%5]}" style="left:${l}%;width:${w}%" title="${p.start}s → ${p.end}s : ${p.effet}">${p.effet}</div>`;
-  }
-  return html;
-}
 function s1(){return`<section class="card"><h2>${nb(1)}Ajoute tes vidéos</h2>
  <label class="drop big"><b style="color:var(--t)">Choisis tes vidéos</b><small class="m" style="display:block">Depuis ta galerie ou tes fichiers</small><input type="file" accept="video/*" multiple hidden data-f="v"></label>
  <p class="m" style="text-align:center;margin:8px 0">OU</p>
- <div class="card in" style="margin:0"><p style="margin:0 0 8px"><span class="badge" style="padding:1px 8px;color:var(--c)">Nouveau</span> <b>Colle un lien de vidéo</b></p><div class="row"><input type="url" id="lk" placeholder="TikTok, Instagram, …" aria-label="Lien de la vidéo"><button class="btn" data-a="add">Ajouter</button></div><p class="m" style="margin:8px 0 0">Le lien d’un compte TikTok ajoute toutes ses vidéos.</p></div>
+ <div class="card in" style="margin:0"><p style="margin:0 0 8px"><span class="badge" style="padding:1px 8px;color:var(--c)">Nouveau</span> <b>Colle un lien de vidéo</b></p><div class="row"><input type="url" id="lk" placeholder="TikTok, Instagram, …" aria-label="Lien de la vidéo"><button class="btn" data-a="add">Ajouter</button></div><p class="m" style="margin:8px 0 0">Un lien sert à vérifier la vidéo : pour doubler, importe ensuite le fichier.</p></div>
  ${S.vids.map((v,i)=>`<div class="item"><b>${esc(v.n)}</b>${v.real?`<span class="m">${tm(v.d)}</span>`:`<input class="dn" type="number" min="5" value="${v.d}" data-d="${i}" aria-label="Durée estimée en secondes"><span class="m">s</span>`}<button class="x" data-a="rm" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")}
  ${S.vids.length?`<div class="row" style="align-items:center;margin-top:10px"><label class="btn sec">+ Ajouter des vidéos<input type="file" accept="video/*" multiple hidden data-f="v"></label><span class="m">${S.vids.length} vidéo${S.vids.length>1?"s":""}</span><button class="lk" data-a="clr">Tout retirer</button></div>`:""}
  <p class="m" style="margin-top:10px">La vidéo finale garde la même durée et le même format vertical que ta vidéo d’origine : seule la langue change.${cfg.max?` Durée limitée à ${tm(cfg.max)}.`:""}</p></section>`}
-function sup(n){return`<section class="card"><h2>${nb(n)}Suppression des sous-titres</h2><div class="tabs"><button data-a="er" data-v="c" class="${S.er=="c"?"on":""}">Classique <small>rapide</small></button><button data-a="er" data-v="p" class="${S.er=="p"?"on":""}">Pro <small>5 min</small></button></div><p class="m">${S.er=="c"?"Rapide : ta vidéo est prête en quelques minutes, avec les sous-titres d’origine bien effacés.":"Efface encore mieux, même sur des bandes ou des cases de couleur, sans traces ni taches. Ça prend environ 5 minutes. Tu peux fermer la page : ta vidéo continue, tu la retrouves dans « Vidéos »."}</p></section>`}
-function V0(){
-  S.hl=S.hl||"Anglais";S.hs=S.hs||0;
-  const n=hist.length,lang=[...S.langs][0]||"🇫🇷 Français";
-  const c=HL.find(x=>x[1]==S.hl)||HL[0];
-  const sb=(t,i)=>`<div class="sb s${i}"><b>${t}</b></div>`;
-  const l=c[1].toLowerCase();
-  const trad=TRAD_TITRE[lang]||"IL DÉGAGE CE";
-  return`<section class="hero"><span class="badge"><i>✓</i>${n?n+" vidéo"+(n>1?"s":"")+" doublée"+(n>1?"s":"")+" · ":""}32 langues</span>
- <h1>Tes vidéos dans <span class="grad">32 langues</span>, avec la même voix.</h1>
- <p class="m" style="font-size:15px">Colle ton lien TikTok et choisis la langue. Doublo efface les anciens sous-titres, fait parler la même voix dans la nouvelle langue et pose des sous-titres propres.</p>
- <a class="btn cta" href="#doubler">Commencer</a><p class="m" style="margin-top:8px">Sans abonnement · Coût estimé avant chaque vidéo · Plafond que tu fixes</p></section>
- <section class="card"><h2 style="text-align:center">Choisis la langue</h2><p class="m" style="text-align:center">La vidéo « Après » change, avec la même voix.</p>
- <div class="chips" style="justify-content:center">${HL.map(x=>`<button class="chip ${x[1]==S.hl?"on":""}" data-a="hl" data-v="${x[1]}">${x[0]} ${x[1]}</button>`).join("")}</div>
- <div class="pairs" style="margin-top:12px"><div><div class="ph">${sb("IL DÉGAGE CE",0)}<span>AVANT</span></div><p class="m" style="text-align:center">Français · vidéo d’origine</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div>
- <div><div class="ph after" style="${S.o.mir?"transform:scaleX(-1);":""}">${sb(trad,S.hs)}<span>APRÈS</span></div><p class="m" style="text-align:center">${c[1]} · ${SS[S.hs][1]}</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div></div>
- <h2 style="margin-top:18px">Sous-titres</h2><p class="m">Les styles du logiciel · clique pour essayer</p>
- <div class="styles">${SS.map((s,i)=>`<button class="sty ${S.hs==i?"on":""}" data-a="hs" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>
- <p class="m" style="margin-top:14px">Fait automatiquement</p><ul class="chk"><li>Voix en ${l}, la même voix</li><li>Sous-titres d’origine effacés</li><li>Sous-titres en ${l} au mot près</li><li>Couleurs ravivées</li></ul></section>
- <section class="card"><h2>De ton lien TikTok à ta vidéo traduite, en quelques clics</h2><p class="m">Trois étapes, rien d’autre à faire.</p>
- ${["Colle ton lien TikTok ou dépose ta vidéo","Choisis la langue, la voix et les sous-titres","Télécharge ta vidéo traduite"].map((t,i)=>`<div class="item"><span class="n">${i+1}</span><b style="white-space:normal">${t}</b></div>`).join("")}</section>
- <section class="card glow"><h2 style="text-align:center">Tes TikToks dans une autre langue, avec la même voix</h2><p class="m" style="text-align:center">Avant · Français → Après · Allemand</p>
- <ol class="st">${["Colle ton lien TikTok","Choisis la langue","Choisis tes sous-titres","Ta vidéo se crée toute seule (≈ 4 min)","Écoute : c’est la même voix","Télécharge et poste sur TikTok"].map(x=>`<li>${x}</li>`).join("")}</ol></section>
- <section class="card"><h2>Tout se règle</h2><ul class="chk"><li>3 modes de voix : voix d’origine clonée, bibliothèque ElevenLabs, ta propre voix</li><li>Vitesse et volume de la voix</li><li>Musique d’origine gardée ou retirée</li><li>Titre traduit et incrusté, avec choix de la police</li><li>Retouches : effet miroir, contraste, saturation</li><li>Plusieurs langues d’un coup, une vidéo par langue</li></ul></section>
- <section class="card faq"><h2>Questions fréquentes</h2>${FQ.map(f=>`<details><summary>${f[0]}</summary><p class="m">${f[1]}</p></details>`).join("")}</section>
- <a class="btn cta" href="#doubler">Doubler ma première vidéo</a>
- <div class="sum"><div><b>Prêt à doubler ?</b><br><span class="m">Sans abonnement · coût estimé avant chaque vidéo</span></div><a class="btn" href="#doubler" style="text-decoration:none">Commencer</a></div>`}
+function sup(n){return`<section class="card"><h2>${nb(n)}Suppression des sous-titres</h2><div class="tabs"><button data-a="er" data-v="c" class="${S.er=="c"?"on":""}">Classique <small>rapide</small></button><button data-a="er" data-v="p" class="${S.er=="p"?"on":""}">Pro <small>reconstruction</small></button></div><p class="m">${S.er=="c"?"Floute la zone des anciens sous-titres : rapide et propre, les nouveaux sous-titres passent par-dessus.":"Reconstruit la zone des anciens sous-titres au lieu de la flouter : meilleur rendu sur fond uni, moins bon sur fond détaillé. Règle la hauteur de la zone dans Réglages."}</p></section>`}
+
+const SS=[["CRÉEZ VOS VIDÉOS","Contour noir"],["<u>CRÉEZ</u> VOS VIDÉOS","Mot encadré"],["<em>CRÉEZ</em> VOS VIDÉOS","Mot en couleur"],["<s>CRÉEZ</s> VOS VIDÉOS","Mot en jaune"],["Créez","Mot par mot"],["<b class=\"bl\">CRÉEZ</b> VOS VIDÉOS","Mot encadré bleu"],["<i class=\"it\">CRÉEZ VOS VIDÉOS</i>","Comme l’original"]];
+
 function V1(){
  if(S.run)return`<h1>Ta vidéo se crée toute seule</h1><section class="card"><div class="bar"><i style="width:${S.run.p}%"></i></div><p><b>${(S.kind=="erase"?ER:ST)[S.run.s]}…</b></p><p class="m">Avec le vrai moteur : environ 4 minutes. Ici, une simulation de 10 secondes.</p></section>`;
- if(S.done){const j=S.done,l=j.l[0];return`<h1>Ta vidéo est prête</h1><section class="card">${S.cmp===0?"":`<div class="pairs"><div class="ph"><span>AVANT</span><small>${S.so?"":"🔊 "}Français</small></div><div class="ph after" style="${S.o.mir?"transform:scaleX(-1);":""}"><span>APRÈS</span><small>${S.so?"🔊 ":""}${esc(l)}</small></div></div><div class="row" style="align-items:center;margin-top:8px"><button class="btn" data-a="pl" aria-label="Lecture">${S.pl?"❚❚":"▶"}</button><input type="range" id="tl" min="0" max="${j.d||Math.max(10,Math.round(j.mn*60))}" step="0.25" value="${S.t||0}" data-n="t" aria-label="Position"><span class="m" id="tv" style="white-space:nowrap">${tm(S.t||0)} / ${tm(j.d||Math.max(10,Math.round(j.mn*60)))}</span></div><div class="tabs"><button data-a="so" data-v="0" class="${S.so?"":"on"}">Son : Avant</button><button data-a="so" data-v="1" class="${S.so?"on":""}">Son : Après</button></div>`}<button class="btn sec" data-a="cmp" style="width:100%">${S.cmp===0?"Comparer avant / après":"Fermer la comparaison"}</button>
+ if(S.done){const j=S.done,l=j.l[0];return`<h1>Ta vidéo est prête</h1><section class="card">${S.cmp===0?"":`<div class="pairs"><div class="ph"><span>AVANT</span><small>${S.so?"":"🔊 "}Français</small></div><div class="ph after"><span>APRÈS</span><small>${S.so?"🔊 ":""}${esc(l)}</small></div></div><div class="row" style="align-items:center;margin-top:8px"><button class="btn" data-a="pl" aria-label="Lecture">${S.pl?"❚❚":"▶"}</button><input type="range" id="tl" min="0" max="${j.d||Math.max(10,Math.round(j.mn*60))}" step="0.25" value="${S.t||0}" data-n="t" aria-label="Position"><span class="m" id="tv" style="white-space:nowrap">${tm(S.t||0)} / ${tm(j.d||Math.max(10,Math.round(j.mn*60)))}</span></div><div class="tabs"><button data-a="so" data-v="0" class="${S.so?"":"on"}">Son : Avant</button><button data-a="so" data-v="1" class="${S.so?"on":""}">Son : Après</button></div>`}<button class="btn sec" data-a="cmp" style="width:100%">${S.cmp===0?"Comparer avant / après":"Fermer la comparaison"}</button>
  <p class="m" style="text-align:center">Aperçu fictif : la vraie vidéo apparaîtra quand le moteur sera branché.</p>
  <p class="m" style="text-align:center">Coût de cette vidéo : <b>${fmt(j.c)}</b></p></section>
  <section class="card"><h2>Choisis ta version</h2>${["Sous-titres","Titre traduit, incrusté","Musique d’origine","Sans silences"].map(x=>`<label class="tog"><input type="checkbox" checked><span>${x}</span></label>`).join("")}
@@ -169,15 +128,15 @@ function V1(){
  <section class="card"><h2>Titre</h2><p class="m">Le titre traduit est incrusté en haut de la vidéo.</p><button class="btn sec" data-a="ec" style="width:100%">Écrire sur la vidéo</button><div class="chips">${["Montserrat","TikTok Sans","Figtree"].map(f=>`<button class="chip" data-a="ec">${f}</button>`).join("")}</div></section>
  <button class="btn" data-a="new" style="width:100%">Doubler une autre vidéo</button>`}
  const cs=[...S.langs],lk=x=>`<a href="#voix" style="color:var(--p2)">${x}</a>`;
- const vo=S.mode=="lib"?`<p class="m">Voix de qualité, claire et naturelle · le coût par minute est en bas à droite de chaque case. Voix proposée selon ta vidéo (homme ou femme).</p>${["F","H"].map(g=>`<p class="m" style="margin:10px 0 0">${g=="F"?"FEMMES":"HOMMES"}</p><div class="vg">${VX[g].concat(g=="F"?mine.map(m=>[m.n,"Voix ajoutée"]):[]).map(v=>`<button class="vo ${S.voice==v[0]?"on":""}" data-a="vc" data-v="${esc(v[0])}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small><i data-a="ec">▶</i><span>≈ ${fmt(cfg.r.lib)}/min</span></button>`).join("")}</div>`).join("")}<div class="drop" style="margin-top:12px">Tu as une voix ElevenLabs ? ${lk("Ajouter")}</div>`:S.mode=="own"?`<p class="m">Une voix que tu as créée ou ajoutée dans ${lk("« Mes voix »")}. ${mine.length?mine.length+" disponible(s).":"Tu n’as pas encore de voix."}</p>`:`<p class="m">Reprend la voix de ta vidéo · ≈ ${fmt(cfg.r.orig)} par minute. Meilleur rendu : une voix ElevenLabs.</p>`;
- return`<h1>Doubler une vidéo</h1><p class="m">Ta vidéo dans une autre langue, avec la même voix.</p>
+ const vo=S.mode=="lib"?`<p class="m">Voix de qualité, claire et naturelle · le coût par minute est en bas à droite de chaque case. Voix proposée selon ta vidéo (homme ou femme).</p>${["F","H"].map(g=>`<p class="m" style="margin:10px 0 0">${g=="F"?"FEMMES":"HOMMES"}</p><div class="vg">${VX[g].concat(g=="F"?mine.map(m=>[m.n,"Voix ajoutée"]):[]).map(v=>`<button class="vo ${S.voice==v[0]?"on":""}" data-a="vc" data-v="${esc(v[0])}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small><i data-a="ec">▶</i><span>≈ ${fmt(cfg.r.lib)}/min</span></button>`).join("")}</div>`).join("")}<div class="drop" style="margin-top:12px">Tu as une voix IA gratuite ? ${lk("Ajouter")}</div>`:S.mode=="own"?`<p class="m">Une voix que tu as créée ou ajoutée dans ${lk("« Mes voix »")}. ${mine.length?mine.length+" disponible(s).":"Tu n’as pas encore de voix."}</p>`:`<p class="m">Reprend la voix de ta vidéo · ≈ ${fmt(cfg.r.orig)} par minute. Meilleur rendu : une voix IA gratuite.</p>`;
+ return`<h1>Doubler une vidéo</h1><p class="m">Ta vidéo dans une autre langue, avec une voix IA gratuite.</p>
  <section class="card pc"><label class="tog" style="border:0;padding:0"><span style="flex:1"><b>⚡ Pré-réglage</b><small class="m" style="display:block">Tout est réglé tout seul, à chaque vidéo. Il ne reste qu’à générer.</small></span><input class="sw" type="checkbox" data-a="preon" ${S.preOn?"checked":""}></label>${S.preOn?`<select data-sel="pre" aria-label="Pré-réglage">${PRE.map(p=>`<option ${S.pre==p[0]?"selected":""}>${p[0]}</option>`).join("")}</select><a href="#preglages" class="lk">Gérer</a>`:""}</section>
  ${s1()}
  <section class="card"><div class="row" style="justify-content:space-between"><h2>${nb(2)}Langue et voix</h2><span class="ok">✓</span></div><p class="m">${S.multi?"Touche les langues du doublage : une vidéo par langue.":"Touche la langue du doublage : une vidéo."}</p>
  <div class="lg">${LT.map(l=>`<button class="lt ${S.langs.has(l)?"on":""}" data-a="lang" data-v="${l}"><span>${l.split(" ")[0]}</span>${l.split(" ")[1]}<i></i></button>`).join("")}</div>
  <button class="lk" data-a="multi">${S.multi?"− Une seule langue":"+ Plusieurs langues"}</button>
  <div class="card in"><h2>${cs.length?cs.map(l=>l.slice(3)).join(" · "):"Choisis une langue"}</h2>
- <div class="tabs">${[["orig","Voix doublée"],["lib","Voix ElevenLabs"],["own","Mes voix"]].map(x=>`<button data-a="mode" data-v="${x[0]}" class="${S.mode==x[0]?"on":""}">${x[1]}</button>`).join("")}</div>${vo}</div>
+ <div class="tabs">${[["orig","Voix doublée"],["lib","Voix IA gratuite"],["own","Mes voix"]].map(x=>`<button data-a="mode" data-v="${x[0]}" class="${S.mode==x[0]?"on":""}">${x[1]}</button>`).join("")}</div>${vo}</div>
  <label class="m" style="display:flex;gap:10px;align-items:center;margin-top:10px">Autre langue<select data-sel="lo"><option value="">Choisis…</option>${LO.map(l=>`<option>${l}</option>`).join("")}</select></label>
  <p class="m" style="margin:12px 0 0"><b>Doublage</b></p><div class="tabs"><button data-a="dm" data-v="c" class="${S.dm=="c"?"on":""}">Classique</button><button data-a="dm" data-v="p" class="${S.dm=="p"?"on":""}">Pro <small>plusieurs voix</small></button></div><p class="m">${S.dm=="c"?"Idéal quand une seule personne parle.":"Une voix distincte pour chaque personne qui parle."}</p></section>
  <section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2>${nb(3)}Options</h2><button class="btn sec" data-a="pre" style="padding:6px 12px">⚡ Pré-réglages</button></div>
@@ -186,36 +145,59 @@ function V1(){
  ${acc("tit","Titres",S.o.tit?"Traduits"+(S.o.pays?" · adaptés au pays":""):"Gardés tels quels",sw("tit","Traduire les titres")+sw("pays","Adapter au pays","« les Français » → « les Allemands »"))}
  ${acc("mus","Musique",S.o.mus?"Musique d’origine gardée":"Sans la musique d’origine",sw("mus","Garder la musique d’origine"))}
  ${acc("img","Image et montage",(S.o.mir?"Miroir · ":"")+"couleurs retouchées · bords coupés",sw("mir","Effet miroir","L’image est retournée.")+`<div class="row"><label class="m" style="flex:1">Couper au début (s)<input type="number" step=".1" min="0" value="${S.im.cb}" data-i="cb"></label><label class="m" style="flex:1">Couper à la fin (s)<input type="number" step=".1" min="0" value="${S.im.cf}" data-i="cf"></label></div>`+rg("ct","Contraste",.8,1.4,.001)+rg("sa","Saturation",.8,1.4,.001)+rg("ne","Netteté",0,1,.05)+rg("lu","Luminosité",-.2,.2,.001)+rg("ch","Chaleur des couleurs",0,100,1))}
- ${acc("scr","Script",S.o.scr?(S.sm=="m"?"Modifié par l’IA":"Ton propre script"):"Gardé tel quel · l’IA peut le modifier",sw("scr","Modifier le script","Dis à l’IA ce que tu veux changer, ou écris ton propre script.")+(S.o.scr?`<div class="tabs"><button data-a="sm" data-v="m" class="${S.sm=="m"?"on":""}">Modifier le script</button><button data-a="sm" data-v="o" class="${S.sm=="o"?"on":""}">Mon propre script</button></div>${S.sm=="m"?sw("scd","Script différent","60 % des mots changés, même sens, même timing")+`<div class="tabs">${["Même style","Naturel","Viral","Intense"].map((x,i)=>`<button data-a="sc" data-v="${i}" class="${S.sc==i?"on":""}">${x}</button>`).join("")}</div>`:""}<textarea data-t="sn" maxlength="3000" placeholder="${S.sm=="m"?"Une consigne en plus ? (facultatif) Ex. : rends le hook plus percutant.":"Écris ton script ici"}">${esc(S.sn)}</textarea><p class="m" id="snc">${S.sn.length} / 3000</p>`:""))}
- <section class="card"><h2>Plages temporelles</h2><p class="m">Applique miroir, inversion, zoom par plage.</p><div class="timeline">${timelineHtml()}</div><p class="m">Durée de référence : <input type="number" min="10" max="7200" value="${S.refDur}" data-d="ref" style="width:80px;display:inline-block;padding:4px 8px"> s</p>${S.plages.map((p,i)=>`<div class="item"><b>${p.start}s → ${p.end}s</b><span class="m">${p.effet}</span><button class="x" data-a="rmpl" data-i="${i}">×</button></div>`).join("")}<button class="btn sec" data-a="addpl" style="width:100%;margin-top:8px">+ Ajouter une plage</button></section>
+ ${acc("scr","Script",S.o.scr?(S.sm=="m"?"Modifié par l’IA":"Ton propre script"):"Gardé tel quel · l’IA peut le modifier",sw("scr","Modifier le script","Dis à l’IA ce que tu veux changer, ou écris ton propre script.")+(S.o.scr?`<div class="tabs"><button data-a="sm" data-v="m" class="${S.sm=="m"?"on":""}">Modifier le script</button><button data-a="sm" data-v="o" class="${S.sm=="o"?"on":""}">Mon propre script</button></div>${S.sm=="m"?sw("scd","Script différent","60 % des mots changés, même sens, même timing")+`<div class="tabs">${["Même style","Naturel","Viral","Intense"].map((x,i)=>`<button data-a="sc" data-v="${i}" class="${S.sc==i?"on":""}">${x}</button>`).join("")}</div>`:""}<textarea data-t="sn" maxlength="3000" placeholder="${S.sm=="m"?"Une consigne en plus ? (facultatif) Ex. : rends le hook plus percutant.":"Écris ton script ici"}">${esc(S.sn)}</textarea><p class="m" id="snc">${S.sn.length} / 3000</p>`:""))}</section>
  ${sup(4)}<div class="sum" id="sum"></div>`}
 function V5(){if(S.run||S.done)return V1();return`<h1>Effacer les sous-titres</h1><p class="m">Ta vidéo sans ses anciens sous-titres, rien d’autre.</p>${s1()}${sup(2)}<div class="sum" id="sum"></div>`}
-function V6(){return`<h1>Pré-réglages</h1><p class="m">Tes réglages préférés, prêts en un clic pour chaque vidéo.</p><section class="card glow"><h2>Tout réglé, à chaque vidéo</h2><p class="m">Choisis une fois la langue, ta voix, tes sous-titres et ta musique. Ensuite, il ne reste qu’à appuyer sur « Générer ».</p>${["Crée ton pré-réglage (4 choix)","Sur « Doubler », coche « Pré-réglage »","Il reste coché : ajoute ta vidéo, puis « Générer »"].map((x,i)=>`<div class="item"><span class="n">${i+1}</span><b style="white-space:normal">${x}</b></div>`).join("")}</section><h2>Prêts à l’emploi</h2><p class="m">Utilise-les tels quels, ou copie-les pour les changer à ta façon.</p>${PRE.map(p=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>${p[0]}</h2><span class="badge">Prêt à l’emploi</span></div><p class="m">Langue : au choix, à chaque vidéo<br>Voix : ${p[1].mode=="orig"?"la même voix (celle de ta vidéo)":"voix ElevenLabs (homme ou femme, selon ta vidéo)"}<br>Sous-titres : ${p[1].subs?SS[p[1].style][1]+" · ceux d’origine effacés":"aucun (ceux d’origine effacés)"}<br>Titres : traduits · Musique : d’origine gardée<br>Image : effet miroir · petit montage · Script : gardé tel quel</p><button class="btn" data-a="usepre" data-v="${p[0]}" style="width:100%">Utiliser pour mes vidéos</button></div>`).join("")}<div class="note">« Mes pré-réglages » (créer, modifier, supprimer, 12 au maximum) arrive à la prochaine étape.</div>`}
+function V6(){return`<h1>Pré-réglages</h1><p class="m">Tes réglages préférés, prêts en un clic pour chaque vidéo.</p><section class="card glow"><h2>Tout réglé, à chaque vidéo</h2><p class="m">Choisis une fois la langue, ta voix, tes sous-titres et ta musique. Ensuite, il ne reste qu’à appuyer sur « Générer ».</p>${["Crée ton pré-réglage (4 choix)","Sur « Doubler », coche « Pré-réglage »","Il reste coché : ajoute ta vidéo, puis « Générer »"].map((x,i)=>`<div class="item"><span class="n">${i+1}</span><b style="white-space:normal">${x}</b></div>`).join("")}</section><h2>Prêts à l’emploi</h2><p class="m">Utilise-les tels quels, ou copie-les pour les changer à ta façon.</p>${PRE.map(p=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>${p[0]}</h2><span class="badge">Prêt à l’emploi</span></div><p class="m">Langue : au choix, à chaque vidéo<br>Voix : ${p[1].mode=="orig"?"une voix IA gratuite (celle de ta vidéo)":"voix IA gratuite (homme ou femme, selon ta vidéo)"}<br>Sous-titres : ${p[1].subs?SS[p[1].style][1]+" · ceux d’origine effacés":"aucun (ceux d’origine effacés)"}<br>Titres : traduits · Musique : d’origine gardée<br>Image : effet miroir · petit montage · Script : gardé tel quel</p><button class="btn" data-a="usepre" data-v="${p[0]}" style="width:100%">Utiliser pour mes vidéos</button></div>`).join("")}<div class="note">« Mes pré-réglages » (créer, modifier, supprimer, 12 au maximum) arrive à la prochaine étape.</div>`}
 function V8(){const m=month(),c=cfg.cap;return`<h1>Coûts</h1><p class="m">Ce que tu dépenses, jour par jour.</p><section class="card"><div class="note2"><span class="m">CE MOIS-CI</span><br><b style="font-size:28px">${fmt(m)}</b> <span class="m">sur ${fmt(c)}</span><div class="bar"><i style="width:${Math.min(100,m/Math.max(c,.01)*100)}%"></i></div></div><div class="okbox">Une vidéo ratée, ou annulée avant que la voix soit faite, ne te coûte rien : elle n’est pas comptée.</div>${hist.length?hist.map(h=>`<div class="item"><b>${esc(h.n)}</b><span class="m">${h.t.slice(0,10)}</span><span>${fmt(h.c)}</span></div>`).join(""):`<p class="m">Pas encore de coûts.</p>`}</section>`}
 const HL=[["🇬🇧","Anglais","GONE"],["🇩🇪","Allemand","WEG"],["🇯🇵","Japonais","消えた"],["🇧🇷","Brésilien","SUMIU"],["🇲🇽","Mexicain","SE FUE"],["🇷🇺","Russe","ИСЧЕЗ"]];
-const FQ=[["Quelle voix est utilisée ?","La voix de la personne de la vidéo est copiée, puis doublée dans la nouvelle langue. Tu peux aussi choisir une voix de la bibliothèque ou la tienne."],["Dans quelles langues ?","32 langues, dont l’anglais, l’allemand, le japonais, le brésilien, le mexicain, le russe, l’italien, le coréen, le chinois, l’arabe, l’hindi et le turc. Une même vidéo peut sortir dans plusieurs langues d’un coup."],["Combien de temps faut-il ?","Quelques minutes par vidéo. Plusieurs vidéos peuvent avancer en même temps."],["Quelles vidéos ai-je le droit de doubler ?","Tes propres vidéos, ou celles pour lesquelles tu as les droits, avec l’accord des personnes dont la voix est reproduite."],["Combien ça coûte ?","Le coût estimé s’affiche avant chaque génération, et ton total dépensé reste visible dans « Mes vidéos »."]];
+const FQ=[["Quelle voix est utilisée ?","Une voix IA gratuite parle dans la nouvelle langue. Tu peux aussi garder le son d’origine avec les sous-titres traduits, ou enregistrer ta propre voix. Le clonage de voix n’existe pas en gratuit fiable."],["Dans quelles langues ?","32 langues, dont l’anglais, l’allemand, le japonais, le brésilien, le mexicain, le russe, l’italien, le coréen, le chinois, l’arabe, l’hindi et le turc. Une même vidéo peut sortir dans plusieurs langues d’un coup."],["Combien de temps faut-il ?","Quelques minutes par vidéo. Plusieurs vidéos peuvent avancer en même temps."],["Quelles vidéos ai-je le droit de doubler ?","Tes propres vidéos, ou celles pour lesquelles tu as les droits."],["Combien ça coûte ?","Rien : Doublo utilise des moteurs gratuits sans clé. Chaque service gratuit a sa limite quotidienne ; si elle est atteinte, réessaie plus tard."]];
+function V0(){S.hl=S.hl||"Anglais";S.hs=S.hs||0;const n=hist.length,c=HL.find(x=>x[1]==S.hl)||HL[0],sb=(t,i)=>`<div class="sb s${i}"><b>${t}</b></div>`,l=c[1].toLowerCase();
+ return`<section class="hero"><span class="badge"><i>✓</i>${n?n+" vidéo"+(n>1?"s":"")+" doublée"+(n>1?"s":"")+" · ":""}32 langues</span>
+ <h1>Tes vidéos dans <span class="grad">32 langues</span>, avec une voix IA gratuite.</h1>
+ <p class="m" style="font-size:15px">Importe ta vidéo et choisis la langue. Doublo transcrit, traduit, efface les anciens sous-titres, pose une voix IA gratuite et des sous-titres propres.</p>
+ <a class="btn cta" href="#doubler">Commencer</a><p class="m" style="margin-top:8px">Sans abonnement · gratuit, avec les limites des services gratuits</p></section>
+ <section class="card"><h2 style="text-align:center">Choisis la langue</h2><p class="m" style="text-align:center">La vidéo « Après » change, avec une voix IA gratuite.</p>
+ <div class="chips" style="justify-content:center">${HL.map(x=>`<button class="chip ${x[1]==S.hl?"on":""}" data-a="hl" data-v="${x[1]}">${x[0]} ${x[1]}</button>`).join("")}</div>
+ <div class="pairs" style="margin-top:12px"><div><div class="ph">${sb("IL DÉGAGE CE",0)}<span>AVANT</span></div><p class="m" style="text-align:center">Français · vidéo d’origine</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div>
+ <div><div class="ph after">${sb(c[2],S.hs)}<span>APRÈS</span></div><p class="m" style="text-align:center">${c[1]} · ${SS[S.hs][1]}</p><button class="btn sec" data-a="ec" style="width:100%">Écouter</button></div></div>
+ <h2 style="margin-top:18px">Sous-titres</h2><p class="m">Les 4 styles du logiciel · clique pour essayer</p>
+ <div class="styles">${SS.map((s,i)=>`<button class="sty ${S.hs==i?"on":""}" data-a="hs" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>
+ <p class="m" style="margin-top:14px">Fait automatiquement</p><ul class="chk"><li>Voix en ${l}, une voix IA gratuite</li><li>Sous-titres d’origine effacés</li><li>Sous-titres en ${l} au mot près</li><li>Couleurs ravivées</li></ul></section>
+ <section class="card"><h2>De ta vidéo à ta vidéo traduite, en quelques clics</h2><p class="m">Trois étapes, rien d’autre à faire.</p>
+ ${["Importe ta vidéo (un lien TikTok sert à la vérifier)","Choisis la langue, la voix et les sous-titres","Télécharge ta vidéo traduite"].map((t,i)=>`<div class="item"><span class="n">${i+1}</span><b style="white-space:normal">${t}</b></div>`).join("")}</section>
+ <section class="card glow"><h2 style="text-align:center">Tes vidéos dans une autre langue, avec une voix IA gratuite</h2><p class="m" style="text-align:center">Avant · Français → Après · Allemand</p>
+ <ol class="st">${["Importe ta vidéo","Choisis la langue","Choisis tes sous-titres","Ta vidéo se crée sur ton appareil, en temps réel","Écoute ta vidéo doublée","Télécharge et poste sur TikTok"].map(x=>`<li>${x}</li>`).join("")}</ol></section>
+ <section class="card"><h2>Tout se règle</h2><ul class="chk"><li>3 modes de voix : voix d’origine gardée, IA gratuite, ta propre voix</li><li>Vitesse et volume de la voix</li><li>Musique d’origine gardée ou retirée</li><li>Titre traduit et incrusté, avec choix de la police</li><li>Retouches : effet miroir, contraste, saturation</li><li>Plusieurs langues d’un coup, une vidéo par langue</li></ul></section>
+ <section class="card faq"><h2>Questions fréquentes</h2>${FQ.map(f=>`<details><summary>${f[0]}</summary><p class="m">${f[1]}</p></details>`).join("")}</section>
+ <a class="btn cta" href="#doubler">Doubler ma première vidéo</a>
+ <div class="sum"><div><b>Prêt à doubler ?</b><br><span class="m">Sans abonnement · gratuit, sans clé API</span></div><a class="btn" href="#doubler" style="text-decoration:none">Commencer</a></div>`}
 const ER=["Téléchargement de la vidéo","Détection des sous-titres","Effacement sur l’image","Montage final"];
 const tm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 function V2(){const t=new Date().toISOString().slice(0,10),a=hist.reduce((x,h)=>x+h.c,0),d=hist.filter(h=>h.t.slice(0,10)==t).reduce((x,h)=>x+h.c,0);
  return`<h1>Mes vidéos</h1><section class="card"><h2>Total dépensé</h2><div class="tot"><div><b>${fmt(d)}</b><span class="m">Aujourd’hui</span></div><div><b>${fmt(month())}</b><span class="m">Ce mois-ci</span></div><div><b>${fmt(a)}</b><span class="m">Depuis le début</span></div></div><p class="m" style="margin-top:10px">Plafond mensuel : ${fmt(cfg.cap)}. Modifiable dans Réglages.</p></section>
  <h2>Vidéos terminées</h2>${hist.length?hist.map((h,i)=>`<div class="card"><div class="row" style="align-items:center"><b style="flex:1">${esc(h.n)}</b><span class="m">${h.l.map(esc).join(", ")}</span></div><p class="m">Prête · ${tm(h.d||Math.max(10,Math.round(h.mn*60)))} · ${h.k=="erase"?"sous-titres effacés":h.m=="orig"?"voix d’origine":h.m=="lib"?"voix "+esc(h.v):"ma voix"} · ${fmt(h.c)} · ${h.t.slice(0,10)}</p><div class="bar" style="margin:6px 0"><i style="width:100%;background:#4ade80"></i></div><div class="row"><button class="btn sec" data-a="see" data-i="${i}" style="flex:1">Voir</button><button class="btn sec" data-a="dl" style="flex:1">Télécharger</button></div></div>`).join(""):`<div class="card"><p>Aucune vidéo pour l’instant.</p><a class="btn" href="#doubler" style="text-decoration:none;display:inline-block">Doubler ma première vidéo</a></div>`}`}
-function V3(){return`<h1>Mes voix</h1><p class="m">Ajoute une voix ElevenLabs avec son lien, ou garde ici tes voix clonées.</p>
- <section class="card"><h2>Ajouter une voix</h2><div class="row"><input type="text" id="vn" placeholder="Nom de la voix"></div><div class="row" style="margin-top:8px"><input type="url" id="vl" placeholder="Lien de la voix ElevenLabs"><button class="btn" data-a="addv">Ajouter</button></div></section>
+
+function V3(){return`<h1>Mes voix</h1><p class="m">Ajoute une voix IA gratuite avec son lien, ou garde ici tes voix clonées.</p>
+ <section class="card"><h2>Ajouter une voix</h2><div class="row"><input type="text" id="vn" placeholder="Nom de la voix"></div><div class="row" style="margin-top:8px"><input type="url" id="vl" placeholder="Lien de la voix IA gratuite"><button class="btn" data-a="addv">Ajouter</button></div></section>
  ${mine.map((m,i)=>`<div class="item"><b>${esc(m.n)}</b><span class="m">perso</span><button class="x" data-a="rmv" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")||`<p class="m">Aucune voix ajoutée.</p>`}
  <section class="card"><h2>Voix prédéfinies</h2>${["F","H"].map(g=>VX[g].map(v=>`<div class="item"><b>${v[0]}</b><span class="m">${v[1]}</span></div>`).join("")).join("")}</section>`}
+
 function V4(){return`<h1>Réglages</h1><section class="card"><h2>Budget et limites</h2>
  <label class="m">Plafond mensuel (€)<input type="number" min="0" step="1" value="${cfg.cap}" data-c="cap"></label><br><label class="m">Durée maximale par vidéo, en secondes (0 = aucune limite)<input type="number" min="0" max="900" value="${cfg.max}" data-c="max"></label></section>
  <section class="card"><h2>Tarifs estimés (€ par minute et par langue)</h2><p class="m">À remplacer par tes vrais prix une fois les comptes ouverts.</p>
- <label class="m">Voix d’origine clonée<input type="number" step="0.01" value="${cfg.r.orig}" data-r="orig"></label><br><label class="m">Voix de la bibliothèque<input type="number" step="0.01" value="${cfg.r.lib}" data-r="lib"></label><br><label class="m">Ma propre voix<input type="number" step="0.01" value="${cfg.r.own}" data-r="own"></label><br><label class="m">Supplément effacement des sous-titres<input type="number" step="0.01" value="${cfg.erase}" data-c="erase"></label></section>
+ <label class="m">Garder la voix d’origine<input type="number" step="0.01" value="${cfg.r.orig}" data-r="orig"></label><br><label class="m">Voix de la bibliothèque<input type="number" step="0.01" value="${cfg.r.lib}" data-r="lib"></label><br><label class="m">Ma propre voix<input type="number" step="0.01" value="${cfg.r.own}" data-r="own"></label><br><label class="m">Supplément effacement des sous-titres<input type="number" step="0.01" value="${cfg.erase}" data-c="erase"></label></section>
  <button class="btn sec" data-a="wipe">Effacer l’historique</button>`}
+
 function sum(){const e=$("#sum");if(!e)return;const c=cost(),m=month(),er=S.kind=="erase",ok=S.vids.length&&(er||S.langs.size),over=m+c>cfg.cap;
  e.innerHTML=`<div><span class="m">Cette vidéo</span><br><b>${S.vids.length?fmt(c):"—"}</b>${S.vids.length?` <span class="m">· ${mins().toFixed(1).replace(".",",")} min${er?"":" × "+S.langs.size}</span>`:""}<br><span class="m ${over?"bad":""}">${over?"Plafond dépassé : "+fmt(m)+" sur "+fmt(cfg.cap):!S.vids.length?"Ajoute d’abord une vidéo.":!ok?"Choisis une langue.":"Ce mois-ci : "+fmt(m)+" sur "+fmt(cfg.cap)}</span></div><button class="btn" data-a="go" ${ok&&!over?"":"disabled"}>${er?"Effacer les sous-titres":"Générer la vidéo"}</button>`}
 function R(){const h=(location.hash||"#doubler").slice(1);if(h=="doubler")S.kind="dub";if(h=="effacer")S.kind="erase";
  $("#v").innerHTML=({accueil:V0,effacer:V5,doubler:V1,preglages:V6,videos:V2,voix:V3,couts:V8,reglages:V4}[h]||V1)();
  $("#nav").innerHTML=[["doubler","🌐","Doubler"],["effacer","🧽","Effacer"],["preglages","⚡","Pré-réglages"],["videos","▦","Vidéos"],["voix","🎙","Voix"],["couts","€","Coûts"],["reglages","⚙","Réglages"]].map(([k,i,n])=>`<a href="#${k}" class="${k==h?"on":""}"><i>${i}</i>${n}</a>`).join("");
- $("#sd").innerHTML=`<div class="logo"><i>D</i>oublo</div>`+[["Créer",[["doubler","Doubler une vidéo"],["effacer","Effacer les sous-titres"],["preglages","Pré-réglages"]]],["Bibliothèque",[["videos","Mes vidéos"],["voix","Mes voix"],["couts","Coûts"]]],["Compte",[["reglages","Réglages"],["accueil","Accueil"]]]].map(([x,l])=>`<h3>${x}</h3>`+l.map(([k,n])=>`<a href="#${k}" class="${k==h?"on":""}">${n}</a>`).join("")).join("")+`<div class="box"><span class="m">Dépensé ce mois-ci</span><br><b>${fmt(month())}</b> <span class="m">sur ${fmt(cfg.cap)}</span><div class="bar" style="margin:8px 0 0"><i style="width:${Math.min(100,month()/Math.max(cfg.cap,.01)*100)}%"></i></div></div>`;
- $("#hp").textContent=fmt(month())+" ce mois-ci";sum()}
-addEventListener("hashchange",()=>{window.scrollTo(0,0);if(!S.run&&!S.keep)S.done=null;S.keep=0;R()});
+ $("#sd").innerHTML=`<div class="logo"><i>D</i>oublo</div>`+[["Créer",[["doubler","Doubler une vidéo"],["effacer","Effacer les sous-titres"],["preglages","Pré-réglages"]]],["Bibliothèque",[["videos","Mes vidéos"],["voix","Mes voix"],["couts","Coûts"]]],["Compte",[["reglages","Réglages"],["accueil","Accueil"]]]].map(([x,l])=>`<h3>${x}</h3>`+l.map(([k,n])=>`<a href="#${k}" class="${k==h?"on":""}">${n}</a>`).join("")).join("")+`<div class="box"><span class="m">Vidéos créées</span><br><b>${hist.length}</b> <span class="m">· 0 € dépensé</span><div class="bar" style="margin:8px 0 0"><i style="width:100%"></i></div></div>`;
+ $("#hp").textContent="Gratuit";sum()}
+addEventListener("hashchange",()=>{if(S.run){toast("Génération en cours : reste sur cette page jusqu’à la fin.");return}window.scrollTo(0,0);if(!S.keep)S.done=null;S.keep=0;R()});
+addEventListener("beforeunload",e=>{if(S.run){e.preventDefault();e.returnValue=""}});
 function addVid(n,q,d){const m=cfg.max,x=d||20+Math.floor(Math.random()*130);S.vids.push({n,d:Math.round(m?Math.min(m,x):x),real:!!d});if(!q)R()}
 function fileDur(f){return new Promise(r=>{try{const u=URL.createObjectURL(f),v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(u);r(isFinite(d)?d:0)};v.onerror=()=>r(0);v.src=u}catch(e){r(0)}})}
 function finish(){const j={k:S.kind||"dub",d:S.vids[0]?S.vids[0].d:0,t:new Date().toISOString(),n:S.vids.map(v=>v.n).join(", "),l:S.kind=="erase"?["Sans sous-titres"]:[...S.langs],m:S.mode,v:S.voice,c:cost(),mn:mins()};hist.unshift(j);ls.set("hist",hist);S.done=j;S.run=null;S.ab=1;S.t=0;S.pl=0;clearInterval(S.pi);R()}
@@ -241,16 +223,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t
  else if(a=="go"){S.run={p:0,s:0};R();const T=S.kind=="erase"?ER:ST,iv=setInterval(()=>{S.run.p+=100/14;S.run.s=Math.min(T.length-1,Math.floor(S.run.p/(100/T.length)));if(S.run.p>=99.9){clearInterval(iv);finish()}else R()},700)}
  else if(a=="addv"){const n=$("#vn").value.trim();if(!n)return toast("Donne un nom à la voix.");mine.push({n,l:$("#vl").value.trim()});ls.set("mine",mine);R()}
  else if(a=="rmv"){mine.splice(+t.dataset.i,1);ls.set("mine",mine);R()}
- else if(a=="wipe"){hist=[];ls.set("hist",hist);toast("Historique effacé.");R()}
- else if(a=="addpl"){const last=S.plages.length?S.plages[S.plages.length-1].end:0;S.plages.push({start:last,end:last+10,effet:"miroir"});R()}
- else if(a=="rmpl"){S.plages.splice(+t.dataset.i,1);R()}});
+ else if(a=="wipe"){hist=[];ls.set("hist",hist);toast("Historique effacé.");R()}});
 document.addEventListener("change",e=>{const t=e.target;
  if(t.dataset.f=="v"){const fs=[...t.files];(async()=>{for(const f of fs){addVid(f.name,1,await fileDur(f))}R()})()}
  else if(t.id=="au"&&t.files[0])toast("Échantillon reçu : "+t.files[0].name)
  else if(t.dataset.o){S.o[t.dataset.o]=t.checked?1:0;R()}
  else if(t.dataset.a=="preon"){S.preOn=t.checked?1:0;R()}
  else if(t.dataset.d){S.vids[+t.dataset.d].d=Math.max(5,Math.round(+t.value||5));sum()}
- else if(t.dataset.d=="ref"){S.refDur=Math.max(10,Math.min(7200,+t.value||60));R()}
  else if(t.dataset.sel=="lo"&&t.value){S.multi?S.langs.add(t.value):S.langs=new Set([t.value]);R()}
  else if(t.dataset.sel=="pre"){applyPre(t.value);R()}
  else if(t.dataset.i){S.im[t.dataset.i]=Math.max(0,+t.value||0)}
@@ -261,152 +240,323 @@ document.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.i&&t.type=="range"){S.im[t.dataset.i]=+t.value;$("#r_"+t.dataset.i).textContent=t.value}
  if(t.dataset.t=="sn"){S.sn=t.value;$("#snc").textContent=t.value.length+" / 3000"}});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.k){d.open?S.open.add(d.dataset.k):S.open.delete(d.dataset.k)}},true);
+
+/* ===== Doublo : moteurs gratuits branchés (remplace la simulation) =====
+   Transcription Whisper dans le navigateur · Traduction MyMemory gratuite
+   Voix IA TTS.ai gratuite · Script IA Pollinations gratuit · Rendu Canvas réel */
+cfg.r={orig:0,lib:0,own:0};cfg.erase=0;cfg.cap=999;cfg.ezh=cfg.ezh||18;
+S.src=S.src||"fr";S.title=S.title||"";S.font=S.font||"Montserrat";
+S.im.vspeed=S.im.vspeed||1;S.im.vvol=(S.im.vvol==null?1:S.im.vvol);
+const CODE={"Français":"fr","Anglais":"en","Espagnol":"es","Allemand":"de","Japonais":"ja","Brésilien":"pt","Mexicain":"es","Russe":"ru","Italien":"it","Coréen":"ko","Chinois":"zh","Arabe":"ar","Hindi":"hi","Turc":"tr","Néerlandais":"nl","Polonais":"pl","Suédois":"sv","Indonésien":"id","Vietnamien":"vi","Thaï":"th","Ukrainien":"uk","Roumain":"ro","Grec":"el","Tchèque":"cs","Danois":"da","Finnois":"fi","Hongrois":"hu","Norvégien":"no","Hébreu":"he","Malais":"ms","Filipino":"tl","Bulgare":"bg"};
+const WNAME={fr:"french",en:"english",es:"spanish",de:"german",ja:"japanese",pt:"portuguese",ru:"russian",it:"italian",ko:"korean",zh:"chinese",ar:"arabic",hi:"hindi",tr:"turkish",nl:"dutch",pl:"polish",sv:"swedish",id:"indonesian",vi:"vietnamese",th:"thai",uk:"ukrainian",ro:"romanian",el:"greek",cs:"czech",da:"danish",fi:"finnish",hu:"hungarian",no:"norwegian",he:"hebrew",ms:"malay",tl:"tagalog",bg:"bulgarian"};
+const TTSV={fr:["ff_siwis","ff_siwis"],en:["af_bella","am_michael"],es:["ef_dora","em_alex"],de:["af_bella","am_michael"],it:["if_sara","im_nicola"],pt:["pf_dora","pm_alex"],hi:["hf_alpha","hm_omega"],ja:["jf_alpha","jm_kumo"],zh:["zf_xiaobei","zm_yunjian"]};
+const langName=l=>l.replace(/^\S+\s/,""),langCode=l=>CODE[langName(l)]||"en";
+const isFemale=()=>VX.F.some(v=>v[0]==S.voice);
+function status(msg,p){if(S.run){S.run.msg=msg;if(p!=null)S.run.p=p}
+ const m=$("#runmsg"),b=$("#runbar");if(m)m.textContent=msg;if(b&&p!=null)b.style.width=Math.round(p)+"%"}
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("doublo",1);
+ r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPut(k,v){try{const db=await idb();db.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}}
+async function idbGet(k){try{const db=await idb();return await new Promise(res=>{const q=db.transaction("kv").objectStore("kv").get(k);
+ q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
+async function idbClear(){try{const db=await idb();db.transaction("kv","readwrite").objectStore("kv").clear()}catch(e){}}
+function chunksOf(t,n){const parts=String(t).match(/[^.!?…]+[.!?…]*/g)||[t],out=[];let cur="";
+ for(const p of parts){if((cur+" "+p).trim().length>n&&cur){out.push(cur.trim());cur=p}else cur+=" "+p}
+ if(cur.trim())out.push(cur.trim());return out.flatMap(x=>x.length<=n?[x]:(x.match(new RegExp(".{1,"+n+"}","g"))||[x]))}
+async function translate(text,from,to){if(!text.trim()||from==to)return text;const out=[];
+ for(const part of chunksOf(text,350)){let done=null;
+  try{const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(part)+"&langpair="+from+"%7C"+to);
+   const d=await r.json();if(String(d.responseStatus)=="200"&&d.responseData&&d.responseData.translatedText&&!d.quotaFinished)done=d.responseData.translatedText}catch(e){}
+  if(!done){try{const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Traduis ce texte en langue code "+to+". Réponds uniquement avec la traduction, sans explication :\n"+part));
+   if(r.ok)done=(await r.text()).trim()}catch(e){}}
+  if(!done)throw new Error("Traduction gratuite indisponible ou limite du jour atteinte. Réessaie plus tard.");
+  out.push(done)}
+ return out.join(" ")}
+async function aiText(prompt){const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+ if(r.status==402||r.status==429)throw new Error("IA gratuite saturée : attends environ 45 secondes puis réessaie.");
+ if(!r.ok)throw new Error("IA gratuite indisponible ("+r.status+").");return (await r.text()).trim()}
+async function transcribe(file){status("🎧 Transcription Whisper dans ton navigateur (gros chargement la 1re fois, Wi-Fi conseillé)…",8);
+ const buf=await file.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;
+ const ac=new AC();let decoded;try{decoded=await ac.decodeAudioData(buf.slice(0))}catch(e){throw new Error("Impossible de lire le son de cette vidéo. Si elle n’a pas de voix, écris ton propre script dans les options.")}
+ const off=new OfflineAudioContext(1,Math.max(1,Math.ceil(decoded.duration*16000)),16000);
+ const src=off.createBufferSource();src.buffer=decoded;src.connect(off.destination);src.start();
+ const audio=(await off.startRendering()).getChannelData(0);
+ if(!window._whisper){const mod=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1");
+  window._whisper=await mod.pipeline("automatic-speech-recognition","onnx-community/whisper-tiny",{dtype:"q8"})}
+ status("🎧 Transcription en cours sur ton appareil…",18);
+ const out=await window._whisper(audio,{language:WNAME[S.src]||"french",task:"transcribe",chunk_length_s:30,stride_length_s:5});
+ const text=(out.text||"").trim();if(!text)throw new Error("Aucune parole détectée dans la vidéo. Écris ton propre script dans les options (Script).");
+ return text}
+async function ttsChunk(text,voice,lang){const r=await fetch("https://api.tts.ai/v1/tts/",{method:"POST",headers:{"Content-Type":"application/json"},
+ body:JSON.stringify({model:"kokoro",text,voice,format:"mp3",language:lang,speed:S.im.vspeed||1})});
+ if(!r.ok)throw new Error("Voix gratuite refusée ("+r.status+") : limite du jour peut-être atteinte, ou langue non prise en charge par la voix gratuite.");
+ if((r.headers.get("content-type")||"").includes("audio"))return await r.blob();
+ const d=await r.json(),uuid=d.uuid||d.job_id;if(!uuid)throw new Error("Réponse du moteur de voix inattendue.");
+ for(let i=0;i<60;i++){await new Promise(z=>setTimeout(z,2000));
+  const p=await fetch("https://api.tts.ai/v1/speech/results/?uuid="+encodeURIComponent(uuid));if(!p.ok)continue;
+  const j=await p.json();if(j.status=="completed"&&j.result_url){const a=await fetch(j.result_url);
+   if(!a.ok)throw new Error("Audio généré mais téléchargement impossible.");return await a.blob()}
+  if(j.status=="failed")throw new Error("La génération de voix a échoué, réessaie.")}
+ throw new Error("La voix met trop longtemps à se générer, réessaie.")}
+async function makeTTS(text,code){const pair=TTSV[code]||TTSV.en,voice=pair[isFemale()?0:1],parts=chunksOf(text,450),blobs=[];
+ for(let i=0;i<parts.length;i++){status("🎙️ Voix IA gratuite : morceau "+(i+1)+"/"+parts.length+"…",30+20*i/parts.length);
+  blobs.push(await ttsChunk(parts[i],voice,code))}
+ return new Blob(blobs,{type:"audio/mpeg"})}
+function mediaEl(tag,blob){return new Promise((res,rej)=>{const m=document.createElement(tag);m.playsInline=true;m.preload="auto";
+ m.onloadedmetadata=()=>res(m);m.onerror=()=>rej(new Error("Fichier illisible."));m.src=URL.createObjectURL(blob)})}
+function drawSubs(g,W,H,text,style){if(!text)return;const words=text.split(/\s+/).filter(Boolean);if(!words.length)return;
+ const size=style==4?Math.round(W*.11):Math.round(W*.062);g.font="800 "+size+"px Montserrat,Roboto,sans-serif";
+ g.textAlign="left";g.lineJoin="round";const lines=[[]];
+ for(const w of words){const l=lines[lines.length-1];
+  if(l.length&&g.measureText(l.concat(w).join(" ")).width>W*.86)lines.push([w]);else l.push(w)}
+ const lh=size*1.25,top=H*.80-(lines.length-1)*lh;
+ lines.forEach((l,i)=>{let x=(W-g.measureText(l.join(" ")).width)/2;const y=top+i*lh;
+  if(style==1||style==5){g.fillStyle=style==1?"rgba(239,68,68,.85)":"rgba(37,99,235,.85)";
+   const fw=g.measureText(l[0]).width;g.fillRect(x-6,y-size,fw+12,size*1.25)}
+  l.forEach((w,j)=>{g.lineWidth=Math.max(4,size/7);g.strokeStyle="#000";g.strokeText(w,x,y);
+   g.fillStyle=j==0&&style==2?"#5eead4":j==0&&style==3?"#fde047":"#fff";
+   if(style==6)g.font="italic 800 "+size+"px Montserrat,Roboto,sans-serif";
+   g.fillText(w,x,y);x+=g.measureText(w+" ").width})})}
+async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l’écran ouvert…",55);
+ const v=await mediaEl("video",file);const vw=v.videoWidth||720,vh=v.videoHeight||1280;
+ const sc=Math.min(1,720/vw),W=Math.round(vw*sc/2)*2,H=Math.round(vh*sc/2)*2;
+ const c=$("#rcv")||document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+ const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();await ac.resume();
+ const dest=ac.createMediaStreamDestination();
+ const vs=ac.createMediaElementSource(v),vg=ac.createGain();
+ vg.gain.value=o.eraseOnly||S.mode=="orig"?1:(S.o.mus?0.12:0);vs.connect(vg);vg.connect(dest);
+ let au=null,auDur=0;
+ if(o.audioBlob){au=await mediaEl("audio",o.audioBlob);auDur=isFinite(au.duration)?au.duration:0;
+  const as=ac.createMediaElementSource(au),ag=ac.createGain();ag.gain.value=S.im.vvol==null?1:S.im.vvol;
+  as.connect(ag);ag.connect(dest)}
+ const start=Math.min(S.im.cb||0,Math.max(0,v.duration-1)),end=Math.max(start+1,v.duration-(S.im.cf||0));
+ const base=end-start,total=o.eraseOnly||S.mode=="orig"?base:Math.max(base,auDur||base);
+ let segs=[[0,base]];
+ if(S.o.mont&&!o.eraseOnly&&base>50)segs=[[0,20],[40,Math.min(60,base)],[20,40],[60,base]].filter(s=>s[1]>s[0]);
+ if(total>base)segs.push([0,total-base]);
+ const words=(o.script||"").trim().split(/\s+/).filter(Boolean);
+ const nSub=S.style==4?1:4,subChunks=[];
+ if(S.o.subs&&words.length&&!o.eraseOnly)for(let i=0;i<words.length;i+=nSub)subChunks.push(words.slice(i,i+nSub).join(" "));
+ const subDur=auDur||total;
+ function draw(elapsed){g.save();g.filter="contrast("+(S.im.ct*(1+S.im.ne*.1))+") saturate("+S.im.sa+") brightness("+(1+S.im.lu)+") sepia("+Math.max(0,(S.im.ch-31)/140)+")";
+  if(S.o.mir){g.translate(W,0);g.scale(-1,1)}g.drawImage(v,0,0,W,H);g.restore();
+  const zh=Math.round(H*(cfg.ezh||18)/100),zy=H-zh;
+  if(S.er=="p"){for(let k=0;k<zh;k+=2){g.drawImage(c,0,Math.max(0,zy-4),W,3,0,zy+k,W,2);
+    g.globalAlpha=k/zh;g.drawImage(c,0,Math.min(H-3,zy+zh+1),W,3,0,zy+k,W,2);g.globalAlpha=1}}
+  else{g.save();g.beginPath();g.rect(0,zy,W,zh);g.clip();g.filter="blur(18px)";g.drawImage(c,0,0);g.restore()}
+  if(o.titleText&&S.o.tit){g.font="800 "+Math.round(W*.055)+"px "+S.font+",Roboto,sans-serif";g.textAlign="center";
+   g.lineWidth=6;g.strokeStyle="#000";const t=o.titleText.slice(0,60);
+   g.strokeText(t,W/2,H*.09,W*.9);g.fillStyle="#fff";g.fillText(t,W/2,H*.09,W*.9)}
+  if(subChunks.length){const idx=Math.min(subChunks.length-1,Math.floor(elapsed/subDur*subChunks.length));
+   drawSubs(g,W,H,subChunks[idx],S.style)}}
+ const type=["video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+ if(!type)throw new Error("Ton navigateur ne sait pas enregistrer la vidéo. Essaie Chrome ou Edge récent.");
+ const stream=new MediaStream(c.captureStream(30).getVideoTracks().concat(dest.stream.getAudioTracks()));
+ const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:6000000}),data=[];
+ rec.ondataavailable=e=>data.push(e.data);const stopped=new Promise(r=>rec.onstop=r);
+ rec.start();const t0=performance.now();let elapsed0=0;
+ if(au){au.currentTime=0;au.play().catch(()=>{})}
+ try{for(const seg of segs){v.currentTime=start+seg[0];
+   await new Promise(r=>{const h=()=>{v.removeEventListener("seeked",h);r()};v.addEventListener("seeked",h);setTimeout(r,800)});
+   await v.play().catch(()=>{});const segDur=seg[1]-seg[0],segStart=performance.now();
+   await new Promise(done=>{const tick=()=>{const e=(performance.now()-segStart)/1000,elapsed=elapsed0+e;
+     if(v.ended&&e<segDur){v.currentTime=start+seg[0];v.play().catch(()=>{})}
+     if(v.readyState>1)draw(elapsed);
+     status("🎬 Montage "+Math.min(100,Math.round(elapsed/total*100))+" % : garde l’écran ouvert…",55+40*Math.min(1,elapsed/total));
+     if(e>=segDur)return done();requestAnimationFrame(tick)};tick()});
+   elapsed0+=segDur;v.pause()}}
+ finally{rec.stop();await stopped;v.pause();if(au)au.pause();try{ac.close()}catch(e){}}
+ return{blob:new Blob(data,{type}),dur:Math.round(total)}}
+function srtOf(script,dur){const words=script.trim().split(/\s+/).filter(Boolean),ch=[];
+ for(let i=0;i<words.length;i+=4)ch.push(words.slice(i,i+4).join(" "));
+ const ts=s=>{s=Math.max(0,s);const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s/60)%60).padStart(2,"0"),
+  x=String(Math.floor(s%60)).padStart(2,"0"),ms=String(Math.round(s%1*1000)).padStart(3,"0");return h+":"+m+":"+x+","+ms};
+ return ch.map((c,i)=>{const a=dur*i/Math.max(1,ch.length),b=dur*(i+1)/Math.max(1,ch.length);
+  return (i+1)+"\n"+ts(a)+" --> "+ts(b)+"\n"+c+"\n"}).join("\n")}
+async function generate(){const fileVids=S.vids.filter(v=>v.file),erase=S.kind=="erase";
+ if(!fileVids.length)return toast("Importe le fichier vidéo : un lien seul ne peut pas être doublé gratuitement.");
+ if(!erase&&!S.langs.size)return toast("Choisis une langue.");
+ if(!erase&&S.mode=="own"&&!S.ownBlob)return toast("Enregistre ou importe d’abord ta voix (mode « Ma voix enregistrée »).");
+ S.run={msg:"Préparation…",p:2};S.done=null;R();const jobs=[];
+ try{for(const vid of fileVids){let transcript="";
+   const ownScript=S.o.scr&&S.sm=="o"&&S.sn.trim();
+   if(!erase&&!ownScript)transcript=await transcribe(vid.file);
+   const targets=erase?[null]:[...S.langs];
+   for(const lang of targets){const code=lang?langCode(lang):S.src;let script="",audioBlob=null,titleText=S.title||"";
+    if(!erase){script=ownScript?S.sn.trim():await translate(transcript,S.src,code);
+     if(S.o.scr&&S.sm=="m"){status("✨ L’IA gratuite retravaille le script…",26);
+      const styles=["même style","style naturel","style viral, accroche forte","style intense"];
+      script=await aiText("Réécris ce script de vidéo en langue code "+code+", "+styles[S.sc]+
+       (S.o.scd?", change environ 60 % des mots en gardant le même sens et la même durée":"")+
+       (S.sn.trim()?". Consigne : "+S.sn.trim():"")+". Réponds uniquement avec le script, sans titre :\n"+script)}
+     if(titleText&&S.o.tit)titleText=await translate(titleText,S.src,code);
+     if(S.o.pays&&lang)script=script.replace(/les Français/gi,"les habitants du pays visé");
+     if(S.mode=="lib")audioBlob=await makeTTS(script,code);
+     else if(S.mode=="own")audioBlob=S.ownBlob}
+    S.lastFile=vid.file;S.lastAudio=audioBlob;S.lastScript=script;S.lastTitle=titleText;S.lastLang=lang;
+    const out=await renderVideo(vid.file,{script,audioBlob,titleText,eraseOnly:erase});
+    const job={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),k:S.kind,t:new Date().toISOString(),
+     n:vid.n,l:erase?["Sans sous-titres"]:[lang],m:S.mode,v:S.voice,c:0,mn:out.dur/60,d:out.dur,
+     script,srt:script?srtOf(script,out.dur):""};
+    await idbPut(job.id,out.blob);hist.unshift(job);ls.set("hist",hist);
+    job.url=URL.createObjectURL(out.blob);jobs.push(job)}}
+  S.done=jobs[jobs.length-1];S.doneJobs=jobs;S.run=null;R();
+  toast(jobs.length>1?jobs.length+" vidéos prêtes 🎉":"Ta vidéo est prête 🎉")}
+ catch(e){S.run=null;if(jobs.length){S.done=jobs[jobs.length-1];S.doneJobs=jobs}
+  R();toast("⚠️ "+e.message)}}
+function sum(){const e=$("#sum");if(!e)return;const er=S.kind=="erase";
+ const ok=S.vids.some(v=>v.file)&&(er||S.langs.size);
+ e.innerHTML=`<div><span class="m">Cette vidéo</span><br><b>Gratuit</b> <span class="m">· limites des services gratuits</span><br><span class="m">${!S.vids.length?"Ajoute d’abord une vidéo.":!S.vids.some(v=>v.file)?"Importe le fichier vidéo pour générer.":!ok?"Choisis une langue.":"Transcription, traduction, voix et montage branchés."}</span></div><button class="btn" data-a="go" ${ok?"":"disabled"}>${er?"Effacer les sous-titres":"Générer la vidéo"}</button>`}
+function V1(){
+ if(S.run)return`<h1>Ta vidéo se crée</h1><section class="card"><div class="bar"><i id="runbar" style="width:${S.run.p||2}%"></i></div><p><b id="runmsg">${esc(S.run.msg||"Préparation…")}</b></p><canvas id="rcv" style="width:100%;max-width:320px;display:block;margin:auto;border-radius:14px;background:#000"></canvas><p class="m">Le montage se fait en temps réel sur ton appareil : garde l’écran ouvert, ne change pas d’onglet.</p></section>`;
+ if(S.done){const j=S.done;return`<h1>Ta vidéo est prête 🎉</h1><section class="card">
+  ${j.url?`<video controls playsinline src="${j.url}" style="width:100%;max-width:360px;display:block;margin:auto;border-radius:14px;background:#000"></video>`:`<p class="m">Cette vidéo vient d’une ancienne simulation : aucun fichier n’existe. Régénère-la avec le vrai moteur.</p>`}
+  <p class="m" style="text-align:center">${esc(j.n)} · ${j.l.map(esc).join(", ")} · ${tm(j.d||0)} · gratuit</p>
+  ${S.doneJobs&&S.doneJobs.length>1?`<p class="m" style="text-align:center">${S.doneJobs.length} vidéos créées : retrouve-les toutes dans « Vidéos ».</p>`:""}
+  ${j.url?`<a class="btn" href="${j.url}" download="doublo-${j.id}.${j.url.includes("mp4")?"mp4":"webm"}" style="display:block;text-align:center;text-decoration:none;margin-top:10px">⬇ Télécharger la vidéo</a>`:""}
+  ${j.srt?`<button class="btn sec" data-a="srt" style="width:100%;margin-top:8px">⬇ Télécharger les sous-titres (.srt)</button>`:""}
+  ${j.script?`<details class="acc"><summary><span><b>Script de la vidéo</b></span></summary><div class="ab"><p>${esc(j.script)}</p></div></details>`:""}
+  </section>
+  <section class="card"><h2>Changer le style des sous-titres</h2><div class="styles">${SS.map((s,i)=>`<button class="sty ${S.style==i?"on":""}" data-a="sty" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>
+  ${S.lastFile?`<button class="btn sec" data-a="regen" style="width:100%;margin-top:10px">Régénérer avec ce style</button>`:""}</section>
+  <button class="btn" data-a="new" style="width:100%">Doubler une autre vidéo</button>`}
+ const cs=[...S.langs];
+ const vo=S.mode=="lib"?`<p class="m">Voix IA gratuite, claire et naturelle. ▶ pour écouter un aperçu. Pour certaines langues rares, la voix gratuite peut refuser : les sous-titres traduits restent possibles avec « Garder la voix d’origine ».</p>${["F","H"].map(g=>`<p class="m" style="margin:10px 0 0">${g=="F"?"FEMMES":"HOMMES"}</p><div class="vg">${VX[g].map(v=>`<button class="vo ${S.voice==v[0]?"on":""}" data-a="vc" data-v="${esc(v[0])}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small><i data-a="prev" data-v="${esc(v[0])}">▶</i><span>gratuit</span></button>`).join("")}</div>`).join("")}
+  ${rg("vspeed","Vitesse de la voix",.5,1.5,.05)}${rg("vvol","Volume de la voix",0,1.5,.05)}`
+  :S.mode=="own"?`<p class="m">Enregistre-toi en train de lire ton script traduit, ou importe ton audio : il sera posé sur la vidéo. Le clonage de voix gratuit et fiable n’existe pas encore, donc Doublo ne le promet pas.</p>
+   <div class="row" style="margin-top:8px"><button class="btn sec" data-a="recown" style="flex:1">${S.recording?"⏹ Arrêter l’enregistrement":"🎙️ Enregistrer ma voix"}</button><label class="btn sec" style="flex:1;text-align:center">Importer un audio<input type="file" accept="audio/*" hidden data-f="own"></label></div>
+   <p class="m">${S.ownBlob?"✅ Ta voix est prête.":"Aucune voix enregistrée pour le moment."}</p>`
+  :`<p class="m">Le son d’origine est gardé tel quel, avec les sous-titres traduits par-dessus et les anciens sous-titres effacés. Le clonage de la voix d’origine n’existe pas en gratuit fiable : choisis « Voix IA gratuite » pour un vrai doublage.</p>`;
+ return`<h1>Doubler une vidéo</h1><p class="m">Ta vidéo dans une autre langue : transcription, traduction, voix IA gratuite et montage, tout est branché.</p>
+ <section class="card pc"><label class="tog" style="border:0;padding:0"><span style="flex:1"><b>⚡ Pré-réglage</b><small class="m" style="display:block">Tout est réglé tout seul, à chaque vidéo. Il ne reste qu’à générer.</small></span><input class="sw" type="checkbox" data-a="preon" ${S.preOn?"checked":""}></label>${S.preOn?`<select data-sel="pre" aria-label="Pré-réglage">${PRE.map(p=>`<option ${S.pre==p[0]?"selected":""}>${p[0]}</option>`).join("")}</select><a href="#preglages" class="lk">Gérer</a>`:""}</section>
+ ${s1()}
+ <section class="card"><div class="row" style="justify-content:space-between"><h2>${nb(2)}Langue et voix</h2><span class="ok">✓</span></div>
+ <label class="m" style="display:flex;gap:10px;align-items:center">Langue parlée dans ta vidéo<select data-sel="src">${Object.keys(CODE).map(n=>`<option value="${CODE[n]}" ${S.src==CODE[n]?"selected":""}>${n}</option>`).join("")}</select></label>
+ <p class="m" style="margin-top:10px">${S.multi?"Touche les langues du doublage : une vidéo par langue, générées l’une après l’autre.":"Touche la langue du doublage : une vidéo."}</p>
+ <div class="lg">${LT.map(l=>`<button class="lt ${S.langs.has(l)?"on":""}" data-a="lang" data-v="${l}"><span>${l.split(" ")[0]}</span>${l.split(" ")[1]}<i></i></button>`).join("")}</div>
+ <button class="lk" data-a="multi">${S.multi?"− Une seule langue":"+ Plusieurs langues"}</button>
+ <div class="card in"><h2>${cs.length?cs.map(l=>l.slice(3)).join(" · "):"Choisis une langue"}</h2>
+ <div class="tabs">${[["lib","Voix IA gratuite"],["orig","Garder l’original"],["own","Ma voix enregistrée"]].map(x=>`<button data-a="mode" data-v="${x[0]}" class="${S.mode==x[0]?"on":""}">${x[1]}</button>`).join("")}</div>${vo}</div>
+ <label class="m" style="display:flex;gap:10px;align-items:center;margin-top:10px">Autre langue<select data-sel="lo"><option value="">Choisis…</option>${LO.map(l=>`<option>${l}</option>`).join("")}</select></label>
+ <p class="m" style="margin:12px 0 0"><b>Doublage</b></p><div class="tabs"><button data-a="dm" data-v="c" class="${S.dm=="c"?"on":""}">Classique</button><button data-a="dm" data-v="p" class="${S.dm=="p"?"on":""}">Pro <small>plusieurs voix</small></button></div><p class="m">${S.dm=="c"?"Idéal quand une seule personne parle.":"Plusieurs voix distinctes : pas encore disponible en gratuit, la même voix IA sera utilisée pour tout le monde."}</p></section>
+ <section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2>${nb(3)}Options</h2><button class="btn sec" data-a="pre" style="padding:6px 12px">⚡ Pré-réglages</button></div>
+ <div class="note2">${sw("mont","Petit montage anti-copie","2 passages inversés vers 0:20 et 0:40, contre le « contenu non original »")}</div><p class="m">Tout est déjà réglé. Touche une ligne pour la changer.</p>
+ ${acc("sub","Sous-titres",(S.o.subs?SS[S.style][1]:"Aucun")+" · anciens effacés",sw("subs","Ajouter des sous-titres")+(S.o.subs?`<div class="styles">${SS.map((s,i)=>`<button class="sty ${S.style==i?"on":""}" data-a="sty" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>`:""))}
+ ${acc("tit","Titres",S.o.tit?"Traduits et incrustés":"Non incrustés",sw("tit","Incruster un titre traduit")+sw("pays","Adapter au pays","« les Français » devient une formule neutre")+"<label class=\"m\" style=\"display:block;margin-top:8px\">Titre à incruster en haut de la vidéo<input type=\"text\" data-t=\"title\" value=\""+esc(S.title)+"\" placeholder=\"Ex. : Il disparaît en une seconde\"></label><div class=\"chips\">"+["Montserrat","Roboto"].map(f=>`<button class="chip ${S.font==f?"on":""}" data-a="font" data-v="${f}">${f}</button>`).join("")+"</div>")}
+ ${acc("mus","Musique",S.o.mus?"Son d’origine en fond, sous la voix":"Son d’origine coupé",sw("mus","Garder le son d’origine en fond"))}
+ ${acc("img","Image et montage",(S.o.mir?"Miroir · ":"")+"couleurs retouchées · bords coupés",sw("mir","Effet miroir","L’image est retournée.")+`<div class="row"><label class="m" style="flex:1">Couper au début (s)<input type="number" step=".1" min="0" value="${S.im.cb}" data-i="cb"></label><label class="m" style="flex:1">Couper à la fin (s)<input type="number" step=".1" min="0" value="${S.im.cf}" data-i="cf"></label></div>`+rg("ct","Contraste",.8,1.4,.001)+rg("sa","Saturation",.8,1.4,.001)+rg("ne","Netteté",0,1,.05)+rg("lu","Luminosité",-.2,.2,.001)+rg("ch","Chaleur des couleurs",0,100,1))}
+ ${acc("scr","Script",S.o.scr?(S.sm=="m"?"Modifié par l’IA gratuite":"Ton propre script"):"Traduit tel quel · l’IA peut le modifier",sw("scr","Modifier le script","Dis à l’IA ce que tu veux changer, ou écris ton propre script.")+(S.o.scr?`<div class="tabs"><button data-a="sm" data-v="m" class="${S.sm=="m"?"on":""}">Modifier le script</button><button data-a="sm" data-v="o" class="${S.sm=="o"?"on":""}">Mon propre script</button></div>${S.sm=="m"?sw("scd","Script différent","60 % des mots changés, même sens, même timing")+`<div class="tabs">${["Même style","Naturel","Viral","Intense"].map((x,i)=>`<button data-a="sc" data-v="${i}" class="${S.sc==i?"on":""}">${x}</button>`).join("")}</div>`:""}<textarea data-t="sn" maxlength="3000" placeholder="${S.sm=="m"?"Une consigne en plus ? (facultatif) Ex. : rends le hook plus percutant.":"Écris ton script ici, dans la langue du doublage"}">${esc(S.sn)}</textarea><p class="m" id="snc">${S.sn.length} / 3000</p>`:""))}</section>
+ ${sup(4)}<div class="sum" id="sum"></div>`}
+function V2(){const minsTot=hist.reduce((x,h)=>x+(h.mn||0),0);
+ return`<h1>Mes vidéos</h1><section class="card"><h2>En résumé</h2><div class="tot"><div><b>${hist.length}</b><span class="m">Vidéos créées</span></div><div><b>${minsTot.toFixed(1).replace(".",",")} min</b><span class="m">De vidéo générée</span></div><div><b>0 €</b><span class="m">Dépensé</span></div></div><p class="m" style="margin-top:10px">Tes vidéos sont gardées sur cet appareil. Pense à les télécharger pour les conserver ailleurs.</p></section>
+ <h2>Vidéos terminées</h2>${hist.length?hist.map((h,i)=>`<div class="card"><div class="row" style="align-items:center"><b style="flex:1">${esc(h.n)}</b><span class="m">${h.l.map(esc).join(", ")}</span></div><p class="m">${h.id?"Prête":"Ancienne simulation, aucun fichier"} · ${tm(h.d||Math.max(10,Math.round((h.mn||0)*60)))} · ${h.k=="erase"?"sous-titres effacés":h.m=="orig"?"voix d’origine gardée":h.m=="lib"?"voix IA gratuite":"ma voix"} · ${h.t.slice(0,10)}</p><div class="bar" style="margin:6px 0"><i style="width:100%;background:#4ade80"></i></div><div class="row"><button class="btn sec" data-a="see" data-i="${i}" style="flex:1">Voir</button><button class="btn sec" data-a="dl" data-i="${i}" style="flex:1">Télécharger</button></div></div>`).join(""):`<div class="card"><p>Aucune vidéo pour l’instant.</p><a class="btn" href="#doubler" style="text-decoration:none;display:inline-block">Doubler ma première vidéo</a></div>`}`}
+function V3(){return`<h1>Mes voix</h1><p class="m">Ta voix enregistrée pour le mode « Ma voix enregistrée », et tes voix notées ici.</p>
+ <section class="card"><h2>Ma voix enregistrée</h2><p class="m">${S.ownBlob?"✅ Une voix est prête sur cet appareil.":"Enregistre-toi ou importe un audio : il sera posé sur tes vidéos doublées."}</p>
+ <div class="row"><button class="btn sec" data-a="recown" style="flex:1">${S.recording?"⏹ Arrêter":"🎙️ Enregistrer"}</button><label class="btn sec" style="flex:1;text-align:center">Importer un audio<input type="file" accept="audio/*" hidden data-f="own"></label></div></section>
+ <section class="card"><h2>Noter une voix</h2><p class="m">Un nom et un lien, pour t’en souvenir. Les voix ElevenLabs demandent un compte et une clé payante : Doublo gratuit ne peut pas les utiliser.</p><div class="row"><input type="text" id="vn" placeholder="Nom de la voix"></div><div class="row" style="margin-top:8px"><input type="url" id="vl" placeholder="Lien de la voix (facultatif)"><button class="btn" data-a="addv">Ajouter</button></div></section>
+ ${mine.map((m,i)=>`<div class="item"><b>${esc(m.n)}</b><span class="m">notée</span><button class="x" data-a="rmv" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")||`<p class="m">Aucune voix notée.</p>`}
+ <section class="card"><h2>Voix IA gratuites</h2>${["F","H"].map(g=>VX[g].map(v=>`<div class="item"><b>${v[0]}</b><span class="m">${v[1]}</span><button class="btn sec" data-a="prev" data-v="${esc(v[0])}" style="padding:4px 10px">▶</button></div>`).join("")).join("")}</section>`}
+function V4(){return`<h1>Réglages</h1><section class="card"><h2>Génération</h2>
+ <label class="m">Langue parlée par défaut dans tes vidéos<select data-sel="src">${Object.keys(CODE).map(n=>`<option value="${CODE[n]}" ${S.src==CODE[n]?"selected":""}>${n}</option>`).join("")}</select></label><br>
+ <label class="m">Durée maximale par vidéo, en secondes (0 = aucune limite)<input type="number" min="0" max="900" value="${cfg.max}" data-c="max"></label><br>
+ <label class="m">Hauteur de la zone des anciens sous-titres à effacer : <b id="ezhv">${cfg.ezh||18} %</b><input type="range" min="8" max="35" step="1" value="${cfg.ezh||18}" data-c="ezh"></label>
+ <p class="m">Augmente-la si les anciens sous-titres dépassent de la zone effacée.</p></section>
+ <section class="card"><h2>Coûts</h2><p class="m">Doublo tourne avec des moteurs gratuits sans clé : transcription sur ton appareil, traduction gratuite, voix IA gratuite, montage dans le navigateur. Chaque service gratuit a sa limite quotidienne ; si elle est atteinte, réessaie plus tard.</p></section>
+ <button class="btn sec" data-a="wipe">Effacer l’historique et les vidéos gardées</button>`}
+function V6(){const custom=ls.get("presets",[]);
+ return`<h1>Pré-réglages</h1><p class="m">Tes réglages préférés, prêts en un clic pour chaque vidéo.</p>
+ <section class="card glow"><h2>Enregistrer mes réglages actuels</h2><p class="m">Mode de voix, style de sous-titres et options du moment, gardés sur cet appareil (12 maximum).</p>
+ <div class="row"><input type="text" id="pren" placeholder="Nom du pré-réglage"><button class="btn" data-a="savepre">Enregistrer</button></div></section>
+ ${custom.length?`<h2>Mes pré-réglages</h2>`+custom.map((p,i)=>`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2>${esc(p.name)}</h2><button class="x" data-a="delpre" data-i="${i}" aria-label="Supprimer">×</button></div><p class="m">Voix : ${p.mode=="lib"?"IA gratuite":p.mode=="own"?"ma voix enregistrée":"original gardé"} · Sous-titres : ${p.subs?SS[p.style][1]:"aucun"}</p><button class="btn" data-a="usepre2" data-i="${i}" style="width:100%">Utiliser pour mes vidéos</button></div>`).join(""):""}
+ <h2>Prêts à l’emploi</h2><p class="m">Utilise-les tels quels.</p>${PRE.map(p=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>${p[0]}</h2><span class="badge">Prêt à l’emploi</span></div><p class="m">Langue : au choix, à chaque vidéo<br>Voix : ${p[1].mode=="orig"?"original gardé, sous-titres traduits":"voix IA gratuite"}<br>Sous-titres : ${p[1].subs?SS[p[1].style][1]+" · ceux d’origine effacés":"aucun (ceux d’origine effacés)"}<br>Musique : son d’origine en fond · Image : effet miroir · petit montage</p><button class="btn" data-a="usepre" data-v="${p[0]}" style="width:100%">Utiliser pour mes vidéos</button></div>`).join("")}`}
+function V8(){const minsTot=hist.reduce((x,h)=>x+(h.mn||0),0);
+ return`<h1>Coûts</h1><p class="m">Doublo est branché sur des moteurs gratuits : tu ne paies rien.</p>
+ <section class="card"><div class="note2"><span class="m">DÉPENSÉ</span><br><b style="font-size:28px">0 €</b></div>
+ <div class="tot" style="margin-top:10px"><div><b>${hist.length}</b><span class="m">Vidéos créées</span></div><div><b>${minsTot.toFixed(1).replace(".",",")} min</b><span class="m">Générées</span></div><div><b>Gratuit</b><span class="m">Sans clé API</span></div></div></section>
+ <section class="card"><h2>Les limites du gratuit</h2><ul class="chk">
+ <li>Transcription Whisper : sur ton appareil, sans limite, mais premier chargement lourd.</li>
+ <li>Traduction gratuite : plafond quotidien par appareil, puis relais IA gratuite.</li>
+ <li>Voix IA gratuite : plafond quotidien, certaines langues rares non prises en charge.</li>
+ <li>Montage : en temps réel dans le navigateur, garde l’écran ouvert.</li>
+ <li>Clonage de voix et téléchargement TikTok intégré : pas disponibles en gratuit fiable.</li></ul></section>
+ ${hist.length?`<section class="card"><h2>Historique</h2>${hist.map(h=>`<div class="item"><b>${esc(h.n)}</b><span class="m">${h.t.slice(0,10)}</span><span>0 €</span></div>`).join("")}</section>`:`<p class="m">Pas encore de vidéos.</p>`}`}
+/* Interceptions : les vrais moteurs remplacent la simulation */
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
+ if(a=="go"){e.stopPropagation();generate()}
+ else if(a=="add"){e.stopPropagation();const x=$("#lk").value.trim();
+  if(!/^https?:\/\/\S+\.\S+/.test(x))return toast("Colle un lien complet qui commence par https://");
+  let title=x.replace(/^https?:\/\/(www\.)?/,"").slice(0,40);
+  try{const r=await fetch("https://noembed.com/embed?url="+encodeURIComponent(x));const d=await r.json();if(d.title)title=d.title.slice(0,60)}catch(err){}
+  S.vids.push({n:"🔗 "+title,d:60,real:0,link:x});R();
+  toast("Lien vérifié ✅ Pour doubler, importe maintenant le fichier vidéo ci-dessus.")}
+ else if(a=="prev"){e.stopPropagation();const name=t.dataset.v;S.voice=name;
+  const code=S.langs.size?langCode([...S.langs][0]):"fr";
+  const phrases={fr:"Bonjour, voici un aperçu de la voix.",en:"Hello, this is a voice preview.",es:"Hola, esta es una muestra de voz.",de:"Hallo, das ist eine Vorschau.",it:"Ciao, questa è un’anteprima della voce.",pt:"Olá, esta é uma amostra de voz."};
+  if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(phrases[code]||phrases.en);
+   u.lang=code;u.pitch=VX.F.some(v=>v[0]==name)?1.15:.75;speechSynthesis.speak(u)}
+  toast("Aperçu avec la voix du téléphone : la vraie voix IA sera générée avec la vidéo.")}
+ else if(a=="ec"){e.stopPropagation();
+  if(t.textContent.includes("Écouter")&&window.speechSynthesis){const all=[...document.querySelectorAll("[data-a=ec]")].filter(x=>x.textContent.includes("Écouter"));
+   const after=all.indexOf(t)>0,code=CODE[S.hl]||"en";speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(after?"Voici ta vidéo doublée avec une voix IA gratuite.":"Voici ta vidéo d’origine, en français.");
+   u.lang=after?code:"fr";speechSynthesis.speak(u)}
+  else toast("Ce réglage se fait dans l’écran Doubler.")}
+ else if(a=="dl"){e.stopPropagation();const h=hist[+t.dataset.i];
+  if(!h||!h.id)return toast("Ancienne simulation : aucun fichier à télécharger.");
+  const blob=await idbGet(h.id);if(!blob)return toast("Fichier introuvable sur cet appareil.");
+  const aEl=document.createElement("a");aEl.href=URL.createObjectURL(blob);
+  aEl.download="doublo-"+h.id+(blob.type.includes("mp4")?".mp4":".webm");aEl.click()}
+ else if(a=="see"){e.stopPropagation();const h=hist[+t.dataset.i];if(!h)return;
+  S.done=Object.assign({},h);S.kind=h.k||"dub";S.doneJobs=null;
+  if(h.id){const blob=await idbGet(h.id);if(blob)S.done.url=URL.createObjectURL(blob)}
+  S.keep=1;location.hash="#"+(S.kind=="erase"?"effacer":"doubler");R()}
+ else if(a=="srt"){e.stopPropagation();if(!S.done||!S.done.srt)return;
+  const aEl=document.createElement("a");aEl.href=URL.createObjectURL(new Blob([S.done.srt],{type:"text/plain"}));
+  aEl.download="doublo-sous-titres.srt";aEl.click()}
+ else if(a=="regen"){e.stopPropagation();if(!S.lastFile)return;
+  S.run={msg:"Régénération avec le nouveau style…",p:50};R();
+  try{const out=await renderVideo(S.lastFile,{script:S.lastScript,audioBlob:S.lastAudio,titleText:S.lastTitle,eraseOnly:S.kind=="erase"});
+   const job=Object.assign({},S.done,{id:Date.now()+"-r",d:out.dur,mn:out.dur/60,t:new Date().toISOString()});
+   await idbPut(job.id,out.blob);hist.unshift(job);ls.set("hist",hist);
+   job.url=URL.createObjectURL(out.blob);S.done=job;S.run=null;R();toast("Nouvelle version prête 🎉")}
+  catch(err){S.run=null;R();toast("⚠️ "+err.message)}}
+ else if(a=="font"){e.stopPropagation();S.font=t.dataset.v;R()}
+ else if(a=="recown"){e.stopPropagation();
+  if(S.recorder&&S.recorder.state=="recording"){S.recorder.stop();return}
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true}),data=[];
+   S.recorder=new MediaRecorder(stream);S.recording=1;R();
+   S.recorder.ondataavailable=ev=>data.push(ev.data);
+   S.recorder.onstop=async()=>{S.ownBlob=new Blob(data,{type:S.recorder.mimeType});S.recording=0;
+    stream.getTracks().forEach(tr=>tr.stop());await idbPut("ownvoice",S.ownBlob);R();toast("✅ Ta voix est enregistrée.")};
+   S.recorder.start();toast("🎙️ Enregistrement… lis ton script, puis touche Arrêter.")}
+  catch(err){toast("Micro refusé ou indisponible.")}}
+ else if(a=="savepre"){e.stopPropagation();const name=($("#pren").value||"").trim()||"Mon pré-réglage";
+  const custom=ls.get("presets",[]);if(custom.length>=12)return toast("12 pré-réglages maximum.");
+  custom.push({name,mode:S.mode,voice:S.voice,style:S.style,subs:S.o.subs,o:Object.assign({},S.o),im:Object.assign({},S.im),er:S.er,dm:S.dm});
+  ls.set("presets",custom);R();toast("Pré-réglage enregistré ✅")}
+ else if(a=="usepre2"){e.stopPropagation();const p=ls.get("presets",[])[+t.dataset.i];if(!p)return;
+  S.mode=p.mode;S.voice=p.voice;S.style=p.style;S.o=Object.assign({},p.o);S.im=Object.assign({},S.im,p.im);
+  S.er=p.er;S.dm=p.dm;S.preOn=0;location.hash="#doubler";R();toast("Pré-réglage « "+p.name+" » appliqué ✅")}
+ else if(a=="delpre"){e.stopPropagation();const custom=ls.get("presets",[]);
+  custom.splice(+t.dataset.i,1);ls.set("presets",custom);R()}
+ else if(a=="wipe"){e.stopPropagation();hist=[];ls.set("hist",hist);await idbClear();toast("Historique et vidéos effacés.");R()}
+},true);
+document.addEventListener("change",async e=>{const t=e.target;
+ if(t.dataset&&t.dataset.f=="v"){e.stopPropagation();const fs=[...t.files];
+  for(const f of fs){const d=await fileDur(f);S.vids.push({n:f.name,d:Math.round(cfg.max?Math.min(cfg.max,d||60):(d||60)),real:!!d,file:f})}
+  R();toast(fs.length+" vidéo(s) importée(s) ✅")}
+ else if(t.dataset&&t.dataset.f=="own"){e.stopPropagation();if(t.files[0]){S.ownBlob=t.files[0];
+  await idbPut("ownvoice",S.ownBlob);R();toast("✅ Ta voix est importée.")}}
+ else if(t.dataset&&t.dataset.sel=="src"){e.stopPropagation();S.src=t.value;R()}
+ else if(t.dataset&&t.dataset.c=="ezh"){e.stopPropagation();cfg.ezh=+t.value;ls.set("cfg",cfg);
+  const el=$("#ezhv");if(el)el.textContent=t.value+" %"}
+},true);
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset&&t.dataset.t=="title")S.title=t.value;
+ if(t.dataset&&t.dataset.c=="ezh"){cfg.ezh=+t.value;const el=$("#ezhv");if(el)el.textContent=t.value+" %"}},true);
+idbGet("ownvoice").then(b=>{if(b)S.ownBlob=b});
+
 R();
-  const API_URL="https://doublo-gateway.onrender.com";
-window.translateReal=async function(text,lang){
-  try{
-    const r=await fetch(API_URL+"/translate",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({text:text,lang:lang})
-    });
-    const j=await r.json();
-    return j.translated||text;
-  }catch(e){return text;}
-};
-</script>
-</body>
-</html>
-<style>.ph.after{transform:none!important}</style>
-<video id="preview" controls playsinline style="display:none;width:100%;border-radius:14px;margin-top:12px"></video>
-<script>
-document.addEventListener("change",e=>{
-  const t=e.target;
-  if(t.dataset.f==="v" && t.files && t.files[0]){
-    const v=document.getElementById("preview");
-    v.src=URL.createObjectURL(t.files[0]);
-    v.style.display="block";
-    v.scrollIntoView({behavior:"smooth"});
-  }
-});
-</script>
-<script>
-document.addEventListener("click",async e=>{
-  const b=e.target.closest('[data-a="lang"]');if(!b)return;
-  const lang=b.dataset.v;
-  const txt=await translateReal("CRÉEZ VOS VIDÉOS",lang);
-  toast("Traduction : "+txt);
-});
-</script>
-<script>
-document.addEventListener("click",async e=>{
-  const b=e.target.closest('[data-a="lang"]');if(!b)return;
-  const lang=b.dataset.v;
-  const txt=await translateReal("CRÉEZ VOS VIDÉOS",lang);
-  toast("Traduction : "+txt);
-});
-</script>
-<script>
-document.addEventListener("click",e=>{
-  const b=e.target.closest('[data-a="lang"]');if(!b)return;
-  setTimeout(()=>{ SS=getSS(); R(); },200);
-});
-</script>
-<script>
-document.addEventListener("click",async e=>{
-  const b=e.target.closest('[data-a="add"]');if(!b)return;
-  const input=document.querySelector("#lk");
-  if(!input||!input.value)return;
-  const url=input.value.trim();
-  if(!/^https?:\/\//.test(url))return;
-  e.preventDefault();e.stopPropagation();
-  toast("Téléchargement en cours…");
-  try{
-    const r=await fetch("https://doublo-gateway.onrender.com/download",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({url:url})
-    });
-    if(!r.ok){toast("Erreur téléchargement");return;}
-    const blob=await r.blob();
-    const v=document.getElementById("preview");
-    if(v){v.src=URL.createObjectURL(blob);v.style.display="block";v.scrollIntoView({behavior:"smooth"});}
-    toast("Vidéo téléchargée ✅");
-  }catch(err){toast("Serveur injoignable");}
-},true);
-</script>
-<script>
-document.addEventListener("click",async e=>{
-  const b=e.target.closest('[data-a="add"]');if(!b)return;
-  const input=document.querySelector("#lk");
-  if(!input||!input.value)return;
-  const url=input.value.trim();
-  if(!/^https?:\/\//.test(url))return;
-  e.preventDefault();e.stopPropagation();
-  toast("Téléchargement en cours…");
-  try{
-    const r=await fetch("https://doublo-gateway.onrender.com/download",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({url:url})
-    });
-    if(!r.ok){toast("Erreur téléchargement");return;}
-    const blob=await r.blob();
-    const v=document.getElementById("preview");
-    if(v){v.src=URL.createObjectURL(blob);v.style.display="block";v.scrollIntoView({behavior:"smooth"});}
-    // Activer le bouton Générer
-    const go=document.querySelector('[data-a="go"]');
-    if(go){go.disabled=false;go.style.opacity=1;go.style.cursor="pointer";}
-    toast("Vidéo téléchargée ✅");
-  }catch(err){toast("Serveur injoignable");}
-async function generateVideo(url,lang,callback){
-  try{
-    const r=await fetch(API_URL+"/generate",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({url:url,lang:lang})
-    });
-    if(!r.ok){callback(null,"Erreur serveur "+r.status);return;}
-    const blob=await r.blob();
-    const videoUrl=URL.createObjectURL(blob);
-    callback(videoUrl,null);
-  }catch(e){callback(null,"Erreur "+e.message);}
-}
-},true);
-</script>
-<script>
-window.__vid = window.__vid || null;
-  try{ var __saved = localStorage.getItem("doublo_vid"); if(__saved) window.__vid = __saved; }catch(e){}
-  
-setTimeout(__showVid, 300);
-function __showVid(){
-  if(!window.__vid) return;
-  var phs = document.querySelectorAll(".ph");
-  if(!phs.length) return;
-  if(phs[0] && !phs[0].querySelector("video")){
-    phs[0].innerHTML = '<video src="'+window.__vid+'" controls playsinline style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
-  if(phs[1] && !phs[1].querySelector("video")){
-    phs[1].innerHTML = '<video src="'+window.__vid+'" controls playsinline muted style="width:100%;height:100%;object-fit:cover;border-radius:20px"></video>';
-  phs[1].innerHTML = '<video src="'+window.__vid+'" controls playsinline style="width:100%;height:100%;object-fit:cover;border-radius:20px;'+(S.o.mir?'transform:scaleX(-1);':'')+'"></video>';
-document.addEventListener("change", async function(e){
-  var t = e.target;
-  if(t.dataset.f === "v" && t.files && t.files[0]){
-    window.__vid = URL.createObjectURL(t.files[0]);
-    __showVid();
-    try{
-      var fd = new FormData();
-      fd.append("file", t.files[0]);
-      var r = await fetch("https://doublo-gateway.onrender.com/upload", {method:"POST", body:fd});
-      var j = await r.json();
-      if(j && j.url){
-        window.__vid = "https://doublo-gateway.onrender.com" + j.url;
-        localStorage.setItem("doublo_vid", window.__vid);
-        __showVid();
-      }
-    }catch(err){}
-  }
-});
-setInterval(__showVid, 1000);
 </script>
 </body>
 </html>
