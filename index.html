@@ -91,7 +91,7 @@ const MD=[["orig","Garder la voix d’origine","La personne de la vidéo parle d
 const ST=["Téléchargement de la vidéo","Transcription","Traduction","Voix et doublage","Effacement des anciens sous-titres","Nouveaux sous-titres","Montage final"];
 let cfg=Object.assign({cap:999,max:0,erase:0,ezh:18},ls.get("cfg",{}));cfg.r=Object.assign({orig:0,lib:0,own:0},cfg.r);
 let hist=ls.get("hist",[]),mine=ls.get("mine",[]);
-let S={vids:[],langs:new Set(["🇫🇷 Français"]),multi:0,mode:"lib",voice:"Rémy",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
+let S={vids:[],langs:new Set(["🇫🇷 Français"]),multi:0,mode:"lib",voice:"Rémy",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0,auto:1},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
 const fmt=n=>n.toFixed(2).replace(".",",")+" €";
 const mins=()=>S.vids.reduce((a,v)=>a+v.d,0)/60;
 const cost=()=>{const m=mins(),e=cfg.erase*(S.er=="p"?2.5:1);return S.kind=="erase"?m*e:m*S.langs.size*(cfg.r[S.mode]*(S.dm=="p"?1.5:1)+e+(S.o.scr?.05:0))};
@@ -290,10 +290,26 @@ async function transcribe(file){status("🎧 Transcription Whisper dans ton navi
   window._whisper=await mod.pipeline("automatic-speech-recognition","onnx-community/whisper-tiny",{dtype:"q8",
    progress_callback:e=>{if(e&&e.status==="progress"&&typeof e.progress==="number"){const pct=Math.round(e.progress);
     if(pct!==lastPct){lastPct=pct;status("🎧 Téléchargement du modèle Whisper : "+pct+" % (1re fois seulement, ensuite il reste sur ton appareil). En 4G lente ça peut prendre plusieurs minutes, Wi-Fi conseillé…",8+pct*0.09)}}}})}
- status("🎧 Transcription en cours sur ton appareil…",18);
- const out=await window._whisper(audio,{language:WNAME[S.src]||"french",task:"transcribe",chunk_length_s:30,stride_length_s:5});
+ S.gender=detectGender(audio);
+ status("🎧 Transcription en cours sur ton appareil…"+(S.gender?" Voix détectée : "+(S.gender=="F"?"femme":"homme")+".":""),18);
+ const out=await window._whisper(audio,{language:WNAME[S.src]||"french",task:"transcribe",chunk_length_s:30,stride_length_s:5,return_timestamps:true});
  const text=(out.text||"").trim();if(!text)throw new Error("Aucune parole détectée dans la vidéo. Écris ton propre script dans les options (Script).");
+ S.segments=(out.chunks||[]).filter(c=>c.timestamp&&c.timestamp[0]!=null)
+  .map(c=>({start:c.timestamp[0],end:c.timestamp[1]==null?c.timestamp[0]+2:c.timestamp[1],text:(c.text||"").trim()}))
+  .filter(c=>c.text);
  return text}
+function detectGender(audio){try{const sr=16000,frame=1024,pitches=[];
+ for(let start=0;start+frame<audio.length&&pitches.length<300;start+=sr/2){
+  let energy=0;for(let i=0;i<frame;i++)energy+=audio[start+i]*audio[start+i];
+  if(Math.sqrt(energy/frame)<0.02)continue;
+  let bestLag=0,bestCorr=0;
+  for(let lag=Math.floor(sr/400);lag<=Math.floor(sr/70);lag++){
+   let corr=0;for(let i=0;i<frame-lag;i++)corr+=audio[start+i]*audio[start+i+lag];
+   if(corr>bestCorr){bestCorr=corr;bestLag=lag}}
+  if(bestLag&&bestCorr>energy*0.35)pitches.push(sr/bestLag)}
+ if(pitches.length<8)return null;
+ pitches.sort((a,b)=>a-b);const med=pitches[Math.floor(pitches.length/2)];
+ return med>165?"F":med<150?"M":null}catch(e){return null}}
 async function ttsChunk(text,voice,lang){const r=await fetch("https://api.tts.ai/v1/tts/",{method:"POST",headers:{"Content-Type":"application/json"},
  body:JSON.stringify({model:"kokoro",text,voice,format:"mp3",language:lang,speed:S.im.vspeed||1})});
  if(!r.ok)throw new Error("Voix gratuite refusée ("+r.status+") : limite du jour peut-être atteinte, ou langue non prise en charge par la voix gratuite.");
@@ -318,7 +334,12 @@ async function gatewayTTS(text,voiceId){const pct=Math.round(((S.im.vspeed||1)*1
    const b=await r.blob();if(b.size<1000)throw new Error("audio vide");blobs.push(b)}
   finally{clearTimeout(to)}}
  return new Blob(blobs,{type:"audio/mpeg"})}
-async function makeTTS(text,code){let sel=[...VX.F,...VX.H].find(v=>v[0]==S.voice);
+async function makeTTS(text,code){
+ if(S.o.auto&&S.gender){const auto=(S.gender=="F"?VX.F:VX.H).find(v=>v[3]==code);
+  if(auto){S.voice=auto[0];
+   status("🎙️ Voix d’origine reconnue : "+(S.gender=="F"?"femme":"homme")+" → doublée par « "+auto[0]+" »",28);
+   await new Promise(z=>setTimeout(z,600))}}
+ let sel=[...VX.F,...VX.H].find(v=>v[0]==S.voice);
  if(!sel||sel[3]!=code){const native=(isFemale()?VX.F:VX.H).find(v=>v[3]==code);
   if(native){sel=native;S.voice=native[0]}}
  if(sel&&sel[3]==code){try{return await gatewayTTS(text,sel[2])}
@@ -372,7 +393,12 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
   if(o.titleText&&S.o.tit){g.font="800 "+Math.round(W*.055)+"px "+S.font+",Roboto,sans-serif";g.textAlign="center";
    g.lineWidth=6;g.strokeStyle="#000";const t=o.titleText.slice(0,60);
    g.strokeText(t,W/2,H*.09,W*.9);g.fillStyle="#fff";g.fillText(t,W/2,H*.09,W*.9)}
-  if(subChunks.length){const idx=Math.min(subChunks.length-1,Math.floor(elapsed/subDur*subChunks.length));
+  if(subChunks.length){let idx=Math.min(subChunks.length-1,Math.floor(elapsed/subDur*subChunks.length));
+   if(S.segments&&S.segments.length>1&&!o.eraseOnly){
+    const last=S.segments[S.segments.length-1].end||subDur,scale=subDur/Math.max(1,last);
+    const t=elapsed/scale;let seg=S.segments.findIndex(x=>t>=x.start&&t<x.end);
+    if(seg<0)seg=t<S.segments[0].start?0:S.segments.length-1;
+    idx=Math.min(subChunks.length-1,Math.floor(seg/S.segments.length*subChunks.length))}
    drawSubs(g,W,H,subChunks[idx],S.style)}}
  const type=["video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
  if(!type)throw new Error("Ton navigateur ne sait pas enregistrer la vidéo. Essaie Chrome ou Edge récent.");
@@ -456,6 +482,7 @@ function V1(){
  const tcode=S.langs.size?langCode([...S.langs][0]):"en";
  const hasNative=[...VX.F,...VX.H].some(v=>v[3]==tcode);
  const vo=S.mode=="lib"?`<p class="m">Vraies voix IA gratuites : touche ▶ pour écouter la vraie voix, touche la carte pour la choisir, elle sera utilisée dans ta vidéo.${hasNative?" Voici les voix de ta langue de doublage.":" Pas de voix native gratuite pour cette langue : la voix choisie parlera avec un accent, ou garde le son d’origine avec les sous-titres traduits."}</p>${["H","F"].map(g=>{const list=VX[g].filter(v=>!hasNative||v[3]==tcode);return list.length?`<p class="m" style="margin:10px 0 0">${g=="F"?"FEMMES":"HOMMES"}</p><div class="vg">${list.map(v=>`<button class="vo ${S.voice==v[0]?"on":""}" data-a="vc" data-v="${esc(v[0])}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small><i data-a="prev" data-v="${esc(v[0])}">▶</i><span>gratuit</span></button>`).join("")}</div>`:""}).join("")}
+  ${sw("auto","Reconnaître homme / femme automatiquement","Doublo écoute la voix d’origine et choisit tout seul une voix créateur du même genre, dans ta langue de doublage. Décoche pour garder la voix que tu touches.")}
   ${rg("vspeed","Vitesse de la voix",.5,1.5,.05)}${rg("vvol","Volume de la voix",0,1.5,.05)}`
   :S.mode=="own"?`<p class="m">Enregistre-toi en train de lire ton script traduit, ou importe ton audio : il sera posé sur la vidéo. Le clonage de voix gratuit et fiable n’existe pas encore, donc Doublo ne le promet pas.</p>
    <div class="row" style="margin-top:8px"><button class="btn sec" data-a="recown" style="flex:1">${S.recording?"⏹ Arrêter l’enregistrement":"🎙️ Enregistrer ma voix"}</button><label class="btn sec" style="flex:1;text-align:center">Importer un audio<input type="file" accept="audio/*" hidden data-f="own"></label></div>
