@@ -85,13 +85,13 @@ header{gap:8px}header .pill{text-decoration:none}input.dn{width:78px;padding:6px
 const $=s=>document.querySelector(s);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const LG="🇫🇷 Français,🇬🇧 Anglais,🇪🇸 Espagnol,🇩🇪 Allemand,🇯🇵 Japonais,🇧🇷 Brésilien,🇲🇽 Mexicain,🇷🇺 Russe,🇮🇹 Italien,🇰🇷 Coréen,🇨🇳 Chinois,🇸🇦 Arabe,🇮🇳 Hindi,🇹🇷 Turc,🇳🇱 Néerlandais,🇵🇱 Polonais,🇸🇪 Suédois,🇮🇩 Indonésien,🇻🇳 Vietnamien,🇹🇭 Thaï,🇺🇦 Ukrainien,🇷🇴 Roumain,🇬🇷 Grec,🇨🇿 Tchèque,🇩🇰 Danois,🇫🇮 Finnois,🇭🇺 Hongrois,🇳🇴 Norvégien,🇮🇱 Hébreu,🇲🇾 Malais,🇵🇭 Filipino,🇧🇬 Bulgare".split(",");
-const VX={F:[["Siwis","Français · femme","ff_siwis","fr"],["Bella","Anglais US · femme","af_bella","en"],["Heart","Anglais US · femme","af_heart","en"],["Emma","Anglais UK · femme","bf_emma","en"],["Nicole","Anglais US · femme","af_nicole","en"],["Sarah","Anglais US · femme","af_sarah","en"],["Dora (ES)","Espagnol · femme","ef_dora","es"],["Sara","Italien · femme","if_sara","it"],["Dora (PT)","Portugais · femme","pf_dora","pt"],["Alpha (HI)","Hindi · femme","hf_alpha","hi"],["Alpha (JA)","Japonais · femme","jf_alpha","ja"],["Xiaobei","Chinois · femme","zf_xiaobei","zh"]],
-H:[["Michael","Anglais US · homme","am_michael","en"],["Puck","Anglais US · homme","am_puck","en"],["Fenrir","Anglais US · homme","am_fenrir","en"],["George","Anglais UK · homme","bm_george","en"],["Alex (ES)","Espagnol · homme","em_alex","es"],["Santa (ES)","Espagnol · homme","em_santa","es"],["Nicola","Italien · homme","im_nicola","it"],["Alex (PT)","Portugais · homme","pm_alex","pt"],["Omega","Hindi · homme","hm_omega","hi"],["Kumo","Japonais · homme","jm_kumo","ja"],["Yunjian","Chinois · homme","zm_yunjian","zh"]]};
+const VX={F:[["Denise","Français · femme, naturelle","fr-FR-DeniseNeural","fr"],["Yvette","Français · femme","fr-FR-YvetteNeural","fr"],["Charline","Français (Belgique) · femme","fr-BE-CharlineNeural","fr"],["Ariane","Français (Suisse) · femme","fr-CH-ArianeNeural","fr"],["Aria","Anglais US · femme, expressive","en-US-AriaNeural","en"],["Jenny","Anglais US · femme","en-US-JennyNeural","en"],["Emma","Anglais US · femme","en-US-EmmaNeural","en"],["Ava","Anglais US · femme","en-US-AvaNeural","en"],["Elvira","Espagnol · femme","es-ES-ElviraNeural","es"],["Ximena","Espagnol · femme","es-ES-XimenaNeural","es"],["Tanja","Allemand · femme","de-DE-TanjaNeural","de"],["Isabella","Italien · femme","it-IT-IsabellaNeural","it"],["Francisca","Portugais · femme","pt-BR-FranciscaNeural","pt"],["Nanami","Japonais · femme","ja-JP-NanamiNeural","ja"],["Xiaoxiao","Chinois · femme","zh-CN-XiaoxiaoNeural","zh"],["Swara","Hindi · femme","hi-IN-SwaraNeural","hi"],["Zariyah","Arabe · femme","ar-SA-ZariyahNeural","ar"],["Svetlana","Russe · femme","ru-RU-SvetlanaNeural","ru"],["SunHi","Coréen · femme","ko-KR-SunHiNeural","ko"]],
+H:[["Henri","Français · homme, naturel","fr-FR-HenriNeural","fr"],["Yves","Français · homme","fr-FR-YvesNeural","fr"],["Gérard","Français (Belgique) · homme","fr-BE-GerardNeural","fr"],["Fabrice","Français (Suisse) · homme","fr-CH-FabriceNeural","fr"],["Guy","Anglais US · homme, dynamique","en-US-GuyNeural","en"],["Andrew","Anglais US · homme","en-US-AndrewNeural","en"],["Brian","Anglais US · homme","en-US-BrianNeural","en"],["Christopher","Anglais US · homme","en-US-ChristopherNeural","en"],["Alvaro","Espagnol · homme","es-ES-AlvaroNeural","es"],["Christoph","Allemand · homme","de-DE-ChristophNeural","de"],["Diego","Italien · homme","it-IT-DiegoNeural","it"],["Antonio","Portugais · homme","pt-BR-AntonioNeural","pt"],["Keita","Japonais · homme","ja-JP-KeitaNeural","ja"],["Yunjian","Chinois · homme","zh-CN-YunjianNeural","zh"],["Madhur","Hindi · homme","hi-IN-MadhurNeural","hi"],["Hamed","Arabe · homme","ar-SA-HamedNeural","ar"],["Dmitry","Russe · homme","ru-RU-DmitryNeural","ru"],["InJoon","Coréen · homme","ko-KR-InJoonNeural","ko"]]};
 const MD=[["orig","Garder la voix d’origine","La personne de la vidéo parle dans la nouvelle langue, avec sa propre voix."],["lib","Voix de la IA gratuite","Choisis une voix dans la liste, ou colle le lien d’une voix."],["own","Ma propre voix","Envoie un échantillon audio : ta voix est clonée puis utilisée."]];
 const ST=["Téléchargement de la vidéo","Transcription","Traduction","Voix et doublage","Effacement des anciens sous-titres","Nouveaux sous-titres","Montage final"];
 let cfg=Object.assign({cap:999,max:0,erase:0,ezh:18},ls.get("cfg",{}));cfg.r=Object.assign({orig:0,lib:0,own:0},cfg.r);
 let hist=ls.get("hist",[]),mine=ls.get("mine",[]);
-let S={vids:[],langs:new Set(["🇬🇧 Anglais"]),multi:0,mode:"lib",voice:"Bella",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
+let S={vids:[],langs:new Set(["🇬🇧 Anglais"]),multi:0,mode:"lib",voice:"Aria",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
 const fmt=n=>n.toFixed(2).replace(".",",")+" €";
 const mins=()=>S.vids.reduce((a,v)=>a+v.d,0)/60;
 const cost=()=>{const m=mins(),e=cfg.erase*(S.er=="p"?2.5:1);return S.kind=="erase"?m*e:m*S.langs.size*(cfg.r[S.mode]*(S.dm=="p"?1.5:1)+e+(S.o.scr?.05:0))};
@@ -268,14 +268,17 @@ async function translate(text,from,to){if(!text.trim()||from==to)return text;con
  for(const part of chunksOf(text,350)){let done=null;
   try{const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(part)+"&langpair="+from+"%7C"+to);
    const d=await r.json();if(String(d.responseStatus)=="200"&&d.responseData&&d.responseData.translatedText&&!d.quotaFinished)done=d.responseData.translatedText}catch(e){}
-  if(!done){try{const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Traduis ce texte en langue code "+to+". Réponds uniquement avec la traduction, sans explication :\n"+part));
-   if(r.ok)done=(await r.text()).trim()}catch(e){}}
+  if(!done){try{done=await aiText("Traduis ce texte en langue code "+to+". Réponds uniquement avec la traduction, sans explication :\n"+part)}catch(e){}}
   if(!done)throw new Error("Traduction gratuite indisponible ou limite du jour atteinte. Réessaie plus tard.");
   out.push(done)}
  return out.join(" ")}
-async function aiText(prompt){const r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+async function aiText(prompt){const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({model:"openai-fast",messages:[{role:"user",content:prompt}]})});
  if(r.status==402||r.status==429)throw new Error("IA gratuite saturée : attends environ 45 secondes puis réessaie.");
- if(!r.ok)throw new Error("IA gratuite indisponible ("+r.status+").");return (await r.text()).trim()}
+ if(!r.ok)throw new Error("IA gratuite indisponible ("+r.status+").");
+ const d=await r.json();const t=d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
+ if(!t)throw new Error("IA gratuite : réponse vide.");return t.trim()}
 async function transcribe(file){status("🎧 Transcription Whisper dans ton navigateur (gros chargement la 1re fois, Wi-Fi conseillé)…",8);
  const buf=await file.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;
  const ac=new AC();let decoded;try{decoded=await ac.decodeAudioData(buf.slice(0))}catch(e){throw new Error("Impossible de lire le son de cette vidéo. Si elle n’a pas de voix, écris ton propre script dans les options.")}
@@ -302,12 +305,24 @@ async function ttsChunk(text,voice,lang){const r=await fetch("https://api.tts.ai
    if(!a.ok)throw new Error("Audio généré mais téléchargement impossible.");return await a.blob()}
   if(j.status=="failed")throw new Error("La génération de voix a échoué, réessaie.")}
  throw new Error("La voix met trop longtemps à se générer, réessaie.")}
-async function makeTTS(text,code){const pair=TTSV[code]||TTSV.en;
- const sel=[...VX.F,...VX.H].find(v=>v[0]==S.voice);
- const voice=(sel&&sel[3]==code)?sel[2]:pair[isFemale()?0:1];
- const vname=(sel&&sel[3]==code)?sel[0]:(isFemale()?"femme":"homme");
- const parts=chunksOf(text,450),blobs=[];
- for(let i=0;i<parts.length;i++){status("🎙️ Voix IA « "+vname+" » : morceau "+(i+1)+"/"+parts.length+"…",30+20*i/parts.length);
+const GATEWAY="https://doublo-gateway.onrender.com";
+async function gatewayTTS(text,voiceId){const pct=Math.round(((S.im.vspeed||1)*1.08-1)*100);
+ const rate=(pct>=0?"+":"")+pct+"%";
+ const clean=text.replace(/…/g,".").replace(/\s+/g," ").trim();
+ const parts=chunksOf(clean,1200),blobs=[];
+ for(let i=0;i<parts.length;i++){status("🎙️ Voix humaine « "+S.voice+" » : morceau "+(i+1)+"/"+parts.length+"…",30+20*i/parts.length);
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),150000);
+  try{const r=await fetch(GATEWAY+"/tts",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({text:parts[i],voice:voiceId,rate}),signal:ctl.signal});
+   if(!r.ok)throw new Error("gateway "+r.status);
+   const b=await r.blob();if(b.size<1000)throw new Error("audio vide");blobs.push(b)}
+  finally{clearTimeout(to)}}
+ return new Blob(blobs,{type:"audio/mpeg"})}
+async function makeTTS(text,code){const sel=[...VX.F,...VX.H].find(v=>v[0]==S.voice);
+ if(sel&&sel[3]==code){try{return await gatewayTTS(text,sel[2])}
+  catch(e){status("🎙️ Serveur de voix humaine injoignable, secours voix gratuite…",30)}}
+ const pair=TTSV[code]||TTSV.en,voice=pair[isFemale()?0:1],parts=chunksOf(text,450),blobs=[];
+ for(let i=0;i<parts.length;i++){status("🎙️ Voix IA gratuite : morceau "+(i+1)+"/"+parts.length+"…",30+20*i/parts.length);
   blobs.push(await ttsChunk(parts[i],voice,code))}
  return new Blob(blobs,{type:"audio/mpeg"})}
 function mediaEl(tag,blob){return new Promise((res,rej)=>{const m=document.createElement(tag);m.playsInline=true;m.preload="auto";
@@ -505,7 +520,9 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]")
   const phrases={fr:"Bonjour, je suis la voix "+name.split(" ")[0]+", voici mon aperçu.",en:"Hello, I am "+name.split(" ")[0]+", this is my voice preview.",es:"Hola, soy "+name.split(" ")[0]+", esta es mi voz.",it:"Ciao, sono "+name.split(" ")[0]+", questa è la mia voce.",pt:"Olá, eu sou "+name.split(" ")[0]+", esta é a minha voz.",hi:"Namaste, main "+name.split(" ")[0]+" hoon.",ja:"Konnichiwa, watashi wa "+name.split(" ")[0]+" desu.",zh:"Ni hao, wo shi "+name.split(" ")[0]+"."};
   try{window._prevCache=window._prevCache||{};
    if(!window._prevCache[v[2]]){toast("🎙️ Génération de l’aperçu de « "+name+" »…");
-    window._prevCache[v[2]]=await ttsChunk(phrases[v[3]]||phrases.en,v[2],v[3])}
+    try{window._prevCache[v[2]]=await gatewayTTS(phrases[v[3]]||phrases.en,v[2])}
+    catch(e){const pair=TTSV[v[3]]||TTSV.en;
+     window._prevCache[v[2]]=await ttsChunk(phrases[v[3]]||phrases.en,pair[VX.F.some(x=>x[0]==name)?0:1],v[3])}}
    if(window._prevAudio)window._prevAudio.pause();
    window._prevAudio=new Audio(URL.createObjectURL(window._prevCache[v[2]]));
    await window._prevAudio.play();toast("▶ Voix « "+name+" » : c’est elle qui doublera ta vidéo.")}
