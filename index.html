@@ -101,6 +101,24 @@ nav,#nav{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(1
 .bar i{background:linear-gradient(90deg,#7c6cff,#5eead4,#a99bff);background-size:200% auto;animation:shine 1.6s linear infinite;border-radius:99px;transition:width .5s cubic-bezier(.2,.9,.3,1)}
 video,canvas{box-shadow:0 26px 50px -22px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Motion design ===== */
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;opacity:.55}
+body::before{width:340px;height:340px;background:#7c6cff;top:-120px;right:-100px;animation:orb 11s ease-in-out infinite alternate}
+body::after{width:300px;height:300px;background:#5eead4;bottom:-130px;left:-110px;animation:orb 13s ease-in-out infinite alternate-reverse}
+@keyframes orb{from{transform:translate(0,0) scale(1)}to{transform:translate(-46px,64px) scale(1.22)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.92) translateY(14px)}60%{transform:scale(1.015) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes btnShine{from{left:-80%}to{left:130%}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+.logo{display:inline-block;animation:logoFloat 4s ease-in-out infinite}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-80%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:btnShine 3.4s ease-in-out infinite}
+.chip,.vo,.lt,.sty{animation:popIn .45s cubic-bezier(.2,.9,.3,1.35) both}
+.chips .chip:nth-child(2n),.vo:nth-child(2n){animation-delay:.05s}
+.chips .chip:nth-child(3n),.vo:nth-child(3n){animation-delay:.1s}
+nav a{transition:transform .25s cubic-bezier(.2,.9,.3,1.6),color .25s}
+nav a.on{transform:translateY(-4px) scale(1.12)}
+.sum{animation:popIn .5s cubic-bezier(.2,.9,.3,1.35) both}
 </style>
 </head>
 <body>
@@ -116,9 +134,9 @@ const VX={F:[["Éloïse","Français · jeune créatrice dynamique","fr-FR-Eloise
 H:[["Rémy","Français · jeune créateur dynamique, style Maxime","fr-FR-RemyMultilingualNeural","fr"],["Antoine","Français · jeune, énergique","fr-CA-AntoineNeural","fr"],["Jean","Français · jeune créateur","fr-CA-JeanNeural","fr"],["Henri","Français · homme, naturel","fr-FR-HenriNeural","fr"],["Yves","Français · homme","fr-FR-YvesNeural","fr"],["Gérard","Français (Belgique) · homme","fr-BE-GerardNeural","fr"],["Fabrice","Français (Suisse) · homme","fr-CH-FabriceNeural","fr"],["Brian","Anglais US · jeune créateur dynamique","en-US-BrianMultilingualNeural","en"],["Guy","Anglais US · homme, dynamique","en-US-GuyNeural","en"],["Andrew","Anglais US · homme","en-US-AndrewNeural","en"],["Christopher","Anglais US · homme","en-US-ChristopherNeural","en"],["Alvaro","Espagnol · homme","es-ES-AlvaroNeural","es"],["Jonas","Allemand · jeune créateur dynamique","de-AT-JonasNeural","de"],["Jan","Allemand · jeune créateur","de-CH-JanNeural","de"],["Christoph","Allemand · homme","de-DE-ChristophNeural","de"],["Diego","Italien · homme","it-IT-DiegoNeural","it"],["Antonio","Portugais · homme","pt-BR-AntonioNeural","pt"],["Keita","Japonais · homme","ja-JP-KeitaNeural","ja"],["Yunjian","Chinois · homme","zh-CN-YunjianNeural","zh"],["Madhur","Hindi · homme","hi-IN-MadhurNeural","hi"],["Hamed","Arabe · homme","ar-SA-HamedNeural","ar"],["Dmitry","Russe · homme","ru-RU-DmitryNeural","ru"],["InJoon","Coréen · homme","ko-KR-InJoonNeural","ko"]]};
 const MD=[["orig","Garder la voix d’origine","La personne de la vidéo parle dans la nouvelle langue, avec sa propre voix."],["lib","Voix de la IA gratuite","Choisis une voix dans la liste, ou colle le lien d’une voix."],["own","Ma propre voix","Envoie un échantillon audio : ta voix est clonée puis utilisée."]];
 const ST=["Téléchargement de la vidéo","Transcription","Traduction","Voix et doublage","Effacement des anciens sous-titres","Nouveaux sous-titres","Montage final"];
-let cfg=Object.assign({cap:999,max:0,erase:0,ezh:18},ls.get("cfg",{}));cfg.r=Object.assign({orig:0,lib:0,own:0},cfg.r);
+let cfg=Object.assign({cap:999,max:0,erase:0,ezh:22},ls.get("cfg",{}));cfg.r=Object.assign({orig:0,lib:0,own:0},cfg.r);
 let hist=ls.get("hist",[]),mine=ls.get("mine",[]);
-let S={vids:[],langs:new Set(["🇫🇷 Français"]),multi:0,mode:"lib",voice:"Rémy",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0,auto:1},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
+let S={vids:[],langs:new Set(["🇫🇷 Français"]),multi:0,mode:"lib",voice:"Rémy",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:0,mir:0,mont:1,scr:0,scd:0,auto:1,eff:1},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
 const fmt=n=>n.toFixed(2).replace(".",",")+" €";
 const mins=()=>S.vids.reduce((a,v)=>a+v.d,0)/60;
 const cost=()=>{const m=mins(),e=cfg.erase*(S.er=="p"?2.5:1);return S.kind=="erase"?m*e:m*S.langs.size*(cfg.r[S.mode]*(S.dm=="p"?1.5:1)+e+(S.o.scr?.05:0))};
@@ -132,7 +150,7 @@ const acc=(k,ti,su,b)=>`<details class="acc" data-k="${k}" ${S.open.has(k)?"open
 const rg=(k,l,a,b,c)=>`<label class="m" style="display:block;margin-top:10px">${l} <b id="r_${k}">${S.im[k]}</b><input type="range" min="${a}" max="${b}" step="${c}" value="${S.im[k]}" data-i="${k}"></label>`;
 const LT=["🇫🇷 Français","🇬🇧 Anglais","🇩🇪 Allemand","🇯🇵 Japonais","🇧🇷 Brésilien","🇲🇽 Mexicain","🇷🇺 Russe"],LO=LG.filter(l=>!LT.includes(l));
 const PRE=[["Même voix",{mode:"orig",style:0,subs:1}],["Voix pro",{mode:"lib",style:3,subs:1}],["Sans sous-titres",{mode:"orig",style:0,subs:0}]];
-function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs;S.o.mus=1;S.o.mir=1;S.o.mont=1;S.o.scr=0;S.o.tit=1}
+function applyPre(n){const p=PRE.find(x=>x[0]==n);if(!p)return;S.pre=n;S.mode=p[1].mode;S.style=p[1].style;S.o.subs=p[1].subs;S.o.mus=0;S.o.mir=0;S.o.mont=1;S.o.eff=1;S.o.scr=0;S.o.tit=1}
 function s1(){return`<section class="card"><h2>${nb(1)}Ajoute tes vidéos</h2>
  <label class="drop big"><b style="color:var(--t)">Choisis tes vidéos</b><small class="m" style="display:block">Depuis ta galerie ou tes fichiers</small><input type="file" accept="video/*" multiple hidden data-f="v"></label>
  <p class="m" style="text-align:center;margin:8px 0">OU</p>
@@ -169,7 +187,7 @@ function V1(){
  <p class="m" style="margin:12px 0 0"><b>Doublage</b></p><div class="tabs"><button data-a="dm" data-v="c" class="${S.dm=="c"?"on":""}">Classique</button><button data-a="dm" data-v="p" class="${S.dm=="p"?"on":""}">Pro <small>plusieurs voix</small></button></div><p class="m">${S.dm=="c"?"Idéal quand une seule personne parle.":"Une voix distincte pour chaque personne qui parle."}</p></section>
  <section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2>${nb(3)}Options</h2><button class="btn sec" data-a="pre" style="padding:6px 12px">⚡ Pré-réglages</button></div>
  <div class="note2">${sw("mont","Petit montage anti-copie","2 passages inversés vers 0:20 et 0:40, contre le « contenu non original »")}</div><p class="m">Tout est déjà réglé. Touche une ligne pour la changer.</p>
- ${acc("sub","Sous-titres",(S.o.subs?SS[S.style][1]:"Aucun")+" · anciens effacés",sw("subs","Ajouter des sous-titres")+(S.o.subs?`<div class="styles">${SS.map((s,i)=>`<button class="sty ${S.style==i?"on":""}" data-a="sty" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>`:""))}
+ ${sw("eff","Effacer les sous-titres d’origine","Recadrage propre, sans flou : la zone des anciens sous-titres sort de l’image, la vidéo reste nette comme l’originale.")}${acc("sub","Sous-titres",(S.o.subs?SS[S.style][1]:"Aucun")+" · anciens effacés",sw("subs","Ajouter des sous-titres")+(S.o.subs?`<div class="styles">${SS.map((s,i)=>`<button class="sty ${S.style==i?"on":""}" data-a="sty" data-v="${i}"><i>${s[0]}</i><small>${s[1]}</small></button>`).join("")}</div>`:""))}
  ${acc("tit","Titres",S.o.tit?"Traduits"+(S.o.pays?" · adaptés au pays":""):"Gardés tels quels",sw("tit","Traduire les titres")+sw("pays","Adapter au pays","« les Français » → « les Allemands »"))}
  ${acc("mus","Musique",S.o.mus?"Musique d’origine gardée":"Sans la musique d’origine",sw("mus","Garder la musique d’origine"))}
  ${acc("img","Image et montage",(S.o.mir?"Miroir · ":"")+"couleurs retouchées · bords coupés",sw("mir","Effet miroir","L’image est retournée.")+`<div class="row"><label class="m" style="flex:1">Couper au début (s)<input type="number" step=".1" min="0" value="${S.im.cb}" data-i="cb"></label><label class="m" style="flex:1">Couper à la fin (s)<input type="number" step=".1" min="0" value="${S.im.cf}" data-i="cf"></label></div>`+rg("ct","Contraste",.8,1.4,.001)+rg("sa","Saturation",.8,1.4,.001)+rg("ne","Netteté",0,1,.05)+rg("lu","Luminosité",-.2,.2,.001)+rg("ch","Chaleur des couleurs",0,100,1))}
@@ -413,11 +431,11 @@ async function renderVideo(file,o){status("🎬 Montage en temps réel : garde l
  if(S.o.subs&&words.length&&!o.eraseOnly)for(let i=0;i<words.length;i+=nSub)subChunks.push(words.slice(i,i+nSub).join(" "));
  const subDur=auDur||total;
  function draw(elapsed){g.save();g.filter="contrast("+(S.im.ct*(1+S.im.ne*.1))+") saturate("+S.im.sa+") brightness("+(1+S.im.lu)+") sepia("+Math.max(0,(S.im.ch-31)/140)+")";
-  if(S.o.mir){g.translate(W,0);g.scale(-1,1)}g.drawImage(v,0,0,W,H);g.restore();
-  const zh=Math.round(H*(cfg.ezh||18)/100),zy=H-zh;
-  if(S.er=="p"){for(let k=0;k<zh;k+=2){g.drawImage(c,0,Math.max(0,zy-4),W,3,0,zy+k,W,2);
-    g.globalAlpha=k/zh;g.drawImage(c,0,Math.min(H-3,zy+zh+1),W,3,0,zy+k,W,2);g.globalAlpha=1}}
-  else{g.save();g.beginPath();g.rect(0,zy,W,zh);g.clip();g.filter="blur(18px)";g.drawImage(c,0,0);g.restore()}
+  if(S.o.mir){g.translate(W,0);g.scale(-1,1)}
+  if(S.o.eff){const sh=vh*(1-Math.max(12,cfg.ezh||22)/100),sw=Math.min(vw,sh*W/H),sx=(vw-sw)/2;
+   g.drawImage(v,sx,0,sw,sh,0,0,W,H)}
+  else g.drawImage(v,0,0,W,H);
+  g.restore();
   if(o.titleText&&S.o.tit){g.font="800 "+Math.round(W*.055)+"px "+S.font+",Roboto,sans-serif";g.textAlign="center";
    g.lineWidth=6;g.strokeStyle="#000";const t=o.titleText.slice(0,60);
    g.strokeText(t,W/2,H*.09,W*.9);g.fillStyle="#fff";g.fillText(t,W/2,H*.09,W*.9)}
@@ -491,14 +509,14 @@ function sum(){const e=$("#sum");if(!e)return;const er=S.kind=="erase";
 function V1(){
  if(S.run)return`<h1>Ta vidéo se crée</h1><section class="card"><div class="bar"><i id="runbar" style="width:${S.run.p||2}%"></i></div><p><b id="runmsg">${esc(S.run.msg||"Préparation…")}</b></p><canvas id="rcv" style="width:100%;max-width:320px;display:block;margin:auto;border-radius:14px;background:#000"></canvas><p class="m">Le montage se fait en temps réel sur ton appareil : garde l’écran ouvert, ne change pas d’onglet.</p></section>`;
  if(S.done){const j=S.done;return`<h1>Ta vidéo est prête 🎉</h1><section class="card">
-  ${j.url?`<video controls playsinline src="${j.url}" style="width:100%;max-width:360px;display:block;margin:auto;border-radius:14px;background:#000"></video>`:`<p class="m">Cette vidéo vient d’une ancienne simulation : aucun fichier n’existe. Régénère-la avec le vrai moteur.</p>`}
-  <p class="m" style="text-align:center">${esc(j.n)} · ${j.l.map(esc).join(", ")} · ${tm(j.d||0)} · gratuit</p>
-  ${S.doneJobs&&S.doneJobs.length>1?`<p class="m" style="text-align:center">${S.doneJobs.length} vidéos créées : retrouve-les toutes dans « Vidéos ».</p>`:""}
   ${j.url&&S.lastOrigUrl&&S.lastJobId==j.id?`<h2 style="margin-top:14px">Avant / Après</h2>
   <div style="display:flex;gap:8px"><div style="flex:1"><p class="m" style="text-align:center"><b>AVANT</b> · originale</p><video id="cmpA" playsinline muted src="${S.lastOrigUrl}" style="width:100%;border-radius:12px;background:#000"></video></div>
   <div style="flex:1"><p class="m" style="text-align:center"><b>APRÈS</b> · doublée</p><video id="cmpB" playsinline src="${j.url}" style="width:100%;border-radius:12px;background:#000"></video></div></div>
   <div class="row" style="margin-top:8px"><button class="btn sec" data-a="cmpplay" style="flex:1">▶ Lire les deux</button><button class="btn sec" data-a="cmpsound" style="flex:1">🔊 Son : Après</button></div>`:""}
-  ${j.url?`<button class="btn" data-a="share" style="width:100%;margin-top:10px">📲 Enregistrer dans ma galerie</button>
+  ${j.url?`<video controls playsinline src="${j.url}" style="width:100%;max-width:360px;display:block;margin:auto;border-radius:14px;background:#000"></video>`:`<p class="m">Cette vidéo vient d’une ancienne simulation : aucun fichier n’existe. Régénère-la avec le vrai moteur.</p>`}
+  <p class="m" style="text-align:center">${esc(j.n)} · ${j.l.map(esc).join(", ")} · ${tm(j.d||0)} · gratuit</p>
+  ${S.doneJobs&&S.doneJobs.length>1?`<p class="m" style="text-align:center">${S.doneJobs.length} vidéos créées : retrouve-les toutes dans « Vidéos ».</p>`:""}
+    ${j.url?`<button class="btn" data-a="share" style="width:100%;margin-top:10px">📲 Enregistrer dans ma galerie</button>
   <a class="btn sec" href="${j.url}" download="doublo-${j.id}.${j.ext||"mp4"}" style="display:block;text-align:center;text-decoration:none;margin-top:8px">⬇ Télécharger la vidéo (.${j.ext||"mp4"})</a>`:""}
   ${j.srt?`<button class="btn sec" data-a="srt" style="width:100%;margin-top:8px">⬇ Télécharger les sous-titres (.srt)</button>`:""}
   ${j.script?`<details class="acc"><summary><span><b>Script de la vidéo</b></span></summary><div class="ab"><p>${esc(j.script)}</p></div></details>`:""}
