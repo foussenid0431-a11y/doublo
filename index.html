@@ -85,12 +85,13 @@ header{gap:8px}header .pill{text-decoration:none}input.dn{width:78px;padding:6px
 const $=s=>document.querySelector(s);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const LG="🇫🇷 Français,🇬🇧 Anglais,🇪🇸 Espagnol,🇩🇪 Allemand,🇯🇵 Japonais,🇧🇷 Brésilien,🇲🇽 Mexicain,🇷🇺 Russe,🇮🇹 Italien,🇰🇷 Coréen,🇨🇳 Chinois,🇸🇦 Arabe,🇮🇳 Hindi,🇹🇷 Turc,🇳🇱 Néerlandais,🇵🇱 Polonais,🇸🇪 Suédois,🇮🇩 Indonésien,🇻🇳 Vietnamien,🇹🇭 Thaï,🇺🇦 Ukrainien,🇷🇴 Roumain,🇬🇷 Grec,🇨🇿 Tchèque,🇩🇰 Danois,🇫🇮 Finnois,🇭🇺 Hongrois,🇳🇴 Norvégien,🇮🇱 Hébreu,🇲🇾 Malais,🇵🇭 Filipino,🇧🇬 Bulgare".split(",");
-const VX={F:[["Gesa Tess","Animatrice de confiance"],["Elena","Jeune narratrice, voix intime et…"]],H:[["Tom","Grave, sombre et déçu"],["Jonas","Sec et factuel"]]};
+const VX={F:[["Siwis","Français · femme","ff_siwis","fr"],["Bella","Anglais US · femme","af_bella","en"],["Heart","Anglais US · femme","af_heart","en"],["Emma","Anglais UK · femme","bf_emma","en"],["Nicole","Anglais US · femme","af_nicole","en"],["Sarah","Anglais US · femme","af_sarah","en"],["Dora (ES)","Espagnol · femme","ef_dora","es"],["Sara","Italien · femme","if_sara","it"],["Dora (PT)","Portugais · femme","pf_dora","pt"],["Alpha (HI)","Hindi · femme","hf_alpha","hi"],["Alpha (JA)","Japonais · femme","jf_alpha","ja"],["Xiaobei","Chinois · femme","zf_xiaobei","zh"]],
+H:[["Michael","Anglais US · homme","am_michael","en"],["Puck","Anglais US · homme","am_puck","en"],["Fenrir","Anglais US · homme","am_fenrir","en"],["George","Anglais UK · homme","bm_george","en"],["Alex (ES)","Espagnol · homme","em_alex","es"],["Santa (ES)","Espagnol · homme","em_santa","es"],["Nicola","Italien · homme","im_nicola","it"],["Alex (PT)","Portugais · homme","pm_alex","pt"],["Omega","Hindi · homme","hm_omega","hi"],["Kumo","Japonais · homme","jm_kumo","ja"],["Yunjian","Chinois · homme","zm_yunjian","zh"]]};
 const MD=[["orig","Garder la voix d’origine","La personne de la vidéo parle dans la nouvelle langue, avec sa propre voix."],["lib","Voix de la IA gratuite","Choisis une voix dans la liste, ou colle le lien d’une voix."],["own","Ma propre voix","Envoie un échantillon audio : ta voix est clonée puis utilisée."]];
 const ST=["Téléchargement de la vidéo","Transcription","Traduction","Voix et doublage","Effacement des anciens sous-titres","Nouveaux sous-titres","Montage final"];
 let cfg=Object.assign({cap:999,max:0,erase:0,ezh:18},ls.get("cfg",{}));cfg.r=Object.assign({orig:0,lib:0,own:0},cfg.r);
 let hist=ls.get("hist",[]),mine=ls.get("mine",[]);
-let S={vids:[],langs:new Set(["🇬🇧 Anglais"]),multi:0,mode:"lib",voice:"Gesa Tess",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
+let S={vids:[],langs:new Set(["🇬🇧 Anglais"]),multi:0,mode:"lib",voice:"Bella",dm:"c",er:"c",pre:"Voix pro",preOn:1,style:3,sc:0,sm:"m",sn:"",open:new Set(),o:{subs:1,tit:1,pays:0,mus:1,mir:1,mont:1,scr:0,scd:0},im:{cb:.6,cf:.6,ct:1.2,sa:1.1,ne:.4,lu:.03,ch:31},run:null,done:null,ab:0,kind:"dub",hs:0};
 const fmt=n=>n.toFixed(2).replace(".",",")+" €";
 const mins=()=>S.vids.reduce((a,v)=>a+v.d,0)/60;
 const cost=()=>{const m=mins(),e=cfg.erase*(S.er=="p"?2.5:1);return S.kind=="erase"?m*e:m*S.langs.size*(cfg.r[S.mode]*(S.dm=="p"?1.5:1)+e+(S.o.scr?.05:0))};
@@ -301,8 +302,12 @@ async function ttsChunk(text,voice,lang){const r=await fetch("https://api.tts.ai
    if(!a.ok)throw new Error("Audio généré mais téléchargement impossible.");return await a.blob()}
   if(j.status=="failed")throw new Error("La génération de voix a échoué, réessaie.")}
  throw new Error("La voix met trop longtemps à se générer, réessaie.")}
-async function makeTTS(text,code){const pair=TTSV[code]||TTSV.en,voice=pair[isFemale()?0:1],parts=chunksOf(text,450),blobs=[];
- for(let i=0;i<parts.length;i++){status("🎙️ Voix IA gratuite : morceau "+(i+1)+"/"+parts.length+"…",30+20*i/parts.length);
+async function makeTTS(text,code){const pair=TTSV[code]||TTSV.en;
+ const sel=[...VX.F,...VX.H].find(v=>v[0]==S.voice);
+ const voice=(sel&&sel[3]==code)?sel[2]:pair[isFemale()?0:1];
+ const vname=(sel&&sel[3]==code)?sel[0]:(isFemale()?"femme":"homme");
+ const parts=chunksOf(text,450),blobs=[];
+ for(let i=0;i<parts.length;i++){status("🎙️ Voix IA « "+vname+" » : morceau "+(i+1)+"/"+parts.length+"…",30+20*i/parts.length);
   blobs.push(await ttsChunk(parts[i],voice,code))}
  return new Blob(blobs,{type:"audio/mpeg"})}
 function mediaEl(tag,blob){return new Promise((res,rej)=>{const m=document.createElement(tag);m.playsInline=true;m.preload="auto";
@@ -424,7 +429,9 @@ function V1(){
   ${S.lastFile?`<button class="btn sec" data-a="regen" style="width:100%;margin-top:10px">Régénérer avec ce style</button>`:""}</section>
   <button class="btn" data-a="new" style="width:100%">Doubler une autre vidéo</button>`}
  const cs=[...S.langs];
- const vo=S.mode=="lib"?`<p class="m">Voix IA gratuite, claire et naturelle. ▶ pour écouter un aperçu. Pour certaines langues rares, la voix gratuite peut refuser : les sous-titres traduits restent possibles avec « Garder la voix d’origine ».</p>${["F","H"].map(g=>`<p class="m" style="margin:10px 0 0">${g=="F"?"FEMMES":"HOMMES"}</p><div class="vg">${VX[g].map(v=>`<button class="vo ${S.voice==v[0]?"on":""}" data-a="vc" data-v="${esc(v[0])}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small><i data-a="prev" data-v="${esc(v[0])}">▶</i><span>gratuit</span></button>`).join("")}</div>`).join("")}
+ const tcode=S.langs.size?langCode([...S.langs][0]):"en";
+ const hasNative=[...VX.F,...VX.H].some(v=>v[3]==tcode);
+ const vo=S.mode=="lib"?`<p class="m">Vraies voix IA gratuites : touche ▶ pour écouter la vraie voix, touche la carte pour la choisir, elle sera utilisée dans ta vidéo.${hasNative?" Voici les voix de ta langue de doublage.":" Pas de voix native gratuite pour cette langue : la voix choisie parlera avec un accent, ou garde le son d’origine avec les sous-titres traduits."}</p>${["F","H"].map(g=>{const list=VX[g].filter(v=>!hasNative||v[3]==tcode);return list.length?`<p class="m" style="margin:10px 0 0">${g=="F"?"FEMMES":"HOMMES"}</p><div class="vg">${list.map(v=>`<button class="vo ${S.voice==v[0]?"on":""}" data-a="vc" data-v="${esc(v[0])}"><b>${esc(v[0])}</b><small>${esc(v[1])}</small><i data-a="prev" data-v="${esc(v[0])}">▶</i><span>gratuit</span></button>`).join("")}</div>`:""}).join("")}
   ${rg("vspeed","Vitesse de la voix",.5,1.5,.05)}${rg("vvol","Volume de la voix",0,1.5,.05)}`
   :S.mode=="own"?`<p class="m">Enregistre-toi en train de lire ton script traduit, ou importe ton audio : il sera posé sur la vidéo. Le clonage de voix gratuit et fiable n’existe pas encore, donc Doublo ne le promet pas.</p>
    <div class="row" style="margin-top:8px"><button class="btn sec" data-a="recown" style="flex:1">${S.recording?"⏹ Arrêter l’enregistrement":"🎙️ Enregistrer ma voix"}</button><label class="btn sec" style="flex:1;text-align:center">Importer un audio<input type="file" accept="audio/*" hidden data-f="own"></label></div>
@@ -492,12 +499,17 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]")
   try{const r=await fetch("https://noembed.com/embed?url="+encodeURIComponent(x));const d=await r.json();if(d.title)title=d.title.slice(0,60)}catch(err){}
   S.vids.push({n:"🔗 "+title,d:60,real:0,link:x});R();
   toast("Lien vérifié ✅ Pour doubler, importe maintenant le fichier vidéo ci-dessus.")}
- else if(a=="prev"){e.stopPropagation();const name=t.dataset.v;S.voice=name;
-  const code=S.langs.size?langCode([...S.langs][0]):"fr";
-  const phrases={fr:"Bonjour, voici un aperçu de la voix.",en:"Hello, this is a voice preview.",es:"Hola, esta es una muestra de voz.",de:"Hallo, das ist eine Vorschau.",it:"Ciao, questa è un’anteprima della voce.",pt:"Olá, esta é uma amostra de voz."};
-  if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(phrases[code]||phrases.en);
-   u.lang=code;u.pitch=VX.F.some(v=>v[0]==name)?1.15:.75;speechSynthesis.speak(u)}
-  toast("Aperçu avec la voix du téléphone : la vraie voix IA sera générée avec la vidéo.")}
+ else if(a=="prev"){e.stopPropagation();const name=t.dataset.v;S.voice=name;R();
+  const v=[...VX.F,...VX.H].find(x=>x[0]==name);
+  if(!v)return toast("Voix introuvable.");
+  const phrases={fr:"Bonjour, je suis la voix "+name.split(" ")[0]+", voici mon aperçu.",en:"Hello, I am "+name.split(" ")[0]+", this is my voice preview.",es:"Hola, soy "+name.split(" ")[0]+", esta es mi voz.",it:"Ciao, sono "+name.split(" ")[0]+", questa è la mia voce.",pt:"Olá, eu sou "+name.split(" ")[0]+", esta é a minha voz.",hi:"Namaste, main "+name.split(" ")[0]+" hoon.",ja:"Konnichiwa, watashi wa "+name.split(" ")[0]+" desu.",zh:"Ni hao, wo shi "+name.split(" ")[0]+"."};
+  try{window._prevCache=window._prevCache||{};
+   if(!window._prevCache[v[2]]){toast("🎙️ Génération de l’aperçu de « "+name+" »…");
+    window._prevCache[v[2]]=await ttsChunk(phrases[v[3]]||phrases.en,v[2],v[3])}
+   if(window._prevAudio)window._prevAudio.pause();
+   window._prevAudio=new Audio(URL.createObjectURL(window._prevCache[v[2]]));
+   await window._prevAudio.play();toast("▶ Voix « "+name+" » : c’est elle qui doublera ta vidéo.")}
+  catch(err){toast("⚠️ "+err.message)}}
  else if(a=="ec"){e.stopPropagation();
   if(t.textContent.includes("Écouter")&&window.speechSynthesis){const all=[...document.querySelectorAll("[data-a=ec]")].filter(x=>x.textContent.includes("Écouter"));
    const after=all.indexOf(t)>0,code=CODE[S.hl]||"en";speechSynthesis.cancel();
